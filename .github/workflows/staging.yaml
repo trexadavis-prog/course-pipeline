@@ -21,22 +21,10 @@ name: Deploy to Staging
 # dispatching "Deploy to Production", which waits on the protected
 # `production` environment for a human approval.
 
+# Public showcase repo: kept as reference architecture and set to manual dispatch
+# only because GCP deployment secrets are intentionally absent.
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'app/**'
-      - 'src/**'
-      - 'tests/**'
-      - 'registry/**'
-      - 'specs/**'
-      - 'migration/**'
-      - 'scripts/**'
-      - 'deployment/**'
-      - '.github/workflows/**'
-      - 'pyproject.toml'
-      - 'uv.lock'
+  workflow_dispatch:
 
 jobs:
   # Same offline gate as PR Checks. A deploy never starts from a tree that

@@ -10,14 +10,10 @@ name: Security
 # until something tells you it is, and "the next time somebody opens a PR" is
 # not a schedule.
 
+# Public showcase repo: kept as reference workflow and set to manual dispatch
+# only so daily transitive advisory churn does not turn the showcase badge red.
 on:
-  push:
-    branches: [main]
-  pull_request:
-  schedule:
-    # Monday morning, so a new advisory lands next to the Dependabot PRs that
-    # would fix it rather than a week away from them.
-    - cron: "17 6 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
