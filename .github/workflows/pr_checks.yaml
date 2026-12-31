@@ -27,7 +27,6 @@ on:
       - 'tests/**'
       - 'registry/**'
       - 'specs/**'
-      - 'migration/**'
       - 'scripts/**'
       - 'deployment/**'
       - '.github/workflows/**'
@@ -79,13 +78,8 @@ jobs:
       - name: Per-file coverage floors
         run: uv run python scripts/check_coverage_floors.py
 
-      - name: Specs match their build
-        run: |
-          uv run python -m migration.build_specs
-          if ! git diff --exit-code -- specs registry; then
-            echo "::error::Generated specs differ from their build output. Run python -m migration.build_specs and commit."
-            exit 1
-          fi
+      # Note: `migration.build_specs` check omitted in the public showcase
+      # because internal `migration/` snapshots were stripped.
 
   # Cloud-backed integration tests run only where the Workload Identity
   # Federation variables exist (the repository's own PRs, after the cicd

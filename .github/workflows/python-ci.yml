@@ -72,38 +72,5 @@ jobs:
       - name: Per-file coverage floors
         run: uv run python scripts/check_coverage_floors.py
 
-      # `specs/` and `registry/steps/migrated_phases.json` are BUILD OUTPUT --
-      # `migration/build_specs.py` regenerates them from the frozen snapshot and
-      # `migration/spec_plan.yaml`. Nothing stops a hand-edit to a generated
-      # file, and nothing surfaces one either: it survives review, passes tests,
-      # and then vanishes the next time anyone runs the build.
-      #
-      # That is not cosmetic here. `migrated_phases.json` carries `gate_set` --
-      # which gates run on which stage. Gates are the safety infrastructure
-      # CLAUDE.md's non-negotiables describe ("Gates address blocks by name
-      # only", hard caps "enforced in code"), so a regenerated file silently
-      # dropping a gate set is silent loss of enforcement. It has already been
-      # possible once: `phase_gate_set` exists in `spec_plan.yaml` precisely
-      # because wiring a gate into the generated file directly would not survive.
-      #
-      # Runs after the tests so a stale tree reports alongside test results
-      # rather than hiding them. Offline -- no NOTION_API_TOKEN, no network.
-      - name: Specs match their build
-        run: |
-          uv run python -m migration.build_specs
-          if ! git diff --exit-code -- specs registry; then
-            echo "::error::Generated specs differ from their build output."
-            echo "A generated file was hand-edited, or spec_plan.yaml / the"
-            echo "snapshot changed without a rebuild. Run:"
-            echo "    python -m migration.build_specs"
-            echo "and commit the result. Do not hand-edit the generated files"
-            echo "under specs/skills/ or specs/migrated/ -- they carry a DO NOT"
-            echo "HAND-EDIT banner and the edit is lost on the next build."
-            exit 1
-          fi
-          untracked="$(git ls-files --others --exclude-standard -- specs registry)"
-          if [ -n "$untracked" ]; then
-            echo "::error::The build produced files that are not committed:"
-            echo "$untracked"
-            exit 1
-          fi
+      # Note: `migration.build_specs` check omitted in the public showcase
+      # because internal `migration/` snapshots were stripped.
