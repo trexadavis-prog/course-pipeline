@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gateall-reiteration-within-budget-bad",
+  "gate": "quality_check_all",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "learn_it_script",
+  "artifactScope": "learn_it_video_2_excerpt",
+  "inputExcerpt": "Nationalism meant that each country was proud of itself. That pride in your own nation is what nationalism is. And when a country feels that kind of pride in itself, we call that nationalism. So nationalism, again, is national pride.\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "OVERWRITTEN_REITERATION"
+  ],
+  "expectedFailingCriteria": [
+    "EGJ-C05"
+  ],
+  "exercisedCriteria": [],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": null,
+  "rationale": [
+    "The excerpt is illustrative, written here to carry the deck's point. The deck is feedback slides and contains no script text, so unlike the History P3 L1 records nothing here is lifted from a real lesson.",
+    "One idea stated four times in 44 words. The deck's complaint is that content \"is often overwritten with unnecessary reiteration and rambly delivery\", and its remedy is a reading test: \"Scrutinize every sentence. Anything that can be simplified or removed should be acted on.\"",
+    "The word budget cannot catch this. `word_budgets` is scoped per_lesson_learn_it_total, so restatement only registers once a whole lesson has accumulated enough of it -- a passage like this passes every deterministic gate.",
+    "Assigned to EGJ-C05, but at the edge of it. The rule enumerates filler PHRASE shapes (\"isn't that cool?\", \"hold onto that\"), and there is no phrase here to quote; the assignment rests on the word \"repetitive\" leading its source quote. Pinned so the judge's behaviour on restatement-of-substance is recorded rather than assumed.",
+    "ID-25 in registry/gate_config/id_feedback.yaml routes \"too many words ... cut-worthy sentences\" to the same criterion, so the corpus already leans on EGJ-C05 for volume as well as phrasing."
+  ],
+  "notGoldBecause": [],
+  "source": "Example Academy Scripts -- Feedback and Recommendations, production team deck, supplied 21 Sep 2026",
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_all.yaml",
+    "sha256": "b1bce776b179858d612eae7712faf71f07795997ace115ba3e45e800d3ac08d9"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-21"
+}

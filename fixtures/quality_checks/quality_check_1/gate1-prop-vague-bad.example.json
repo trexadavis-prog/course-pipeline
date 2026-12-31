@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate1-prop-vague-bad",
+  "gate": "quality_check_1",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "props_page",
+  "artifactScope": "prop_entry",
+  "inputExcerpt": "Jar of rice for an activity.\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "PROP_QUANTITY_MISSING",
+    "PROP_SPECIFICATION_INCOMPLETE",
+    "PROP_SOURCE_SEGMENT_MISSING",
+    "DOWNSTREAM_ACTIVITY_SUPPLY_LEAKAGE"
+  ],
+  "expectedFailingCriteria": [
+    "EG1-C3",
+    "EG1-C5"
+  ],
+  "exercisedCriteria": [],
+  "deterministicGates": [],
+  "gap": "Quantity and physical specification are not asked for by any EG1 rule; the Gate Registry row EXTRACT_PROP_EVIDENCE_COMPLETE is `missing` in registry/gate_config/gate_map.yaml. Only the untraced source and the Apply It supply are expected to fail on named criteria.",
+  "pairedWith": "gate1-prop-traceable-good",
+  "rationale": [
+    "No recorded segment is named: EG1-C3.",
+    "'for an activity' infers an Apply It supply into the Props page: EG1-C5."
+  ],
+  "notGoldBecause": [],
+  "source": null,
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_1.yaml",
+    "sha256": "c27d3392dfb44c0b186489cf554c084570f2486b2bf7c40e56ac052f04abd184"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

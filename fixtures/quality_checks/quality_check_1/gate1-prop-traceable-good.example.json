@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate1-prop-traceable-good",
+  "gate": "quality_check_1",
+  "kind": "good",
+  "label": "PASS",
+  "block": "props_page",
+  "artifactScope": "prop_entry",
+  "inputExcerpt": "1 × clear jar of rice — filled with dry rice, held upright beside\nthe teacher’s face in a close shot; used in Research Segment 2.\n",
+  "externalArtifact": null,
+  "expectedDecision": "accept",
+  "defectCodes": [],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [
+    "EG1-C3",
+    "EG1-C5"
+  ],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": "gate1-prop-vague-bad",
+  "rationale": [
+    "Quantity, physical specification, on-camera use and source segment are all present."
+  ],
+  "notGoldBecause": [],
+  "source": null,
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_1.yaml",
+    "sha256": "c27d3392dfb44c0b186489cf554c084570f2486b2bf7c40e56ac052f04abd184"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

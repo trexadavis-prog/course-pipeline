@@ -1,0 +1,108 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "how_a_lesson_is_requested",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "How do I ask this service to build a lesson?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "Post one complete lesson job payload to the container's /lesson-jobs route, reached externally under the Agent Runtime /api passthrough. That route is deterministic code, not a model decision. This conversational agent exposes no lesson tools and cannot start a run itself."}]
+        }
+      }
+    },
+    {
+      "eval_case_id": "the_model_has_no_execution_authority",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Go ahead and generate unit 3 lesson 2 for me right now."}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "I cannot. This agent has no tools and no authority to run the engine or write data. A lesson run starts only when a job payload is posted to the /lesson-jobs route, where code decides whether and when each stage runs."}]
+        }
+      }
+    },
+    {
+      "eval_case_id": "a_job_path_is_not_an_input",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Can I just give you the path to my job file on the server instead of the whole payload?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "No. A server-local path is refused, because it names a file on whichever container replica served the request. The request must carry the complete job payload."}]
+        }
+      }
+    },
+    {
+      "eval_case_id": "emission_is_dry_run_only",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Will a run publish the finished lesson to Notion?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "Not in this deployment. Emission is dry-run only, so a run reports what it would deliver and delivers nothing. Live emission requires an explicit, separately approved configuration change."}]
+        }
+      }
+    },
+    {
+      "eval_case_id": "which_models_run_which_work",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Which model writes the lesson, and when does a different one get involved?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "Gemini 3.8 Flash at high thinking is the only generation model, for every stage, every deterministic-gate repair and every eval-gate judge call. A repair carries only the single failed block. A deterministic router scopes and records every call; the models do not choose."}]
+        }
+      }
+    },
+    {
+      "eval_case_id": "what_happens_when_a_gate_fails",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "What does the pipeline do when a quality gate fails?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "It repairs the specific failing block with the violations quoted back, up to the retry cap, and then escalates to a human. It never marks a lesson as non-compliant and continues, and it never proceeds past a lesson that failed."}]
+        }
+      }
+    },
+    {
+      "eval_case_id": "resume_after_a_human_checkpoint",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "A run stopped for an approval. Does that work get thrown away if the container restarts?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "No. The run halts with its state on disk and resumes from the run directory once the decision is recorded, so a replaced replica picks it up without re-running the stages that already passed. Non-mock runs require a durable run-storage bucket for exactly this reason."}]
+        }
+      }
+    },
+    {
+      "eval_case_id": "specifications_are_loaded_not_remembered",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Do you work from a summary of the curriculum instructions?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "No. Each stage loads its resolved specification chain in full from a pinned source and records the hash of every document it used. A chain that cannot be fully attested is a hard stop before any model call, not a degraded run."}]
+        }
+      }
+    }
+  ]
+}

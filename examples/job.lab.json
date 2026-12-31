@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "lesson": {
+    "unit": "unit-03-plants",
+    "lesson_id": "u03-l03-leaf-lab",
+    "phase": "core",
+    "lesson_type": "lab",
+    "title": "Looking at leaves",
+    "standards": ["MS-LS1-6"]
+  },
+  "source_bundle": {
+    "kind": "path",
+    "location": "examples/source_bundle",
+    "reference_docs": ["examples/source_bundle/raw_notes.md"]
+  },
+  "options": {
+    "spec_source": "local:./specs",
+    "model": "mock",
+    "dry_run_emit": true,
+    "emitter": "notion"
+  }
+}

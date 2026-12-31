@@ -1,0 +1,55 @@
+# Per-step entry gates: what has to be true BEFORE a stage may spend a model
+# call, beyond the generic pre-flight checks every stage gets.
+#
+# NOTE ON ROOT TYPE: the top-level key is `entry_tables`, never `steps` or
+# `sequence`, so `StepRegistry.load`'s glob ignores this as a step file.
+
+version: 1
+
+entry_tables:
+  - source:
+      file: specs/skills/stage-5/skill-5/SKILL.md
+      section: "Harness binding; Entry gate"
+      quote: >-
+        Never infer requirements from rejected options. ... Lesson identity:
+        course, phase, unit number, lesson number, title, subject abbreviation
+    step_id: stage-5-skill-5
+    identity:
+      quote: "Lesson identity: course, phase, unit number, lesson number, title, subject abbreviation"
+      fields:
+        - lesson_id
+        - phase
+        - unit_number
+        - lesson_number
+        - subject
+    blocks:
+      - name: learn_it_script
+        owner: stage-1-skill-1
+        quote: "Step 1 Research and Reason & Relate content present"
+      - name: reason_and_relate
+        owner: stage-1-skill-1.2
+        quote: "Step 1 Research and Reason & Relate content present"
+      - name: faith_hooks
+        owner: stage-1-skill-1.2
+        quote: "Step 1 Research and Reason & Relate content present"
+      - name: props_page
+        owner: stage-2-skill-2
+        quote: "Load the full Lesson Plan, Agent 2 outputs (Props, Materials List, Printables, Scripts)"
+      - name: scripts_page
+        owner: stage-2-skill-2
+        quote: "Step 2 synced scripts present"
+      - name: research_modules_final
+        owner: stage-3-skill-3.2
+        quote: "confirm Agent 1–3 approvals, plus Agent 4 for Phase 2/3 only"
+      - name: materials_module
+        owner: stage-3-skill-3.2
+        quote: "Step 3.2 owns the Materials toggle inside # Introduction"
+      - name: lesson_quiz_selected
+        owner: assessment_selection
+        quote: "Step 3.1 option banks and Step 4 draft quiz bank present (Phase 2/3)"
+        options_non_empty: true
+        optional_in_phases: ["1"]
+      - name: video_links
+        owner: video_production
+        quote: "Production video links or [Video URL Placeholder] present"
+        links_non_empty: true

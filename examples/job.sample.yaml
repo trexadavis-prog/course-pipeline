@@ -1,0 +1,69 @@
+# Job file: the engine's single entry contract.
+# A future GCP Agent Runtime worker receives this same payload shape.
+schema_version: 1
+
+lesson:
+  unit: unit-03-plants
+  lesson_id: u03-l02-photosynthesis
+  phase: core
+  lesson_type: concept
+  title: How plants make food
+  lesson_number: 2
+  subject: BIO
+  standards:
+    - MS-LS1-6
+    - MS-LS1-7
+
+# kind: path | inline | gcs. Whatever the kind, the engine LOADS the content
+# before the first model call and records each document's sha256 -- a pointer
+# is not a source. `path` is repository-relative and may not escape the root;
+# `gcs` needs a configured Cloud Storage reader; `inline` carries its content
+# in `location`.
+source_bundle:
+  kind: path
+  location: examples/source_bundle
+  reference_docs:
+    - examples/source_bundle/raw_notes.md
+    - examples/source_bundle/standards_extract.md
+  notes: >
+    A lesson may legitimately start from only a topic plus standards; the bundle
+    then simply contains that. The engine does not special-case it.
+
+options:
+  spec_source: local:./specs
+  model: mock
+  dry_run_emit: true
+  emitter: notion
+  max_send_backs: 2
+
+# The curriculum section is OPTIONAL and versioned separately from the job
+# schema, so a curriculum change never forces a job-schema bump. Every field
+# is an identifier into the spec source -- never content -- and the layers
+# apply in one fixed order, recorded per stage in `spec_precedence.json`:
+#
+#   base lesson rules -> lesson-type specification -> course specification
+#   -> curriculum-map constraints -> project instructions
+#   -> Apply-format version -> job-specific overrides
+#
+# A named map, project-instruction document or override MUST exist: a job that
+# asks for law the spec source does not have is a hard stop before any model
+# spend, not a quietly thinner chain. A course overlay and the Apply-format
+# document are optional, because most stages have nothing course-specific to
+# say. Uncomment and fill in when the documents exist in the spec source.
+#
+# curriculum:
+#   schema_version: 1
+#   # -> skills/<stage>/courses/business-entrepreneurship.md, where present
+#   course_id: business-entrepreneurship
+#   # -> curriculum/maps/geo-101/2026.1.md; sha256 is verified at preflight
+#   curriculum_map:
+#     id: geo-101
+#     version: "2026.1"
+#     sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+#   # -> curriculum/projects/master-build.md
+#   project_instructions: master-build
+#   # The engine supports "1". A future format is added alongside it, not in
+#   # place of it, so a course can move when its content is ready.
+#   apply_format_version: "1"
+#   # -> skills/<stage>/overrides/<id>.md, the narrowest layer
+#   overrides: []

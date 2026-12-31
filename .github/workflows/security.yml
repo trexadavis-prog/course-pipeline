@@ -1,0 +1,121 @@
+name: Security
+
+# Separate from Python CI on purpose. Both of these can go red on a commit that
+# changed nothing -- a CVE published overnight, a new gitleaks rule -- and that
+# failure is real but it is not attributable to the diff. Keeping it in its own
+# workflow means the red check is named "Security / ..." rather than
+# "build-test", so nobody reads a fresh advisory as a broken test.
+#
+# The weekly run is the point of the schedule: a pinned tree stays vulnerable
+# until something tells you it is, and "the next time somebody opens a PR" is
+# not a schedule.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Monday morning, so a new advisory lands next to the Dependabot PRs that
+    # would fix it rather than a week away from them.
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  dependencies:
+    name: Audit locked dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      # Audits the lockfile, not the installed venv. Auditing the venv would
+      # fold pip-audit's own ~29 dependencies into the result, so a CVE in a
+      # scanner that ships nowhere would block a release.
+      #
+      # `--frozen` fails rather than re-resolving, so this reports the tree that
+      # actually ships. The export carries hashes, which is what lets the audit
+      # run with `--disable-pip`: nothing is resolved or downloaded, and the set
+      # audited is exactly the set pinned.
+      - name: Export the locked tree
+        run: |
+          uv export --frozen --all-extras --no-emit-project \
+            --format requirements-txt --output-file "$RUNNER_TEMP/requirements-audit.txt" \
+            > /dev/null  # --output-file still echoes the whole export to stdout
+          echo "packages pinned: $(grep -c '==' "$RUNNER_TEMP/requirements-audit.txt")"
+
+      # Deliberately NOT pinned in uv.lock, which is the opposite of how ruff
+      # and mypy are treated -- and for the opposite reason. Those tools decide
+      # what counts as a failure, so a float there means the build's own
+      # opinions change under you. A vulnerability scanner's value is its
+      # advisory data being newer than the lockfile it is auditing; a frozen
+      # scanner is a scanner that quietly stops finding things. The major is
+      # pinned so a CLI change breaks loudly rather than silently.
+      #
+      # `--strict` is what makes a clean result mean anything: a scanner that
+      # cannot reach its advisory database otherwise reports exactly what a
+      # healthy tree reports. With it, "could not audit" is a failure instead.
+      - name: Audit for known vulnerabilities
+        run: |
+          uv tool run --from 'pip-audit>=2.10,<3' pip-audit \
+            --strict --disable-pip --requirement "$RUNNER_TEMP/requirements-audit.txt"
+
+  secrets:
+    name: Scan for committed secrets
+    runs-on: ubuntu-latest
+    steps:
+      # Full history: a secret deleted in a later commit is still in the repo
+      # and still needs rotating. A shallow clone would report the deletion as
+      # a fix.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # Installed from the release tarball with its published checksum rather
+      # than through gitleaks-action. The action is free for this repository
+      # today but requires a licence key once a repo belongs to an organisation,
+      # which is a failure that would arrive on the day of a migration and look
+      # like a scanning outage. The cost of pinning by hand is that Dependabot
+      # cannot propose the bump -- the version lives in one place below, and the
+      # checksum makes an unnoticed substitution fail loudly.
+      - name: Install gitleaks
+        env:
+          GITLEAKS_VERSION: "8.30.1"
+          GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+        run: |
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${archive}"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/$archive" | sha256sum --check --strict
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" gitleaks
+          sudo install -m 0755 "$RUNNER_TEMP/gitleaks" /usr/local/bin/gitleaks
+          gitleaks version
+
+      # `git` mode rather than `dir`: it scans commits, which is both what CI
+      # is judging and what a developer running the same command locally sees,
+      # without the untracked run directories under runs/ producing findings
+      # that exist on one machine and not the other.
+      #
+      # Once a real secret lands, this stays red until the history is dealt
+      # with -- which is correct, the secret is still there. Rotate it first,
+      # then record the finding's fingerprint in `.gitleaksignore` noting the
+      # rotation. Do not widen `.gitleaks.toml` to make it go away.
+      - name: Scan history for secrets
+        run: gitleaks git . --config .gitleaks.toml --redact --no-banner
+
+      # The step above passes when the repo is clean AND when the scanner is
+      # broken, the config failed to load, or a rule quietly stopped matching.
+      # Those look identical from the outside, and this repository is expected
+      # to stay clean forever -- so the passing result carries almost no
+      # information until something proves the scanner can still say no.
+      #
+      # The script plants one freshly randomised credential per rule the repo
+      # depends on, in a temporary directory outside the workspace, and fails if
+      # any rule stays silent or fires on benign documentation. Stdlib only, so
+      # it needs no environment beyond the runner's Python.
+      - name: Prove the scanner still detects a credential
+        run: python3 scripts/check_secret_rules.py

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gateall-hook-invented-scenario-bad",
+  "gate": "quality_check_all",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "learn_it_script",
+  "artifactScope": "learn_it_hook_video_1",
+  "inputExcerpt": "But first, let's imagine a scenario.\n\nLet's say you and four friends each make a promise to jump in and help if anyone ever picks a fight with one of you.\n\n\u2026\n\nBut what if your friend, Sabrina, is feeling really frustrated one day and a boy accidentally brushes her shoulder in the hallway just a little too hard?\n\nAnd what if Sabrina explodes on that kid, who then gets defensive and brings in his own friends as backup?\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "INVENTED_SCENARIO_OUTSIDE_IMMERSIVE_MOMENT"
+  ],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [],
+  "deterministicGates": [],
+  "gap": "No criterion reaches an invented scenario that is not inside a labelled immersive moment. EGJ-C08's rule is scoped to \"each immersive moment in learn_it_script\", and so is its source (P3 \u00a72.1 says \"as the 'immersive moment'\"), so the ~250-word Sabrina hallway-fight hook, \"So, imagine you're a new soldier at the beginning of the war in 1914\" in video #3, and \"Now imagine reading these headlines at breakfast\" all pass. Widening EGJ-C08 would be an invented rule the loader refuses; the fix is a Phase 3 Step 1 Check rule that scopes the ban to the recorded script rather than to the labelled block, then a criterion lifted from it.",
+  "pairedWith": null,
+  "rationale": [
+    "Same defect as gateall-immersive-moment-invented-bad \u2014 a fabricated hypothetical standing in for a real story \u2014 but outside the block EGJ-C08 can see.",
+    "The hook invents a named character (Sabrina) and a school-hallway fight, and spends roughly a quarter of the whole lesson's Phase 3 word budget on it before any history is taught.",
+    "Recorded here so the gap is visible rather than implied. Nothing in this repository fails this passage today."
+  ],
+  "notGoldBecause": [],
+  "source": "History P3 L1 Before Edits, ID's pre-edit draft, supplied 21 Sep 2026",
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_all.yaml",
+    "sha256": "b1bce776b179858d612eae7712faf71f07795997ace115ba3e45e800d3ac08d9"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-21"
+}

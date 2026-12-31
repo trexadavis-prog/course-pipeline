@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate1-prop-roi-quantity-over-quality-bad",
+  "gate": "quality_check_1",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "props_page",
+  "artifactScope": "props_list",
+  "inputExcerpt": "| Prop | Source segment | Demonstration |\n| --- | --- | --- |\n| Three colored ribbons | Research Segment 1 | Teacher ties them together to show how alliances bind nations |\n| Jar of marbles | Research Segment 2 | Teacher shakes the jar to represent rising tension |\n| Paper chain | Research Segment 3 | Teacher pulls one link to show a chain reaction |\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "PROP_ROI_QUANTITY_OVER_QUALITY"
+  ],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [],
+  "deterministicGates": [],
+  "gap": "No criterion asks whether a prop earns its place. EG1-C3 asks only that each item trace to a recorded segment, and all three do. ID-39 checks the camera angle and ID-40 checks that the prop-prep line exists. The deck's rule is return on investment across a UNIT -- \"I'd rather have three amazing props per unit than three mediocre props per lesson\" -- and no gate can see that: eval_gate_1 is lesson-scoped, and eval_gate_unit, the one unit-scope gate, judges only vocabulary_terms and source_claims.",
+  "pairedWith": null,
+  "rationale": [
+    "The excerpt is illustrative, written here to carry the deck's point. The deck is feedback slides and contains no script text, so unlike the History P3 L1 records nothing here is lifted from a real lesson.",
+    "Written to PASS EG1-C3 on purpose. Every row traces to a recorded segment, which is all the criterion asks.",
+    "Three props, one idea. Ribbons, marbles and a paper chain all stage \"things are connected\" -- the shape the deck calls mediocre quantity, where a single memorable demonstration would teach more and cost the crew less.",
+    "The deck supplies five screening questions a prop should answer before it ships (expense against necessity, direct relevance, whether B roll would do the job equally well, setup feasibility, and whether it will work without trial and error). None of them exists as a rule anywhere in the corpus.",
+    "Distinct from gate1-prop-vague-bad, whose gap is prop quantity and physical specification -- how much of a thing, described how precisely. This record is about whether the prop should exist at all."
+  ],
+  "notGoldBecause": [],
+  "source": "Example Academy Scripts -- Feedback and Recommendations, production team deck, supplied 21 Sep 2026",
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_1.yaml",
+    "sha256": "c27d3392dfb44c0b186489cf554c084570f2486b2bf7c40e56ac052f04abd184"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-21"
+}

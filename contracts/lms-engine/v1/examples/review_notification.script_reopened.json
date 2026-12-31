@@ -1,0 +1,17 @@
+{
+  "contract_version": "v1",
+  "notification_type": "script_reopened",
+  "idempotency_key": "run-01JFAA01:technical_script_edit:2:script_reopened:Editor",
+  "run_id": "run-01JFAA01",
+  "lms_course_id": "course-earth-sci-p3",
+  "lms_lesson_id": "lesson-u2-l3",
+  "track": "video_track",
+  "step_id": "technical_script_edit",
+  "label": "TECHNICAL SCRIPT EDIT",
+  "attempt": 2,
+  "action_roles": ["Editor"],
+  "inform_roles": ["Video Editor"],
+  "completed_roles": [],
+  "summary": "SME reopened the script at Final Lesson Approval — Editor action needed on scripts_page; Video Editor informed that prior footage is retired.",
+  "at": "2026-12-19T20:05:00Z"
+}

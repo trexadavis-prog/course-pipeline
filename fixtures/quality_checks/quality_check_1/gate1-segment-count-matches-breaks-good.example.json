@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate1-segment-count-matches-breaks-good",
+  "gate": "quality_check_1",
+  "kind": "good",
+  "label": "PASS",
+  "block": "scripts_page",
+  "artifactScope": "segment_count",
+  "inputExcerpt": "Approved breaks: 2\nResearch segments: 3\n",
+  "externalArtifact": null,
+  "expectedDecision": "accept",
+  "defectCodes": [],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [
+    "EG1-C4"
+  ],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": "gate1-segment-count-mismatch-bad",
+  "rationale": [
+    "Two breaks produce three Research segments."
+  ],
+  "notGoldBecause": [],
+  "source": null,
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_1.yaml",
+    "sha256": "c27d3392dfb44c0b186489cf554c084570f2486b2bf7c40e56ac052f04abd184"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

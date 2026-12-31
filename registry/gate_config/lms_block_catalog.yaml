@@ -1,0 +1,158 @@
+# Snapshotted LMS block-type catalog (Dec 17 Lesson Template & host-lms).
+#
+# ⚠️ STALENESS WARNING — READ BEFORE TRUSTING THIS FILE ⚠️
+#
+# The LMS exposes no live block-type catalog endpoint (CLAUDE.md Blockers #1).
+# This snapshot aligns the Dec 17 Lesson Template (`specs/lesson-template.md`)
+# with the `host-lms` `NotionLessonParser` catalog slugs (`notebook`,
+# `quotes`, `teacher_video`, etc.). `BlockTypeCatalogGate` still emits its
+# staleness warning on every run and refuses unknown, retired, or colliding
+# labels rather than guessing.
+
+version: 1
+
+snapshot:
+  fetched: false
+  reason: "no catalog endpoint exists (CLAUDE.md Blockers #1)"
+  snapshot_date: "2026-12-17"
+  machine_names_verified: false
+  unblocked_by: "LMS developer"
+
+directives:
+  - "Block Title"
+  - "Audience"
+  - "Recommended"
+  - "Estimated Time"
+  - "Type"
+
+collisions:
+  source:
+    file: CLAUDE.md
+    section: "Blocks reaching full production quality — LMS developer"
+    quote: >-
+      Catalog collisions: Notebook appears twice with two machine names, and
+      Other maps to the same machine name as a separate Quote entry
+  ambiguous_labels: []
+  shared_machine_names: []
+  disambiguation:
+    field_label: "Block Type"
+    within_lines: 2
+
+modules:
+  source:
+    file: specs/lesson-template.md
+    quote: >-
+      Blocks are ALL-CAPS lines inside a toggle. LEARNING OBJECTIVES, FAITH
+      HOOK, KNOWLEDGE CHECK, DISCUSSION, ACTIVITY, EXPLORE, EXPLORE LINK, LOOK
+      FOR, NOTEBOOK, VOCABULARY, SCRIPTURE, QUOTE, VIDEO, IMAGE, OTHER.
+  entries:
+    - label: "LEARNING OBJECTIVES"
+      machine_name: "learning_objectives"
+      verified: false
+      fields: ["Learning Objectives", "Faith Connection"]
+    - label: "FAITH HOOK"
+      machine_name: "faith_hook"
+      verified: false
+      fields: ["Prompt", "Recommended Block"]
+    - label: "MATERIALS"
+      machine_name: "materials"
+      verified: false
+      fields: ["Instructions", "Apply It Supplies", "Optional Supplies", "Printables"]
+    - label: "TEACHER VIDEO"
+      machine_name: "teacher_video"
+      verified: false
+      fields: ["Link", "Transcript"]
+    - label: "KNOWLEDGE CHECK"
+      machine_name: "knowledge_check"
+      verified: false
+      fields: ["Review Question", "Follow Up", "Possible Answers"]
+    - label: "DISCUSSION"
+      machine_name: "discussion"
+      verified: false
+      fields: ["Block Title", "Expand Learning", "Follow-up", "Possible Answers & Instructions", "Share Prompt"]
+    - label: "ACTIVITY"
+      machine_name: "activity"
+      verified: false
+      fields: ["Audience", "Block Title", "Title", "Instructions", "Link", "Teacher Notes", "Answer Key", "Online Accommodations"]
+    - label: "EXPLORE"
+      machine_name: "explore"
+      verified: false
+      fields: ["Block Title", "Title", "Instructions", "Link", "Instructions 2", "Link 2"]
+    - label: "EXPLORE LINK"
+      machine_name: "explore_link"
+      verified: false
+      fields: ["Block Title", "Instructions", "Link"]
+    - label: "LOOK FOR"
+      machine_name: "look_for"
+      verified: false
+      fields: ["Prompt", "Instructions", "Images", "Image Key", "Link"]
+    - label: "NOTEBOOK"
+      machine_name: "notebook"
+      verified: false
+      fields: ["Prompt"]
+    - label: "VOCABULARY"
+      machine_name: "vocabulary"
+      verified: false
+      fields: ["Vocabulary List"]
+    - label: "BRIDGE STATEMENT"
+      machine_name: "bridge_statement"
+      verified: false
+      fields: ["Bridge Statement", "Instructions"]
+    - label: "REASON PROMPTS"
+      machine_name: "reason_prompts"
+      verified: false
+      fields: ["Reason", "Reflect"]
+    - label: "PROJECT"
+      machine_name: "project"
+      verified: false
+      fields: ["Title", "Instructions", "Instructions richtext", "Workbook", "Printable", "Project Overview"]
+    - label: "ASSIGNMENT"
+      machine_name: "assignment"
+      verified: false
+      fields: ["Title", "Key", "Instructions", "Video", "Resources", "Points", "Graded", "Required", "Resubmissions", "Grade Levels", "Submit"]
+    - label: "SHARE"
+      machine_name: "share"
+      verified: false
+      fields: ["Share Prompt"]
+
+retired_modules:
+  source:
+    file: sources/spec-snapshot/pages/6f6b4cc5-b195-4399-8bee-77633024989f.json
+    quote: >-
+      The former Phase 1 names WONDER TALK and CREATE are retired — never
+      emit them.
+  entries:
+    - label: "WONDER TALK"
+      retired: "Aug 10, 2026"
+      replaced_by: "KNOWLEDGE CHECK"
+    - label: "CREATE"
+      retired: "Aug 10, 2026"
+      replaced_by: null
+
+sources:
+  source:
+    file: specs/lesson-template.md
+    quote: >-
+      SCRIPTURE Passage · Reference · Link QUOTE Quote · Reference · Link VIDEO
+      Title · Link · Link nonvideo · Duration
+  entries:
+    - label: "SCRIPTURE"
+      machine_name: "scripture"
+      verified: false
+      fields: ["Passage", "Reference", "Link"]
+    - label: "QUOTE"
+      machine_name: "quotes"
+      verified: false
+      fields: ["Quote", "Reference", "Link"]
+    - label: "VIDEO"
+      machine_name: "video"
+      verified: false
+      fields: ["Block Title", "Title", "Instructions", "Link", "Link nonvideo", "Duration"]
+    - label: "IMAGE"
+      machine_name: "image"
+      verified: false
+      fields: ["Image", "Prompt", "Link"]
+    - label: "OTHER"
+      machine_name: "other_source"
+      verified: false
+      fields: ["Title", "Instructions", "Link"]

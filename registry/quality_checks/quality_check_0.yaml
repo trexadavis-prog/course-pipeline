@@ -1,0 +1,119 @@
+# Quality Check 0 -- checks Stage 0's course map before any lesson work begins.
+#
+# Where it sits (Visual Spec, Stage 0-5 diagram, D1):
+#   stage-0-skill-0 -> [COURSE MAP REVIEW] -> <Quality Check 0> -> Stage 1
+# The ID sees the map first; the check evaluates the map the ID approved (edits
+# included) before it becomes the input to every lesson run.
+#
+# How it runs: one stateless rubric call per attempt (purpose `quality_check`), one PASS or
+# FAIL line per criterion with quoted evidence. On a FAIL the checked stage
+# re-runs with the findings quoted back, up to `retry_cap` times; then the
+# check stops for a person (`on_exhausted: human_correction`). A map a human
+# has already edited never goes back to the model -- it goes to the person.
+#
+# Every criterion carries `source`: the spec file and the wording it is lifted
+# from. A criterion with no source is refused by the loader
+# (lesson_engine.quality_checks). Re-cited 18 Sep 2026 when the SKILL.md entry
+# point became the verbatim Notion skill page "agent-0-course-map": the
+# sections and quotes below name wording that exists in that page; the
+# `rule` text is unchanged from PR 1c, except C3 (re-scoped 18 Sep 2026, #50; see its note). Changing this file is a reviewed PR; its sha256
+# is stamped on every verdict.
+#
+# NOTE ON ROOT TYPE: a mapping without `steps` or `sequence`, so
+# `StepRegistry.load`'s glob ignores it as a step file; the quality-check loader
+# reads this folder by name.
+
+version: 1
+id: quality_check_0
+label: QUALITY CHECK 0
+judges:
+  step_id: stage-0-skill-0
+  blocks: [course_map]
+retry_cap: 2
+on_exhausted: human_correction
+
+criteria:
+  - id: EG0-C1
+    title: Every unit and lesson of the framework is on the map
+    rule: >-
+      The map covers the whole course the ID provided: four units, eight
+      lessons each, in the ID's order and under the ID's titles, and every
+      lesson entry is addressable as `Unit n / Lesson m`. A missing, renamed
+      or reordered unit or lesson is a FAIL.
+    source:
+      file: specs/skills/stage-0/skill-0/SKILL.md
+      section: "Output contract; Entry gate"
+      quote: >-
+        Four units × eight lessons = 32 lessons, complete. ... Never invent a
+        course identity or silently change the ID's architecture.
+
+  - id: EG0-C2
+    title: Every lesson has an objective, core content and an assessment target
+    rule: >-
+      Each of the lessons carries a lesson-level learning objective, its core
+      content, and a core assessment target. Quote one lesson that lacks any
+      of the three as the evidence for a FAIL.
+    source:
+      file: specs/skills/stage-0/skill-0/SKILL.md
+      section: "Procedure (step 6); Output contract"
+      quote: >-
+        Write each of the 32 lessons: anchoring question, description, Know
+        outcomes, Do opportunities, Become statements, essential vocabulary,
+        core assessment objectives, optional resources. ... Every lesson
+        objective must be observable, assessable, distinct from its siblings
+
+  - id: EG0-C3
+    title: Vocabulary on every lesson, pacing on the course, assessment direction on every unit
+    rule: >-
+      Each lesson lists its essential vocabulary; the course-level block
+      states its pacing and assessment overview; each unit states its
+      end-of-unit assessment direction. Quote the lesson, unit or course
+      block that lacks its item as the evidence for a FAIL.
+    # Scope decided 18 Sep 2026 (#50): the page is right and the gate follows
+    # it. PR 1c had this criterion asking every UNIT for vocabulary and
+    # pacing, which the page never asks Agent 0 to write -- step 4 puts pacing
+    # in the course block, step 6 puts vocabulary on each lesson, and step 5
+    # gives a unit an end-of-unit assessment direction and nothing else of
+    # the kind. A map that followed the page exactly would have failed here.
+    source:
+      file: specs/skills/stage-0/skill-0/SKILL.md
+      section: "Procedure (steps 4, 5, 6)"
+      quote: >-
+        Write the course-level block: identity, overview, pacing and
+        assessment overview, cross-curricular connections. ... Write each of
+        the four units: essential question, overview, big ideas,
+        Know–Do–Become, role in the course arc, eight sequenced lessons,
+        end-of-unit assessment direction. ... Write each of the 32 lessons:
+        anchoring question, description, Know outcomes, Do opportunities,
+        Become statements, essential vocabulary, core assessment objectives,
+        optional resources.
+
+  - id: EG0-C4
+    title: Coherence across units is stated, not assumed
+    rule: >-
+      The map says how the units build on one another -- course-level Know,
+      Do and Become outcomes, an anchoring question and big ideas that the
+      unit overviews visibly serve. Units that merely sit side by side are a
+      FAIL.
+    source:
+      file: specs/skills/stage-0/skill-0/SKILL.md
+      section: "Owns; Procedure (step 7)"
+      quote: >-
+        Course-level academic architecture, anchoring question, and big ideas
+        ... Run the horizontal and vertical coherence checks — course
+        coherence, unit coherence, lesson differentiation, developmental
+        calibration.
+
+  - id: EG0-C5
+    title: Nothing downstream has leaked into the map
+    rule: >-
+      The map contains no gospel principles, Faith Connections, bridge
+      statements, scripture, Reason & Relate material, Apply It activities,
+      quiz items or props. Any such content is a FAIL; quote it.
+    source:
+      file: specs/skills/stage-0/skill-0/SKILL.md
+      section: "Output contract"
+      quote: >-
+        Do not output: a gospel-principle inventory, Faith Connection fields,
+        Church sources, script prose, bridge options, Reason & Relate prompts,
+        final Apply It modules, quiz banks, production directions

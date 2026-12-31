@@ -1,0 +1,270 @@
+# Stage 4 (Lesson Quiz) deterministic rules: Phase 1 refusal, Dec 17 phase
+# distributions (Phase 2 = 10, Phase 3 = 16, zero Fill in the Blank), and the
+# host-lms NotionLessonParser / QuizAuthoringParser format rules.
+#
+# Source of every rule below: specs/skills/stage-4/skill-4/SKILL.md, the
+# verbatim Notion skill page "Lesson Quiz Skill" (refreshed 17 Dec 2026). Every
+# section carries `source` with the page's own wording, and the loader refuses a
+# section without one (gates/configs.py). Where a count comes from the page's
+# distribution table, the row itself is quoted beside the number.
+#
+# tests/test_lesson_quiz_gate.py and tests/test_stage3_4_lane.py check every
+# quote in this file against the page it cites, the table rows included.
+#
+# NOTE ON ROOT TYPE: a mapping without `steps` or `sequence`, so
+# `StepRegistry.load`'s glob ignores it as a step file.
+
+version: 1
+
+# --- the shape of one item -----------------------------------------------
+item_fields:
+  number: number
+  type: type
+  band: band
+  scenario: scenario
+  body: body
+
+# --- Phase 1 has no Lesson Quiz ------------------------------------------
+phase_1_refusal:
+  source:
+    file: specs/skills/stage-4/skill-4/SKILL.md
+    section: "Generation versus formatting"
+    quote: >-
+      Phase 1 has no Lesson Quiz: if asked to run Step 4 for a Phase 1 lesson,
+      stop and report that Step 4 is skipped for Phase 1.
+  phase: "1"
+
+# --- the phase distribution ----------------------------------------------
+distribution:
+  source:
+    file: specs/skills/stage-4/skill-4/SKILL.md
+    section: "Phase distributions — exact"
+    quote: >-
+      Writes the LMS-importable Lesson Quiz bank for one lesson at the exact
+      phase distribution — 10 items for Phase 2, 16 for Phase 3; Phase 1 has no
+      quiz and Step 4 is skipped — every item sourced to a current-lesson Learn
+      It script, auto-gradable, and carrying a required Explanation.
+  type_order:
+    - True / False
+    - Multiple Choice
+    - Matching
+    - Sequencing
+  rows:
+    - type: True / False
+      quote: "| True / False | — | 2 | 4 |"
+      counts: {"2": 2, "3": 4}
+    - type: Multiple Choice
+      quote: "| Multiple Choice (4 options) | — | 3 | 4 |"
+      counts: {"2": 3, "3": 4}
+    - type: Matching
+      quote: "| Matching (4–5 pairs) | — | 3 | 4 |"
+      counts: {"2": 3, "3": 4}
+    - type: Sequencing
+      quote: "| Sequencing (4–5 steps) | — | 2 | 4 |"
+      counts: {"2": 2, "3": 4}
+  totals:
+    quote: "| **Total** | **No quiz** | **10** (5 per attempt) | **16** (8 per attempt) |"
+    counts: {"2": 10, "3": 16}
+
+# --- scenario Multiple Choice minimums -----------------------------------
+scenario_items:
+  source:
+    file: specs/skills/stage-4/skill-4/SKILL.md
+    section: "Phase distributions — exact"
+    quote: >-
+      Phase 2 needs at least 1 of its 3 Multiple Choice items to be
+      scenario-based; Phase 3 needs at least 2 of its 4.
+  minimum:
+    "2": 1
+    "3": 2
+  applies_to_type: Multiple Choice
+
+# --- Fill in the Blank is forbidden in every phase -----------------------
+forbidden_question_types:
+  source:
+    file: specs/skills/stage-4/skill-4/SKILL.md
+    section: "Format rules that fail the import"
+    quote: >-
+      No Fill in the Blank — never generate Fill in the Blank questions in any
+      phase.
+  types:
+    - Fill in the Blank
+    - Fill-in-the-Blank
+    - fill_blank
+  section_patterns:
+    - pattern: '(?im)^[ \t]*(?:#{1,6}[ \t]+|\*+[ \t]*)?Fill[- ]in[- ]the[- ]Blank\b'
+      says: "a Fill in the Blank section"
+
+# --- one band, continuous numbering --------------------------------------
+band:
+  source:
+    file: specs/skills/stage-4/skill-4/SKILL.md
+    section: "Phase distributions — exact"
+    quote: >-
+      One band only, labeled Research as a Heading 3. Never `SECTION 1` or a
+      custom label. Number questions continuously, grouped by type in the
+      phase order.
+  label: Research
+  heading: "### Research"
+
+numbering:
+  source:
+    file: specs/skills/stage-4/skill-4/SKILL.md
+    section: "Phase distributions — exact"
+    quote: >-
+      Number questions continuously, grouped by type in the phase order.
+
+# --- format rules that fail the import -----------------------------------
+headings:
+  source:
+    file: specs/skills/stage-4/skill-4/SKILL.md
+    section: "Format rules that fail the import"
+    quote: >-
+      `## Lesson Quiz` is Heading 2, with `Blueprint: Phase [2|3]` directly
+      beneath it ... `Research` and every question-type label are Heading 3.
+      Never Heading 4.
+  quiz_heading: "## Lesson Quiz"
+  blueprint: "Blueprint: Phase"
+  band_heading: "### Research"
+  section_headings_field: "section_headings"
+  forbidden_pattern: "(?m)^[ \\t]*#{4,6}[ \\t]"
+  says: "a Heading 4"
+
+item_text:
+  source:
+    file: specs/skills/stage-4/skill-4/SKILL.md
+    section: "Format rules that fail the import"
+    quote: >-
+      Each question is a numbered list item; the question text is the item.
+      Never prefix it with `Question:`.
+  forbidden_prefix: "(?im)^[ \\t]*\\**[ \\t]*Question[ \\t]*\\**[ \\t]*:"
+
+answer_and_explanation:
+  source:
+    file: specs/skills/stage-4/skill-4/SKILL.md
+    section: "Format rules that fail the import"
+    quote: >-
+      Every question has exactly one bold `Answer:` line followed by exactly
+      one bold `Explanation:` line, each in its own nested block ... Never
+      append the Explanation to the Answer line. No separate answer key.
+  answer: "(?im)^[ \\t]*\\*\\*Answer:\\*\\*[ \\t]*(.*)$"
+  explanation: "(?im)^[ \\t]*\\*\\*Explanation:\\*\\*[ \\t]*(.*)$"
+  appended_explanation_pattern: "(?i)(?:[ \\t]*[—–][ \\t]+\\S|[ \\t]+--[ \\t]+\\S|\\*\\*Explanation:\\*\\*)"
+  allowed_between_pattern: "^[ \\t]*(?:</?p>)?[ \\t]*$"
+
+toggles:
+  source:
+    file: specs/skills/stage-4/skill-4/SKILL.md
+    section: "Format rules that fail the import"
+    quote: "No toggles around questions or groups."
+  patterns:
+    - pattern: "(?i)</?details\\b"
+      says: "an HTML toggle"
+    - pattern: "(?i)</?summary\\b"
+      says: "a toggle summary"
+    - pattern: "(?i)</?toggle\\b"
+      says: "a toggle tag"
+    - pattern: "▶|▼"
+      says: "a toggle arrow"
+
+multiple_choice:
+  source:
+    file: specs/skills/stage-4/skill-4/SKILL.md
+    section: "Format rules that fail the import"
+    quote: >-
+      Multiple Choice — exactly four options as lowercase `a)`–`d)`, each on
+      its own indented line. Options must maintain balanced length so the
+      correct answer is not significantly longer than distractors. The answer
+      repeats the letter and the exact option text. Randomize correct-answer
+      position. Never `A.`, `Option A:`, or bullet options.
+  option: "(?m)^[ \\t]*([a-z])\\)[ \\t]+(.+?)[ \\t]*$"
+  letters: [a, b, c, d]
+  min_items_for_variety: 3
+  forbidden:
+    - pattern: "(?m)^[ \\t]*[A-D][.)][ \\t]+\\S"
+      says: "an upper-case option letter"
+    - pattern: "(?im)^[ \\t]*\\**[ \\t]*Option [A-Da-d][ \\t]*\\**[ \\t]*:"
+      says: "an `Option A:` label"
+    - pattern: "(?m)^[ \\t]*[-*+][ \\t]+[a-dA-D][.):]?[ \\t]+\\S"
+      says: "bullet options"
+  gap: >-
+    Balanced option length is a judgement ("significantly longer"); Quality
+    Check 2 reads distractor quality (EG2-C4).
+
+matching:
+  source:
+    file: specs/skills/stage-4/skill-4/SKILL.md
+    section: "Format rules that fail the import"
+    quote: >-
+      Matching — left prompts as bullets ending `-> ?`; all right-side options
+      on one bold `Choices:` line separated by `·`; list `Choices:` in the same
+      order as the left-side prompts for import alignment; answers paired with
+      `->` and separated by semicolons, then the Explanation line. Every answer
+      value must appear exactly in `Choices:`.
+  prompt: "(?m)^[ \\t]*[-*+][ \\t]+(.+?)[ \\t]*->[ \\t]*\\?[ \\t]*$"
+  choices: "(?im)^[ \\t]*\\*\\*Choices:\\*\\*[ \\t]*(.+)$"
+  choice_separator: "·"
+  pair_separator: ";"
+  pair: "->"
+  pairs_min: 4
+  pairs_max: 5
+
+sequencing:
+  source:
+    file: specs/skills/stage-4/skill-4/SKILL.md
+    section: "Format rules that fail the import"
+    quote: >-
+      Sequencing — 4–5 steps as bullets in scrambled order. The displayed
+      order must not match the keyed `Answer:` order; compare them before
+      delivery. The key uses causal or logical order joined by `->`, not the
+      script's presentation order.
+  step: "(?m)^[ \\t]*[-*+][ \\t]+(.+?)[ \\t]*$"
+  key_separator: "->"
+  steps_min: 4
+  steps_max: 5
+
+# --- explanations: reteach the concept -----------------------------------
+explanations:
+  source:
+    file: specs/skills/stage-4/skill-4/SKILL.md
+    section: "Explanations — reteach the concept"
+    quote: >-
+      never use generic validation language: "This is true because the lesson
+      supports this statement," "The evidence points to this conclusion," "The
+      lesson identifies … as the fact that fits," "The lesson places the answer
+      here," or anything substantially similar. Do not merely repeat the
+      answer.
+  generic:
+    - pattern: "(?i)because the lesson supports this statement"
+      says: '"because the lesson supports this statement"'
+    - pattern: "(?i)the lesson identifies .{0,60}? as the fact that fits"
+      says: '"the lesson identifies … as the fact that fits"'
+    - pattern: "(?i)the evidence points to this conclusion"
+      says: '"the evidence points to this conclusion"'
+    - pattern: "(?i)the lesson places the answer here"
+      says: '"the lesson places the answer here"'
+  forbid_answer_echo: true
+  gap: >-
+    "or anything substantially similar" and wordy rewordings of the answer are
+    judgements; Quality Check 2 reads the selected explanations for reteaching.
+
+# --- generation metadata never reaches the page --------------------------
+generation_metadata:
+  source:
+    file: specs/skills/stage-4/skill-4/SKILL.md
+    section: "Explanations — reteach the concept"
+    quote: >-
+      Output no coverage matrices, manifests, run logs, change logs,
+      validation notes, staff-only toggles or callouts, or other generation
+      metadata anywhere on the lesson page.
+  patterns:
+    - pattern: "(?i)coverage matri(x|ces)"
+      says: "a coverage matrix"
+    - pattern: "(?i)\\brun log\\b"
+      says: "a run log"
+    - pattern: "(?i)\\bchange log\\b"
+      says: "a change log"
+    - pattern: "(?i)\\bvalidation notes?\\b"
+      says: "validation notes"
+    - pattern: "(?i)\\bstaff[- ]only\\b"
+      says: "a staff-only callout"

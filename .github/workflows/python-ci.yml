@@ -1,0 +1,109 @@
+name: Python CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    strategy:
+      fail-fast: false
+      # Floor to ceiling: 3.11 is what `requires-python` promises and what
+      # ruff and mypy target; 3.12 is what the Dockerfile ships; 3.14 is what
+      # the development venv on this machine runs. 3.14 is on the list
+      # *because* of that last one -- a version people write code on and CI
+      # never executes is a version whose failures arrive as a surprise, and
+      # it already produced one (google.genai DeprecationWarnings nothing saw).
+      # `tests/test_python_versions.py` refuses a matrix that stops covering
+      # either end.
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      # Ruff, mypy, and import-linter are not tested BY this build -- they ARE
+      # its result: their version decides what counts as a failure. Every dev
+      # dependency is an unbounded `>=`, so resolving fresh on each run means a
+      # commit that changed nothing can go red because Ruff shipped a new rule
+      # in a selected family or mypy tightened inference. That failure is not
+      # attributable to the diff, which is the one kind of red that teaches
+      # people to re-run CI instead of reading it.
+      #
+      # `--locked` fails rather than re-resolving, so a pyproject.toml
+      # dependency edit that was never locked is reported here instead of
+      # silently taking effect. Same argument as "Specs match their build"
+      # below: the committed artifact must match what generates it.
+      #
+      # uv provides the interpreter too, so the matrix legs are reproducible
+      # builds rather than whatever the runner image ships.
+      - name: Install locked dependencies
+        run: uv sync --locked --extra dev --python ${{ matrix.python-version }}
+
+      - name: Show Python version
+        run: uv run python --version
+
+      - name: Lint with Ruff
+        run: uv run ruff check .
+
+      - name: Type-check the engine
+        run: uv run mypy --strict src/lesson_engine app
+
+      - name: Run tests
+        run: uv run pytest --cov=lesson_engine --cov-report=term-missing:skip-covered
+
+      # `fail_under = 90` is an average, and an average is the wrong shape for a
+      # codebase whose job is refusal: most of a gate's lines are the `raise` and
+      # the `findings.append` that only run when something is wrong. A gate can
+      # slide from 95% to 60%, losing exactly those branches, while the total
+      # stays green because well-covered modules elsewhere carry it.
+      #
+      # So each file on the path that decides whether a lesson ships carries its
+      # own floor in pyproject.toml's [tool.coverage-floors], and this names the
+      # file that dropped rather than reporting a total. Its own step, so a
+      # coverage regression is not read as a test failure -- a red build has to
+      # point at one cause. Reuses the .coverage the step above wrote; no second
+      # test run.
+      - name: Per-file coverage floors
+        run: uv run python scripts/check_coverage_floors.py
+
+      # `specs/` and `registry/steps/migrated_phases.json` are BUILD OUTPUT --
+      # `migration/build_specs.py` regenerates them from the frozen snapshot and
+      # `migration/spec_plan.yaml`. Nothing stops a hand-edit to a generated
+      # file, and nothing surfaces one either: it survives review, passes tests,
+      # and then vanishes the next time anyone runs the build.
+      #
+      # That is not cosmetic here. `migrated_phases.json` carries `gate_set` --
+      # which gates run on which stage. Gates are the safety infrastructure
+      # CLAUDE.md's non-negotiables describe ("Gates address blocks by name
+      # only", hard caps "enforced in code"), so a regenerated file silently
+      # dropping a gate set is silent loss of enforcement. It has already been
+      # possible once: `phase_gate_set` exists in `spec_plan.yaml` precisely
+      # because wiring a gate into the generated file directly would not survive.
+      #
+      # Runs after the tests so a stale tree reports alongside test results
+      # rather than hiding them. Offline -- no NOTION_API_TOKEN, no network.
+      - name: Specs match their build
+        run: |
+          uv run python -m migration.build_specs
+          if ! git diff --exit-code -- specs registry; then
+            echo "::error::Generated specs differ from their build output."
+            echo "A generated file was hand-edited, or spec_plan.yaml / the"
+            echo "snapshot changed without a rebuild. Run:"
+            echo "    python -m migration.build_specs"
+            echo "and commit the result. Do not hand-edit the generated files"
+            echo "under specs/skills/ or specs/migrated/ -- they carry a DO NOT"
+            echo "HAND-EDIT banner and the edit is lost on the next build."
+            exit 1
+          fi
+          untracked="$(git ls-files --others --exclude-standard -- specs registry)"
+          if [ -n "$untracked" ]; then
+            echo "::error::The build produced files that are not committed:"
+            echo "$untracked"
+            exit 1
+          fi

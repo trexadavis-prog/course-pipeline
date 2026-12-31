@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate1-props-script-supported-good",
+  "gate": "quality_check_1",
+  "kind": "good",
+  "label": "PASS",
+  "block": "props_page",
+  "artifactScope": "segment_props",
+  "inputExcerpt": "Research Segment 3:\nNo production props are required. This segment uses hand gestures only.\n",
+  "externalArtifact": null,
+  "expectedDecision": "accept",
+  "defectCodes": [],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [
+    "EG1-C3",
+    "EG1-C6"
+  ],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": "gate1-props-from-staff-notes-bad",
+  "rationale": [
+    "An honest empty segment. Nothing is staged that the approved script does not stage."
+  ],
+  "notGoldBecause": [],
+  "source": null,
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_1.yaml",
+    "sha256": "c27d3392dfb44c0b186489cf554c084570f2486b2bf7c40e56ac052f04abd184"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

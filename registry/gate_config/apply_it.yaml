@@ -1,0 +1,444 @@
+# Stage 3 (Apply It Options 3.1 & Apply It Cleanup 3.2) deterministic rules.
+#
+# Every section carries `source` quoting `specs/skills/stage-3/skill-3.1/SKILL.md`,
+# `specs/skills/stage-3/skill-3.2/SKILL.md`, or `specs/lesson-template.md` verbatim.
+# `tests/test_stage3_4_lane.py` verifies every quote against the file it cites.
+
+version: 1
+
+option_fields:
+  module: module
+  category: category
+  letter: letter
+  rank: rank
+  body: body
+  break_id: break_id
+  vocabulary: vocabulary
+
+module_sections:
+  heading: "(?im)^[ \\t]*[-*]?[ \\t]*\\**(Check It|Apply It|Review It)\\**"
+
+# --- Learn It 3-segment merge & Scripts sync (Stage 3.1) -----------------
+learn_it_merge:
+  source:
+    file: specs/skills/stage-3/skill-3.1/SKILL.md
+    section: "Description; Lesson outline; Entry gate"
+    quote: >-
+      merges four-video lessons into three Learn Its, syncs scripts ... Every
+      lesson has exactly three Learn Its and two breaks. ... Stop for the ID if
+      the Scripts subitem is missing, has other than three or four Research
+      segments
+  expected_learn_its: 3
+  allowed_script_segments: [3, 4]
+
+# --- LMS NotionLessonParser.IsBlockTypeHeading ---------------------------
+block_headings:
+  source:
+    file: specs/lesson-template.md
+    section: "The rules"
+    quote: >-
+      Blocks are ALL-CAPS lines inside a toggle. ... Variant labels on block
+      headings go in parentheses, never after a dash. ... No colon inside an
+      ALL-CAPS line.
+  min_length: 2
+  max_length: 40
+  valid_pattern: '^[A-Z][A-Z0-9 &/]{1,39}(?:\s*\([^()\n]{1,40}\))?$'
+
+# --- FAITH HOOK presence in Check It & Apply It --------------------------
+faith_hooks:
+  source:
+    file: specs/lesson-template.md
+    section: "The rules"
+    quote: >-
+      Both Check It and Apply It open with a FAITH HOOK block (Prompt for Check
+      It; Prompt and Recommended Block for Apply It).
+  required_sections:
+    - Check It
+    - Apply It
+
+# --- fixed category order per section ------------------------------------
+category_order:
+  source:
+    file: specs/skills/stage-3/skill-3.1/SKILL.md
+    section: "Counts and fixed order"
+    quote: >-
+      Category order inside every block is fixed, because the LMS importer
+      depends on it: - CHECK IT: KNOWLEDGE CHECK → NOTEBOOK - APPLY IT:
+      KNOWLEDGE CHECK → DISCUSSION → ACTIVITY → Explore toggle → LOOK FOR →
+      NOTEBOOK
+  order:
+    - KNOWLEDGE CHECK
+    - DISCUSSION
+    - ACTIVITY
+    - EXPLORE
+    - LOOK FOR
+    - NOTEBOOK
+  by_section:
+    Check It:
+      - KNOWLEDGE CHECK
+      - NOTEBOOK
+    Apply It:
+      - KNOWLEDGE CHECK
+      - DISCUSSION
+      - ACTIVITY
+      - EXPLORE
+      - LOOK FOR
+      - NOTEBOOK
+    Review It:
+      - ACTIVITY
+
+# --- counts by section and phase -----------------------------------------
+module_counts:
+  source:
+    file: specs/skills/stage-3/skill-3.1/SKILL.md
+    section: "Counts and fixed order"
+    quote: >-
+      Totals: Phase 2/3 — Check It 4 · Apply It 13 · Review It 2 · 19 options.
+      Phase 1 — Check It 4 · Apply It 13 · Review It 6 · 23 options.
+  sections:
+    Check It:
+      KNOWLEDGE CHECK: 2
+      NOTEBOOK: 2
+    Apply It:
+      KNOWLEDGE CHECK: 2
+      DISCUSSION: 2
+      ACTIVITY: 2
+      EXPLORE: 4
+      LOOK FOR: 1
+      NOTEBOOK: 2
+    Review It:
+      by_phase:
+        "1":
+          ACTIVITY: 6
+        "2":
+          ACTIVITY: 2
+        "3":
+          ACTIVITY: 2
+  totals_by_phase:
+    "1": 23
+    "2": 19
+    "3": 19
+  lettered:
+    - KNOWLEDGE CHECK
+    - DISCUSSION
+    - ACTIVITY
+    - NOTEBOOK
+  unlettered:
+    - EXPLORE
+    - LOOK FOR
+  letters: [A, B]
+
+# --- no recommendation marker anywhere -----------------------------------
+recommendation_markers:
+  source:
+    file: specs/skills/stage-3/skill-3.1/SKILL.md
+    section: "Counts and fixed order"
+    quote: >-
+      This Skill writes no Recommended marker anywhere; explicit ID selections
+      decide what the Apply It Cleanup Skill keeps.
+  patterns:
+    - pattern: "(?im)^\\s*\\**Recommended\\**\\s*:(?!\\s*Block\\b)"
+      says: "a Recommended field"
+    - pattern: "(?i)\\b(best choice|top pick|strongest option|preferred option)\\b"
+      says: "a recommendation in other words"
+
+# --- Explore nested toggle & 4 separate ALL-CAPS blocks ------------------
+explore_fields:
+  source:
+    file: specs/skills/stage-3/skill-3.1/SKILL.md
+    section: "The core field-format rules that break imports (1)"
+    quote: >-
+      Explore: all items sit inside ONE nested toggle titled Explore, after
+      Activity and before Look For. Each item starts with one block-type line —
+      VIDEO (one video), EXPLORE LINK (one article or page), or EXPLORE (two
+      related links) — then Block Title: → Instructions: → Link: (EXPLORE adds
+      Instructions 2: and Link 2:). No Image: field. ... history.com is banned.
+  allowed_block_types:
+    - VIDEO
+    - EXPLORE LINK
+    - EXPLORE
+  order:
+    - Block Title
+    - Instructions
+    - Link
+  two_link_extra_order:
+    - Instructions 2
+    - Link 2
+  forbidden_fields:
+    - field: Image
+      says: "an `Image:` field, which Explore no longer carries"
+  forbidden_patterns:
+    - pattern: '(?i)(?<![a-z0-9-])history\.com\b'
+      says: "banned domain history.com"
+
+# --- 6-field Project shell -----------------------------------------------
+project_shell:
+  source:
+    file: specs/skills/stage-3/skill-3.1/SKILL.md
+    section: "The core field-format rules that break imports (2)"
+    quote: >-
+      Project shell: the first toggle in # Record, every phase, with Title:,
+      Instructions:, Instructions richtext:, Workbook:, Printable:, and Project
+      Overview:, in that order. No Worksheet field.
+  order:
+    - Title
+    - Instructions
+    - Instructions richtext
+    - Workbook
+    - Printable
+    - Project Overview
+  forbidden_fields:
+    - Worksheet
+
+# --- Look For blank instructor placeholder -------------------------------
+look_for_fields:
+  source:
+    file: specs/skills/stage-3/skill-3.1/SKILL.md
+    section: "The core field-format rules that break imports (3)"
+    quote: >-
+      Look For: a LOOK FOR heading, Prompt: [To be added by instructor], and
+      empty Images: and Image Key: labels in Apply It, in every phase. No hunt
+      content, image prompts, Teacher Notes, Answer Key, Follow-up, or Link.
+  prompt_value: "[To be added by instructor]"
+  order:
+    - Prompt
+    - Images
+    - Image Key
+  forbidden_fields:
+    - Teacher Notes
+    - AI Image Prompt
+    - Answer Key
+    - Follow-up
+    - Link
+
+# --- Review It rules (verbatim objectives, VOCABULARY, P1 titles, no Quiz Prep)
+review_it_rules:
+  source:
+    file: specs/skills/stage-3/skill-3.1/SKILL.md
+    section: "Old-format conversion; Counts and fixed order; Learning Objectives; Core rules"
+    quote: >-
+      Quiz Preparation blocks and quiz-prep Knowledge Checks in Review It ...
+      REVIEW IT, Phase 1: LEARNING OBJECTIVES → ACTIVITY ×3 (one per objective,
+      each opening with Block Title: 1. Keyword, Block Title: 2. Keyword, Block
+      Title: 3. Keyword) → VOCABULARY ... This Skill copies the three
+      objectives word for word, in order, into Review It's LEARNING OBJECTIVES
+      block. ... VOCABULARY: a Vocabulary List: field with one bullet per term
+      the Learn Its actually teach
+  forbidden_patterns:
+    - pattern: "(?i)\\bQuiz\\s+Preparation\\b"
+      says: "a retired Quiz Preparation block"
+  phase_1_objective_title_pattern: '(?im)^\s*\**Block Title\**\s*:\**\s*{obj}\.\s+\S+'
+
+importable_lines:
+  source:
+    file: specs/skills/stage-3/skill-3.1/SKILL.md
+    section: "The core field-format rules that break imports"
+    quote: >-
+      No block quotes in importable content — every line must be a labeled
+      field.
+  block_quote_pattern: "(?m)^\\s*>"
+
+# --- Activity format labels ----------------------------------------------
+activity_labels:
+  source:
+    file: specs/skills/stage-3/skill-3.1/SKILL.md
+    section: "Quality rules the reviewers actually check (Activity)"
+    quote: >-
+      Activity options use different canonical format labels: (Competition)
+      (Bring Back) (Handout) (Experiment) (Build). Phase 1 uses only (Movement)
+      and (Participation).
+  canonical:
+    - "(Competition)"
+    - "(Bring Back)"
+    - "(Handout)"
+    - "(Experiment)"
+    - "(Build)"
+    - "(Movement)"
+    - "(Participation)"
+  by_phase:
+    "1":
+      - "(Movement)"
+      - "(Participation)"
+    "2":
+      - "(Competition)"
+      - "(Bring Back)"
+      - "(Handout)"
+      - "(Experiment)"
+      - "(Build)"
+    "3":
+      - "(Competition)"
+      - "(Bring Back)"
+      - "(Handout)"
+      - "(Experiment)"
+      - "(Build)"
+  label_pattern: "\\((?!Option\\b)(?!\\s*\\))[A-Z][A-Za-z ]{2,24}\\)"
+
+# --- forbidden fields ----------------------------------------------------
+forbidden_fields:
+  source:
+    file: specs/skills/stage-3/skill-3.1/SKILL.md
+    section: "Quality rules the reviewers actually check"
+    quote: >-
+      Never output Estimated Time, Age Calibration, Direction, Chain, Hunt
+      Type, Grouping, Debrief, or Recommended.
+  fields:
+    - Estimated Time
+    - Age Calibration
+    - Direction
+    - Chain
+    - Hunt Type
+    - Grouping
+    - Debrief
+
+# --- homeschool-safe contexts --------------------------------------------
+homeschool_contexts:
+  source:
+    file: specs/skills/stage-3/skill-3.1/SKILL.md
+    section: "Quality rules the reviewers actually check"
+    quote: >-
+      Homeschool-safe contexts. No hallways, lockers, cafeterias, bells,
+      recess, or "your school."
+  forbidden:
+    - pattern: "(?i)\\bhallways?\\b"
+      says: "hallways"
+    - pattern: "(?i)\\blockers?\\b"
+      says: "lockers"
+    - pattern: "(?i)\\bcafeterias?\\b"
+      says: "cafeterias"
+    - pattern: "(?i)\\blunch lines?\\b"
+      says: "lunch lines"
+    - pattern: "(?i)\\brecess\\b"
+      says: "recess"
+    - pattern: "(?i)\\bprincipal's office\\b"
+      says: "the principal's office"
+    - pattern: "(?i)\\byour school\\b"
+      says: "\"your school\""
+
+# --- vocabulary sequencing -----------------------------------------------
+vocabulary_sequencing:
+  source:
+    file: specs/skills/stage-3/skill-3.1/SKILL.md
+    section: "Quality rules the reviewers actually check"
+    quote: >-
+      Content sequencing. Check It uses Learn It 1; Apply It uses Learn Its
+      1–2; Review It uses Learn Its 1–3. Never introduce a vital new term or
+      fact; flag upstream defects to the Research Script Skill.
+  route_to: stage-1-skill-1
+  defect: script
+
+# --- Stage 3.1 owns no prep lists ----------------------------------------
+prep_ownership:
+  source:
+    file: specs/skills/stage-3/skill-3.1/SKILL.md
+    section: "Does not own"
+    quote: >-
+      This Skill creates no preparation content beyond the Preparation toggle
+      shell. After ID selection, the Apply It Cleanup Skill writes the
+      Preparation toggle content. Discarded options never flow into Preparation
+      or Lesson Assembly.
+  forbidden_headings:
+    - pattern: "(?im)^\\s*#*\\s*\\**\\s*Materials List\\b"
+      says: "a Materials List"
+    - pattern: "(?im)^\\s*#*\\s*\\**\\s*Printables?\\s*(List)?\\s*:?\\s*$"
+      says: "a Printables list"
+    - pattern: "(?im)^\\s*#*\\s*\\**\\s*Lesson Prep\\b"
+      says: "a Lesson Prep page"
+    - pattern: "(?im)^\\s*#*\\s*\\**\\s*Prep List\\b"
+      says: "a prep list"
+
+# --- Stage 3.2 cleanup ---------------------------------------------------
+cleanup:
+  source:
+    file: specs/skills/stage-3/skill-3.2/SKILL.md
+    section: "Cleanup — a required deliverable"
+    quote: >-
+      This Skill is not complete — and the Lesson Quiz Skill must not begin —
+      until every block is cleaned of discarded options, option identifiers,
+      and Activity format labels
+  option_identifier_patterns:
+    - pattern: "(?i)\\bOption\\s+[AB]\\b"
+      says: "an \"Option A/B\" label"
+    - pattern: "(?im)^\\s*#*\\s*\\**\\s*(KNOWLEDGE CHECK|DISCUSSION|ACTIVITY|NOTEBOOK)\\s+[AB]\\b"
+      says: "a lettered category heading"
+    - pattern: "(?im)^\\s*\\(?[AB][).]\\s+\\S"
+      says: "a lettered list item"
+  working_fields:
+    - Angle
+    - Burning Question
+    - AI Image Prompt
+
+# --- Stage 3.2 back-to-back ACTIVITY pairs -------------------------------
+activity_pairs:
+  source:
+    file: specs/skills/stage-3/skill-3.2/SKILL.md
+    section: "One version for every learner; Field-format rules that break imports (2)"
+    quote: >-
+      this Skill writes each selected Activity as a pair — Audience: Teacher
+      followed by Audience: Student — with the same title and academic goal ...
+      Activity pair field order: Title → Instructions → Link → Teacher Notes
+      (Teacher only) → Answer Key (both versions, whenever there are answers) →
+      Online Accommodations (Teacher only). Only the two Activity versions
+      carry an Audience: line. Online or Zoom text never goes in Instructions
+      or Teacher Notes.
+  teacher_order:
+    - Title
+    - Instructions
+    - Link
+    - Teacher Notes
+    - Answer Key
+    - Online Accommodations
+  student_order:
+    - Title
+    - Instructions
+    - Link
+    - Answer Key
+  student_forbidden_fields:
+    - Teacher Notes
+    - Online Accommodations
+    - Online Accommodation
+  online_patterns:
+    - pattern: "(?i)\\bzoom\\b"
+      says: "Zoom"
+    - pattern: "(?i)\\bbreakout\\s+rooms?\\b"
+      says: "breakout rooms"
+    - pattern: "(?i)\\bonline\\s+(?:class(?:es)?|teacher|learners?|students?)\\b"
+      says: "online class instructions"
+    - pattern: "(?i)\\bwebcam\\b"
+      says: "webcam"
+
+# --- Stage 3.2 Materials toggle ------------------------------------------
+materials_toggle:
+  source:
+    file: specs/lesson-template.md
+    section: "The rules"
+    quote: >-
+      Materials is one toggle: Instructions, Apply It Supplies, then Printables.
+      Every supply is its own bullet — split an activity's supplies into
+      separate bullets — and say which activity it's for ... Apply It Supplies
+      should not include basic supplies that students are expected to have in
+      every lesson such as paper, pencil, or notebook. ... Keep it to one
+      printable per lesson, and only when the lesson needs it.
+  required_fields:
+    - Instructions
+    - Apply It Supplies
+  max_printables: 1
+  basic_stationery_patterns:
+    - pattern: "(?i)(?<!colored\\s)\\bpencils?\\b"
+      says: "pencil"
+    - pattern: "(?i)\\b(?:notebook|lined|loose-leaf|plain|blank|scratch)?\\s*paper\\b(?<!graph paper)(?<!wax paper)(?<!sandpaper)(?<!construction paper)(?<!tissue paper)(?<!filter paper)(?!\\s+(?:cups?|towels?|plates?|clips?|bags?|straws?|fasteners?)\\b)"
+      says: "basic paper"
+    - pattern: "(?i)\\bnotebooks?\\b"
+      says: "notebook"
+    - pattern: "(?i)\\berasers?\\b"
+      says: "eraser"
+
+# --- host-lms colon-prefixed prose trap inside fields -------------------------
+colon_prose_trap:
+  source:
+    file: specs/lesson-template.md
+    section: "The rules"
+    quote: >-
+      No line inside a field may start like a label. A transcript or instruction
+      sentence that ends in a colon, or starts with a few words and a colon
+      ("Here's the trick:"), is read as a new field and splits the text.
+  pattern: '^[ \t]*(?![-*]\s)(?!\d+\.\s)\**(?P<label>[A-Za-z][A-Za-z0-9 ’''&/()\-]{0,50}?)\**[ \t]*:(?![/0-9])\**(?:[ \t]+.*|[ \t]*)$'

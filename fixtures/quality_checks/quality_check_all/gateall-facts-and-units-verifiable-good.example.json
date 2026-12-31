@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gateall-facts-and-units-verifiable-good",
+  "gate": "quality_check_all",
+  "kind": "good",
+  "label": "PASS",
+  "block": "learn_it_script",
+  "artifactScope": "learn_it_videos_2_to_4",
+  "inputExcerpt": "That push came on June 28th, 1914 in a town called Sarajevo [sair-uh-YAY-voh],\nwhich at the time was part of a nation called Austria-Hungary.\n\n\u2026\n\nBUT Britain had promised to protect Belgian neutrality in an old treaty from 1839.\n\n\u2026\n\nBy its end, WWI had claimed around 20 million lives.\n\n\u2026\n\nIn 1915 a German submarine torpedoed the Lusitania, a British passenger liner.\n\nNearly 1,200 people drowned, including 128 Americans.\n\n\u2026\n\nImagine you\u2019re huddled in a muddy ditch, and the enemy is dug in to a similar\ntrench just a hundred yards away across the dark of \"no man's land.\"\n",
+  "externalArtifact": null,
+  "expectedDecision": "accept",
+  "defectCodes": [],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [
+    "EGJ-C18",
+    "EGJ-C13"
+  ],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": "gateall-scale-analogy-wrong-bad",
+  "rationale": [
+    "This is the repair of gateall-scale-analogy-wrong-bad. The pre-edit draft carried a fabricated scale analogy \u2014 20 million grains of rice as \"about 20\" one-pound bags, off by roughly 45x. The edit deleted the analogy and left the casualty figure to stand on its own: \"By its end, WWI had claimed around 20 million lives.\"",
+    "EGJ-C18 asks whether every fact, name, date and statistic is real and verifiable. Each claim here is checkable against ordinary reference sources: the Sarajevo date, the 1839 treaty guaranteeing Belgian neutrality, the Lusitania's 1915 sinking with nearly 1,200 dead including 128 Americans, and a ~20 million total war-death figure.",
+    "EGJ-C13 passes because the one measurement in the recorded script \u2014 \"a hundred yards away\" \u2014 is US customary, and the draft converts nothing, so there is no converted number to get wrong. The pre-edit draft failed C13 through the rice analogy's arithmetic, which is gone.",
+    "Named figures are spelled with pronunciation guides (Sarajevo, Gavrilo Princip) rather than approximated, which is what makes them verifiable rather than merely plausible.",
+    "Scope note: this record asserts C18 and C13 only. Other criteria and the deterministic caps are judged on their own records \u2014 see docs/followup-good-script-fails-hard-caps.md for two caps this same draft does not clear."
+  ],
+  "notGoldBecause": [],
+  "source": "History P3 L1 After Edits, the ID's post-edit draft, supplied 21 Sep 2026",
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_all.yaml",
+    "sha256": "b1bce776b179858d612eae7712faf71f07795997ace115ba3e45e800d3ac08d9"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-21"
+}

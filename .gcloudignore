@@ -1,0 +1,12 @@
+#!include:.gitignore
+
+.git/
+.github/
+deployment/
+docs/
+sources/
+tests/
+scripts/
+artifacts/
+*.tfplan
+*.tfstate*

@@ -1,0 +1,118 @@
+# The unit pass -- the only gate that reads more than one lesson.
+#
+# Where it sits (Visual Spec, build-order row 9: "Runs over a course too: once
+# every lesson in a unit has passed, a unit-level pass checks cross-lesson
+# commitments against the ledger"):
+#
+#   lesson 1 ... lesson 8, each through <Quality Check ALL> -> emit
+#                                 |
+#                                 +--> <Quality Check UNIT>, once, over the unit
+#
+# It is NOT in any pipeline, and the registry checks that it is not: a lesson
+# run has one lesson in it, so a gate that compares lessons cannot be a step in
+# one. It runs after the unit's last lesson passes, over the ledger and the
+# finished runs. `src/lesson_engine/unit_pass.py` runs it.
+#
+# WHY IT IS NOT A MODEL CALL. Every criterion here is a fact about the
+# commitment ledger, so it is decided by reading rows, not by judgement. It is
+# written as a quality check anyway, and loaded by the same loader, because it
+# answers the same question at the same shape: named criteria, each sourced to
+# a skill entry point, each owned by the stage that has to change. A person
+# reading a unit verdict beside a lesson verdict reads one thing, not two.
+#
+# WHAT THE LEDGER CANNOT DO ON ITS OWN. `UNIQUE(unit, commitment_type, value)`
+# makes a duplicate row impossible -- but a second lesson claiming a value the
+# first already owns is not refused, it is silently absorbed as an existing
+# row, and the second lesson ships having taught someone else's term. The two
+# checks here are exactly the two the constraint leaves open:
+#
+#   * a lesson claims a value the ledger already attributes to another lesson,
+#     or claims one that never reached the ledger at all;
+#   * two lessons claim values that are the same once case and punctuation are
+#     set aside -- different rows to SQLite, the same word to a student.
+#
+# ONE CRITERION PER COMMITMENT TYPE. The owner of a duplicate depends on which
+# block carried it, so there is one criterion per type and each names its own
+# owner. Which type a criterion is about, and which of the two checks decides
+# it, is bound in `CHECKS` in `unit_pass.py` -- beside the check, not inferred
+# from rule prose. That module refuses to run if a criterion has no check, if
+# the registry declares a commitment type no criterion covers, or if the blocks
+# below are not exactly the blocks the registry commits. A new type (props,
+# hooks, scriptures) therefore fails loudly instead of going unchecked.
+#
+# Every criterion carries `source`: the skill entry point and the wording it is
+# lifted from. This folder is OUTSIDE the static skills tree; skill text may not
+# edit or bypass it. Its sha256 is stamped on every verdict.
+version: 1
+id: quality_check_unit
+label: QUALITY CHECK UNIT
+judges:
+  # No `step_id`: a whole-scope gate names no step. The blocks are the two the
+  # registry declares as ledger commitments, by name.
+  scope: unit
+  blocks:
+    - vocabulary_terms
+    - source_claims
+retry_cap: 0
+on_exhausted: human_correction
+criteria:
+  - id: EGU-C1
+    title: No lesson teaches a vocabulary term another lesson in the unit already owns
+    owner: script
+    rule: >-
+      FAIL if any `vocabulary_terms` value a lesson claims is recorded in the
+      ledger against a different lesson in the same unit, or is not recorded in
+      the ledger at all. The first lesson to claim a term owns it for the unit;
+      a later lesson naming the same term is teaching a term the course map
+      placed somewhere else. A claim with no ledger row is the same defect
+      unobserved -- nothing stops the next lesson claiming it too.
+    source:
+      file: specs/skills/stage-1/skill-1/SKILL.md
+      section: Harness binding (repository wiring)
+      quote: "`vocabulary_terms` (list, ledger commitment type `vocabulary`)"
+  - id: EGU-C2
+    title: Two lessons do not claim the same vocabulary term in two spellings
+    owner: script
+    rule: >-
+      FAIL if two lessons in the unit claim `vocabulary_terms` values that are
+      different strings but identical once case, punctuation and spacing are
+      set aside. The ledger's uniqueness constraint compares exact text, so
+      "Photosynthesis." and "photosynthesis" are two rows and one word. The
+      course map assigns vocabulary per lesson; two lessons holding the same
+      word under two spellings is the assignment broken, not honoured.
+    source:
+      file: specs/skills/stage-1/skill-1/SKILL.md
+      section: Entry gate
+      quote: >-
+        The ID-approved Step 0 course map supplies course and unit context,
+        lesson identity, objective, Know–Do–Become, vocabulary, assessment
+        direction, and progression.
+  - id: EGU-C3
+    title: No lesson cites a source another lesson in the unit already owns
+    owner: reason_relate
+    rule: >-
+      FAIL if any `source_claims` value a lesson claims is recorded in the
+      ledger against a different lesson in the same unit, or is not recorded in
+      the ledger at all. A scripture or quotation already carried by an earlier
+      lesson is not new evidence in a later one, and a claim that never reached
+      the ledger leaves the same source free to be claimed again.
+    source:
+      file: specs/skills/stage-1/skill-1.2/SKILL.md
+      section: Harness binding (repository wiring)
+      quote: "`source_claims` (list, ledger commitment type `source`)"
+  - id: EGU-C4
+    title: Two lessons do not cite the same source in two spellings
+    owner: reason_relate
+    rule: >-
+      FAIL if two lessons in the unit claim `source_claims` values that are
+      different strings but identical once case, punctuation and spacing are
+      set aside. The per-lesson caps the skill enforces -- at most five
+      sources, at most one scripture -- are counted per lesson, so nothing in a
+      single run can see the same reference arriving twice in a unit under two
+      spellings.
+    source:
+      file: specs/skills/stage-1/skill-1.2/SKILL.md
+      section: Procedure (step 3)
+      quote: >-
+        Curate one finalized source set: three sources by default, never more
+        than six, and at most two of any one type.

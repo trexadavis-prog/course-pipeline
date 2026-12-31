@@ -1,0 +1,28 @@
+{
+  "_comment": [
+    "STUB structure schema used only by focused placement tests.",
+    "The real gold-standard tree is earth_science.json.",
+    "This fixture tree exists so the placement-validation seam is genuinely",
+    "exercised: it declares real (fixture) slots and REJECTS everything else,",
+    "exactly as the production schema will. Do not add wildcard units or lessons;",
+    "a stub that always passes silently bypasses the seam it exists to prove.",
+    "Do not use this stub for a real course run."
+  ],
+  "schema_version": 1,
+  "course": "stub-course",
+  "units": {
+    "unit-01": {
+      "lessons": {
+        "u01-l01": {
+          "phase": "core"
+        },
+        "u01-l02": {
+          "phase": "core",
+          "artifacts": [
+            "lesson_final"
+          ]
+        }
+      }
+    }
+  }
+}

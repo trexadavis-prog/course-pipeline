@@ -1,0 +1,22 @@
+{
+  "contract_version": "v1",
+  "send_back_id": "sb-u01-l01-0001",
+  "kind": "send_back",
+  "lms_course_id": "crs-earth-systems-01",
+  "lms_lesson_id": "les-u01-l01",
+  "from_checkpoint_id": "gospel_principle_selection",
+  "target_step_id": "stage-1-skill-1",
+  "mode": "keep_my_edits",
+  "notes": [
+    {
+      "block_name": "gospel_bridge_options",
+      "defect_category": "gospel_bridge",
+      "text": "Option 2 repeats Unit 1 Lesson 2's stewardship angle; replace with an order-in-creation option."
+    }
+  ],
+  "requested_by": {
+    "lms_user_id": "usr-id-kylee",
+    "workflow_role": "ID"
+  },
+  "requested_at": "2026-12-18T01:22:00Z"
+}

@@ -1,0 +1,408 @@
+# The ID feedback corpus, item by item, with its disposition.
+#
+# SOURCE: the `Peer Review Checklist` page, read from the frozen snapshot at
+# `sources/notion-snapshot` (page 3686ba6c-5a0d-8086-8de5-c1cd9f9f207e). The
+# stage that used to carry a migrated copy retired with the Step 0-5 pivot;
+# the page itself is what CLAUDE.md's build-order table means by "The
+# existing ID feedback corpus becomes the unit-test fixtures".
+#
+# WHY THIS FILE EXISTS. The checklist mixes two kinds of item freely, and the
+# split is not marked in the source. "Replace every instance of BCE with BC" is
+# a string scan. "Faith Connection is a principle, not a summary of lesson
+# events, and doesn't feel forced" is a reading of the whole lesson. Building
+# gates for the first kind and quietly ignoring the second would leave most of
+# the ID's feedback unenforced with nothing recording that it had been dropped.
+#
+# So every item is listed, and every item has a `disposition`:
+#
+#   gate       -- deterministic; a named gate enforces it, with a finding code
+#   judgment   -- requires reading; a judgment criterion of Eval Gate ALL (ADR 0007)
+#   no_rule    -- judgment, and the corpus supplies NO rule for it, so no criterion exists. Not
+#                 a gap this build fills by inventing one; recorded so the gap
+#                 is visible. Same discipline as C's `critic_counterpart: none`.
+#   out_of_scope -- real feedback, but not about one lesson (cross-lesson or
+#                 cross-unit), so a per-lesson gate cannot see it.
+#
+# `tests/test_id_feedback_corpus.py` asserts that every `gate` item has a
+# fixture that actually trips its code, and that this file covers every
+# checkbox in the migrated source. An item added to the checklist and not
+# classified here fails the build.
+
+version: 1
+
+source:
+  file: sources/spec-snapshot/pages/3686ba6c-5a0d-8086-8de5-c1cd9f9f207e.json
+  page: "Peer Review Checklist"
+  quote: >-
+    Use Pass / Needs edit / Question as you review. Capture your notes at the
+    bottom and share the one high-leverage fix first.
+
+items:
+
+  # --- unit-level ---------------------------------------------------------
+  - id: ID-01
+    section: "Instructional arc of the unit"
+    text: "Produce a clear summary of the unit's arc"
+    disposition: out_of_scope
+    why: "unit-scoped narrative; not derivable from one lesson's artifact"
+
+  - id: ID-02
+    section: "Instructional arc of the unit"
+    text: "Confirm every lesson serves the arc"
+    disposition: out_of_scope
+    why: "cross-lesson"
+
+  - id: ID-03
+    section: "Lesson cadence map"
+    text: "one-line signature move / tone descriptor for each lesson"
+    disposition: out_of_scope
+    why: "cross-lesson"
+
+  - id: ID-04
+    section: "Lesson cadence map"
+    text: "If a student missed the title, could they still tell what kind of day this was?"
+    disposition: judgment
+    why: "a reading of the lesson's character"
+    criterion: none
+
+  - id: ID-05
+    section: "BC / AD convention"
+    text: "Replace every instance of BCE with BC and CE with AD"
+    disposition: gate
+    gate: hard_caps
+    code: era_convention
+
+  - id: ID-06
+    section: "Indigenous ↔ European framing"
+    text: "Refer to both groups as nations; treat both as empirical equals; remove any shaming tone"
+    disposition: no_rule
+    why: >-
+      framing and tone across a whole lesson. No rule in
+      specs/skills/critic/P*.md (now the EGJ- criteria of Eval Gate ALL) covers it, because it comes from the ID checklist
+      rather than from a phase check document.
+
+  - id: ID-07
+    section: "Repetition audit"
+    text: "surface content repeated without instructional payoff"
+    disposition: out_of_scope
+    why: "explicitly cross-lesson: 'scan across all lessons in the unit'"
+
+  - id: ID-08
+    section: "Setting sweep"
+    text: "scan the unit for classroom-only assumptions in the recorded KNOW scripts"
+    disposition: gate
+    gate: hard_caps
+    code: plural_address
+    partial: >-
+      The deterministic half is the direct-address terms ("class", "everyone",
+      "your classmates"). Whether a SCENARIO presumes a classroom is judgment
+      -- see ID-24.
+
+  # --- 1) Academic Concept + Faith Connection ------------------------------
+  - id: ID-09
+    section: "1) Academic Concept + Faith Connection"
+    text: "Academic Concept is present as a single sentence (hard cap: ~25 words max)"
+    disposition: gate
+    gate: hard_caps
+    code: field_word_cap_exceeded
+
+  - id: ID-10
+    section: "1) Academic Concept + Faith Connection"
+    text: "Academic Concept includes cause + mechanism + outcome"
+    disposition: no_rule
+    why: "a reading of the sentence's logical content"
+
+  - id: ID-11
+    section: "1) Academic Concept + Faith Connection"
+    text: "Academic Concept matches the scripted core and is echoed there"
+    disposition: no_rule
+    why: "requires judging whether two passages say the same thing"
+
+  - id: ID-12
+    section: "1) Academic Concept + Faith Connection"
+    text: "Faith Connection is present as a single sentence (hard cap: ~25 words max)"
+    disposition: gate
+    gate: hard_caps
+    code: field_word_cap_exceeded
+
+  - id: ID-13
+    section: "1) Academic Concept + Faith Connection"
+    text: "Faith Connection is a principle, not a summary of lesson events, and doesn't feel forced"
+    disposition: no_rule
+    why: "explicitly a judgment of feel"
+
+  - id: ID-14
+    section: "1) Academic Concept + Faith Connection"
+    text: "Academic Concept and Faith Connection feel parallel"
+    disposition: no_rule
+    why: "explicitly a judgment of feel"
+
+  # --- 2) Need-to-know focus ----------------------------------------------
+  - id: ID-15
+    section: "2) Need-to-know focus"
+    text: "Lesson has 3–5 essential ideas max"
+    disposition: no_rule
+    why: >-
+      Countable only if the lesson labels its essential ideas, and nothing in
+      the corpus says it does. The same shape as C's `labelled_input` rules,
+      and with the same answer: not invented here.
+
+  - id: ID-16
+    section: "2) Need-to-know focus"
+    text: "No vocab term is introduced unless it is used"
+    disposition: no_rule
+    why: >-
+      Whether every introduced term is later used is a whole-lesson reading.
+      The migrated Phase 2 rule that counted bolded words against video #4
+      (P2-G08) was retired with the pre-Step 0-5 gate suite; a Step 0-5 gate
+      for this must be written against the Step pages once snapshotted.
+
+  - id: ID-17
+    section: "2) Need-to-know focus"
+    text: "Closing includes a clean synthesis"
+    disposition: no_rule
+    why: "a reading of the closing"
+
+  # --- 3) Alignment of activities ------------------------------------------
+  - id: ID-18
+    section: "3) Alignment of activities to objectives"
+    text: "Each activity supports at least one essential idea; has a clear prompt and success criteria; includes a debrief"
+    disposition: no_rule
+    why: "three readings of instructional fit"
+
+  - id: ID-19
+    section: "3) Alignment of activities to objectives"
+    text: >-
+      Top-of-list activity flag — identify the learning activity listed first
+      under each section and surface it to the Instructional Designer
+    disposition: gate
+    gate: id_feedback
+    code: top_of_list_activity
+    on_fail: report
+    why: >-
+      The ID asked to be SHOWN these, not to have them changed: "Surface these
+      to the Instructional Designer so they can verify". So it reports.
+
+  - id: ID-20
+    section: "3) Alignment of activities to objectives"
+    text: >-
+      Inline answer keys for every interactive activity, in table form,
+      placed inline immediately after the activity
+    disposition: gate
+    gate: id_feedback
+    code: missing_answer_key
+
+  # --- 4) Coherence ---------------------------------------------------------
+  - id: ID-21
+    section: "4) Coherence of the learning arc"
+    text: "Hook creates anticipation; lesson answers the hook; progression is logical"
+    disposition: no_rule
+    why: "readings of the lesson's arc"
+
+  - id: ID-22
+    section: "4) Coherence of the learning arc"
+    text: >-
+      Reason & Relate ending check — flag any closing line that mentions
+      "next lesson", "see you there", or otherwise hands the moment off
+    disposition: gate
+    gate: hard_caps
+    code: reason_relate_hands_off
+    # The checklist names the Reason & Relate close. Asked on 21 Sep 2026
+    # whether the same ban covers the end of the last recorded Learn It
+    # video, the ID said yes, so the cap scans both roles. `text` above is
+    # still the checklist's own wording and is not edited to match.
+    extended_by_id: >-
+      21 Sep 2026 — the same ban applies to the end of the last recorded
+      Learn It video. hard_caps `reason_and_relate_ending.applies_to_blocks`
+      is [become_reason_and_relate, learn_it_scripts].
+    partial: >-
+      The two named phrases only. The ID's own approved close ("Next time,
+      we'll see… / I'll see you then.") hands off in shape but matches
+      neither phrase, and is not flagged.
+
+  # --- 5) Clarity + teachability -------------------------------------------
+  - id: ID-23
+    section: "5) Clarity + teachability"
+    text: "Directions are concrete; materials realistic; prompts age-appropriate; timing plausible"
+    disposition: judgment
+    criterion: EGJ-C11
+    why: >-
+      Age-appropriateness has a rule in the corpus (P2-C07 / P3-C04, now EGJ-C11).
+      The other three do not, and are not invented here.
+
+  - id: ID-24
+    section: "5) Clarity + teachability"
+    text: >-
+      Estimated time per activity — the AI estimates and inserts a time
+      estimate next to every learning activity
+    disposition: gate
+    gate: id_feedback
+    code: missing_time_estimate
+
+  - id: ID-25
+    section: "5) Clarity + teachability"
+    text: >-
+      Voice / "sounds like AI" audit — too many words, too few words,
+      cut-worthy sentences
+    disposition: judgment
+    criterion: EGJ-C05
+    why: "the AI-language rule, which every phase's check file carries (EGJ-C05)"
+
+  - id: ID-26
+    section: "5) Clarity + teachability"
+    text: "Sentence fragments — flag incomplete sentences that read as stylistic flourishes"
+    disposition: judgment
+    criterion: EGJ-C05
+    why: >-
+      The cleanup spec's section H ("Choppy fragment-heavy prose") is the same
+      rule, and it is a language repair rather than a gate: deciding whether a
+      fragment is a flourish or an error is a reading.
+
+  # --- 6) Accuracy ----------------------------------------------------------
+  - id: ID-27
+    section: "6) Accuracy + precision"
+    text: "Claims are accurate and defensible; generalizations framed carefully; terms used consistently"
+    disposition: judgment
+    criterion: EGJ-C18
+    why: "fact checking, which the P2 check file carries (EGJ-C18)"
+
+  - id: ID-28
+    section: "6) Accuracy + precision"
+    text: "Working links verification — click through every link and confirm each one loads"
+    disposition: no_rule
+    why: >-
+      Opening a link needs a network request, which no deterministic gate
+      makes; the source's own instruction on uncertainty is to leave it rather
+      than guess. The migrated rule that recorded "links not opened" (P2-G09)
+      was retired with the pre-Step 0-5 gate suite.
+
+  # --- 7) Evidence of learning ---------------------------------------------
+  - id: ID-29
+    section: "7) Evidence of learning"
+    text: "Students must explain a mechanism and apply the concept to a new example"
+    disposition: no_rule
+    why: "a reading of what the tasks demand"
+
+  # --- 8) Natural voice & template drift (Phase 1) -------------------------
+  - id: ID-30
+    section: "8) Natural voice & template drift"
+    text: >-
+      Banned phrase scan — "dear one", "happy giggle", pet names for the
+      viewer, written-out emotional stage directions. Any hit = Needs edit.
+    disposition: gate
+    gate: hard_caps
+    code: banned_phrase
+    partial: >-
+      The two named phrases are exact. "Pet names for the viewer" and
+      "written-out emotional stage directions" are open categories, and
+      enumerating them would be inventing the list the source declined to
+      write.
+
+  - id: ID-31
+    section: "8) Natural voice & template drift"
+    text: "Sibling flow comparison — skim the same KNOW video number in sibling lessons"
+    disposition: out_of_scope
+    why: "explicitly cross-lesson"
+
+  - id: ID-32
+    section: "8) Natural voice & template drift"
+    text: "Visitor integration — a removable visitor is tacked on"
+    disposition: no_rule
+    why: "a reading of whether removing the visitor leaves a hole"
+
+  - id: ID-33
+    section: "8) Natural voice & template drift"
+    text: "Read-aloud test — if any line would sound scripted-sweet or robotic, flag it"
+    disposition: judgment
+    criterion: EGJ-C05
+
+  # --- 9) Home-learner setting audit ---------------------------------------
+  - id: ID-34
+    section: "9) Home-learner setting audit"
+    text: "Hook scenario works at home — flag anything that presumes classmates, a desk, a bell, a hallway"
+    disposition: no_rule
+    why: >-
+      The SCENARIO half of the setting audit. The direct-address half is
+      ID-08 and is a gate; judging whether an imagined scene presumes a
+      classroom is not.
+
+  - id: ID-35
+    section: "9) Home-learner setting audit"
+    text: >-
+      No classroom-only direct address — "class", "everyone", "your
+      classmates", "the person next to you", "turn to your partner", "raise
+      your hand", "boys and girls"
+    disposition: gate
+    gate: hard_caps
+    code: plural_address
+
+  - id: ID-36
+    section: "9) Home-learner setting audit"
+    text: "Materials are home-available"
+    disposition: no_rule
+    why: "a reading of what an ordinary home contains"
+
+  - id: ID-37
+    section: "9) Home-learner setting audit"
+    text: "Video and student module agree — the video is what needs the edit, not the module"
+    disposition: no_rule
+    why: "cross-artifact reading, and it prescribes WHICH artifact to fix"
+
+  - id: ID-38
+    section: "9) Home-learner setting audit"
+    text: "Section C setting check is filled in — a blank field means the check was never made"
+    disposition: gate
+    gate: self_check
+    code: unchecked_item
+
+  # --- 10) Production feasibility ------------------------------------------
+  - id: ID-39
+    section: "10) Production feasibility"
+    text: >-
+      Prop demonstrations are filmable front-facing — flag any overhead camera
+      note in a script; the studio does not have the rig
+    disposition: gate
+    gate: hard_caps
+    code: overhead_camera_note
+    on_fail: report
+
+  - id: ID-40
+    section: "10) Production feasibility"
+    text: >-
+      Prop lists are complete — the italicized prop-prep line at the top of
+      each video lists every object the teacher touches
+    disposition: gate
+    gate: id_feedback
+    code: missing_prop_prep_line
+    partial: >-
+      PRESENCE of the prop-prep line is exact. Whether it lists every object
+      the teacher touches requires reading the script against the line, which
+      is judgment and has no rule in the corpus.
+
+  - id: ID-41
+    section: "10) Production feasibility"
+    text: >-
+      Scenario callbacks match the current scenario — a callback to a retired
+      scenario is a hard error
+    disposition: no_rule
+    why: >-
+      Requires knowing which scenario is current, which only a reader of the
+      hook can say. Named a "hard error" by the ID, and there is no rule for
+      it anywhere in the corpus -- the most consequential gap in this table.
+
+  # --- post-lesson ----------------------------------------------------------
+  - id: ID-42
+    section: "Post-Lesson Structure Check completeness"
+    text: >-
+      All three lists must be in table format — Prop List, Links Needed,
+      Handouts Needed, each rendered as a table
+    disposition: gate
+    gate: id_feedback
+    code: post_lesson_list_not_a_table
+    conflict: >-
+      The Step 1 documents RETIRED the Post-Lesson Structure Check from the
+      lesson page on Aug 13, 2026 ("Never place either one on the lesson
+      page"), while stating that both checks are still required as
+      pre-delivery verification reported to the ID. So this gate checks the
+      lists wherever the artifact carries them and does NOT require them on
+      the page. See the PR description.

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gateall-p3-learn-it-word-budget-overrun-bad",
+  "gate": "quality_check_all",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "learn_it_script",
+  "artifactScope": "learn_it_videos_1_to_4",
+  "inputExcerpt": "WORD COUNT: 2996\n\nCourse: Modern US History (Phase 3 \u00b7 Grades 6\u20138)\nUnit 1: America & World War\nLesson 1: WWI Begins\n\n[Learn It Hook Video #1 \u2026 Learn It Video End #4, counted the way\nHardCapGate._word_budget counts \u2014 prop-prep lines excluded, the BECOME\nReason & Relate video outside learn_it_scripts and so not counted:\n  video #1  ~443 words\n  video #2  ~518 words\n  video #3  ~985 words\n  video #4  ~313 words\n  total     ~2,259 words\n  (BECOME Reason & Relate, not counted: ~595)]\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "LEARN_IT_WORD_BUDGET_OVERRUN"
+  ],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [],
+  "deterministicGates": [
+    {
+      "gate": "hard_caps",
+      "codes": [
+        "word_budget_exceeded"
+      ]
+    }
+  ],
+  "gap": null,
+  "pairedWith": null,
+  "rationale": [
+    "Phase 3's band in registry/gate_config/hard_caps.yaml is 1,000\u20131,100 words with hard_max 1,200, scoped per_lesson_learn_it_total.",
+    "The recorded Learn It videos carry ~2,259 spoken words: over twice the band's top and ~88% over the ceiling. Video #3 alone (~985) is most of a lesson's budget.",
+    "This never reaches a judge. hard_caps stops the run before the model call, which is why expectedFailingCriteria is empty and no EGJ criterion repeats the count.",
+    "The 2996 in the document's own header counts stage directions and the BECOME Reason & Relate video; the gate's scope is the recorded Learn It total, hence the two numbers.",
+    "Counted the way the gate counts, so the figure is comparable with the post-edit draft's ~1,240 (docs/followup-good-script-fails-hard-caps.md). The edit cut ~45% of the recorded script and is still over the ceiling."
+  ],
+  "notGoldBecause": [],
+  "source": "History P3 L1 Before Edits, ID's pre-edit draft, supplied 21 Sep 2026",
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_all.yaml",
+    "sha256": "b1bce776b179858d612eae7712faf71f07795997ace115ba3e45e800d3ac08d9"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-21"
+}

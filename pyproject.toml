@@ -1,0 +1,385 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lesson-engine"
+version = "0.2.0"
+description = "Harness + orchestrator for the skills-based lesson-authoring pipeline"
+# 3.11 floor: lesson_engine.runstate uses enum.StrEnum.
+requires-python = ">=3.11"
+dependencies = [
+    "a2a-sdk[http-server]>=1.0,<2",
+    "aiohttp>=3.13.4",
+    "gcsfs>=2024.11.0",
+    "google-adk[gcp,otel-gcp]>=2.6.0,<3.0.0",
+    "google-cloud-firestore>=2.34.1",
+    "opentelemetry-resourcedetector-gcp<=1.12.0a0",
+    "PyYAML>=6.0",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+lint = [
+    "jsonschema>=4.20",
+    "pytest>=7.4",
+    "pytest-cov>=5.0",
+    "import-linter>=2.0",
+    "mypy>=1.11",
+    "ruff>=0.6",
+    "types-PyYAML>=6.0",
+    "types-requests>=2.31",
+]
+dev = [
+    "jsonschema>=4.20",
+    "pytest>=7.4",
+    "pytest-cov>=5.0",
+    "import-linter>=2.0",
+    "mypy>=1.11",
+    "ruff>=0.6",
+    # Typed stubs for the two runtime dependencies. Without these, mypy treats
+    # yaml.* and requests.* as Any and the strict gates below stop catching the
+    # thing they exist to catch.
+    "types-PyYAML>=6.0",
+    "types-requests>=2.31",
+]
+
+[project.scripts]
+lesson-engine = "lesson_engine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# PEP 561. Without this marker the package is thoroughly annotated and none of
+# it ships: an importer of `lesson_engine` sees `Any` for every symbol, however
+# strict the checks below are. The marker only becomes honest once the whole
+# package type-checks, which is why it lands with the strict settings and not
+# before.
+[tool.setuptools.package-data]
+lesson_engine = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["load_test", "eval", "integration"]
+addopts = "-q"
+# `migration/` is one-off tooling that is deliberately NOT packaged (see
+# packages.find above, which looks only under src). Tests still need to import
+# it, so the repo root goes on the path for the test run only.
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+# `specs/` and `registry/steps/` are build output (see the "Specs match their
+# build" CI step). Nothing under them is Python, but excluding them keeps a
+# stray future artifact from being linted and then "fixed" out of sync with
+# its generator.
+extend-exclude = ["specs", "registry/steps", "graphify-out"]
+
+[tool.ruff.lint]
+# Deliberately not "ALL". Each family earns its place: correctness (E/F/W),
+# import hygiene (I) which keeps the import-linter contracts below readable,
+# modern syntax for the 3.11 floor (UP), likely-bug patterns (B), comprehension
+# and simplification cleanups (C4/SIM), Ruff's own checks (RUF), and the
+# flake8-bandit set (S).
+#
+# `S` is Bandit's rule set, and it is here because CodeQL is not available: this
+# repository is private on a personal account, so code scanning needs GitHub
+# Advanced Security and a CodeQL workflow would be permanently red. `S` covers
+# the part of that ground that matters most here -- hardcoded credentials,
+# `shell=True`, `eval`, insecure temp files, unverified requests -- and it runs
+# in the lint step that already exists rather than as a second scanner.
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RUF", "S"]
+ignore = [
+    # Line length is advisory here. The gate configs and sentinel names produce
+    # long literals that wrapping makes less readable, not more.
+    "E501",
+    # Typographic characters are the subject matter, not a mistake. The gate
+    # configs and the migrated language-cleanup spec carry literal tables of
+    # curly quotes, em dashes, and non-breaking spaces precisely so the gates can
+    # detect and normalise them. Flagging those literals as "ambiguous" would
+    # mean annotating every entry in the table that exists to name them.
+    "RUF001",
+    "RUF002",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests deliberately build partial objects and shadow fixtures. They also
+# assert (S101 -- that is what a test is) and carry obviously fake tokens and
+# secrets as emitter fixtures (S105/S106). Real committed credentials are
+# gitleaks' job, in the Security workflow, and it scans the tests too.
+"tests/*" = ["B008", "B011", "S101", "S105", "S106"]
+"tests/**/*" = ["B008", "B011", "S101", "S104", "S105", "S106", "S603", "SIM102"]
+
+[tool.mypy]
+python_version = "3.11"
+# `app` is the Agent Runtime boundary: it is checked as strictly as the
+# engine because it is the layer that decides what a deployed request may do.
+files = ["src/lesson_engine", "app"]
+mypy_path = "src"
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+no_implicit_optional = true
+check_untyped_defs = true
+
+# The ratchet reached the top. `gates/` went strict first -- it is the safety
+# layer CLAUDE.md calls non-negotiable -- and the rest of the package followed;
+# there is no longer a per-module carve-out, and adding one back is a decision,
+# not a convenience. Do not relax these to make an unrelated change pass; fix
+# the annotation instead.
+#
+# `warn_return_any` is the setting doing the least obvious work: it catches a
+# declared return type that is a claim rather than a check, which is exactly
+# what an untyped value crossing a seam produces.
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+disallow_untyped_calls = true
+disallow_any_generics = true
+disallow_subclassing_any = true
+disallow_untyped_decorators = true
+warn_return_any = true
+no_implicit_reexport = true
+strict_equality = true
+extra_checks = true
+
+# The Agent Engine template package ships no type information. Only the
+# reasoning_engine adapter imports it, and that adapter is exercised by the
+# runtime contract tests rather than by the type checker.
+[[tool.mypy.overrides]]
+module = ["agentplatform.*", "google.cloud.storage"]
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["lesson_engine"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = true
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+    "@(abc\\.)?abstractmethod",
+    "class .*\\(Protocol\\):",
+    "\\.\\.\\.",
+]
+
+# Per-file coverage floors, enforced by scripts/check_coverage_floors.py after
+# the test step. `fail_under` above is an average, and an average is the wrong
+# shape for a codebase whose job is refusal: a gate's uncovered lines are its
+# `raise` and its `findings.append`, so a module can lose exactly the branches
+# that say no while well-covered modules elsewhere hold the total green.
+#
+# Every file that decides whether a lesson ships carries its own floor, and the
+# floor only moves up. Numbers are the measured percentage rounded down; they
+# were verified identical under 3.11 and 3.13, so a floor cannot fail one
+# matrix leg on its own. Lowering one is allowed and must say why in the commit.
+[tool.coverage-floors]
+# The gate suite.
+#
+# Lowered 16 Sep 2026 with the Step 0-5 pivot: artifact, caps, checks/links,
+# id_feedback was written against the retired stage set and is not wired to any
+# Step 0-5 registry row yet, so the mock pipeline runs that used to cover its
+# module-shape branches no longer exist. The stage-shaped gates that were
+# removed with that stage set (docs/gate-reconciliation.md, note 9) also carried
+# the tests that exercised artifact, caps, catalog, configs and delivery most
+# deeply, so those floors were reset to their measured values in
+# the Step 0-5 cleanup. They move back up as Step 0-5 gates are written against
+# the snapshotted Step pages.
+"src/lesson_engine/gates/__init__.py" = 100
+"src/lesson_engine/gates/artifact.py" = 83
+# Stage 1 lane, build-order row 3: the break-marker hard rule and Stage 1.2's
+# Reason & Relate / FAITH HOOK deterministic gate.
+"src/lesson_engine/gates/break_markers.py" = 100
+"src/lesson_engine/gates/reason_relate.py" = 96
+# The readers those lanes share for decoding a block and quoting evidence.
+# Small, pure, and pinned by tests/test_gate_blockread.py, so it holds at 100.
+"src/lesson_engine/gates/blockread.py" = 100
+# Stage 3 and Stage 4 lane, build-order row 6. Both modules are pure rule
+# checks over one block, so the suite carries a fixture per finding code
+# (tests/test_stage3_4_lane.py). Measured 18 Sep 2026 at 96 each; floors a
+# point under, the same rule as the review block below.
+"src/lesson_engine/gates/apply_it.py" = 95
+"src/lesson_engine/gates/lesson_quiz.py" = 95
+# Stage 5 lane, build-order row 7: the LMS write boundary. Two gates over
+# one assembled page, with a fixture per finding code
+# (tests/test_stage5_lane.py).
+"src/lesson_engine/gates/lms_record.py" = 95
+"src/lesson_engine/gates/caps.py" = 89
+"src/lesson_engine/gates/catalog.py" = 81
+"src/lesson_engine/gates/checkpoint.py" = 100
+"src/lesson_engine/gates/configs.py" = 78
+"src/lesson_engine/gates/delivery.py" = 75
+# Raised 19 Sep 2026 to the measured value: these five landed above their
+# provisional 90 and stayed there through the critic retirement, so the
+# ratchet closes on what the suite actually covers.
+"src/lesson_engine/gates/quality_check.py" = 100
+"src/lesson_engine/trajectory.py" = 100
+# Build-order row 9: the whole-lesson gate and the unit pass behind it.
+# Both are pure functions over a run record and a ledger read, so the suite
+# carries a fixture per criterion, per routing rule and per refusal
+# (tests/test_quality_check_all.py, tests/test_unit_pass.py). Measured 18 Sep 2026
+# at 95 and 98; floors set at the measured value, the same rule as the gates
+# above.
+"src/lesson_engine/gate_load.py" = 95
+"src/lesson_engine/unit_pass.py" = 98
+
+# The human review surface, build-order row 5. It decides nothing itself, but
+# it is the only path a person's judgement takes into the run -- a verdict it
+# drops is a correction lost. Measured 18 Sep 2026 (packet 92, desk 96,
+# page 92); floors a point under, same rule as the block below.
+"src/lesson_engine/review/packet.py" = 91
+"src/lesson_engine/review/desk.py" = 95
+"src/lesson_engine/review/page.py" = 91
+"src/lesson_engine/review/delivery.py" = 95
+"src/lesson_engine/gates/id_feedback.py" = 89
+"src/lesson_engine/gates/links.py" = 100
+# Stage 5 lane, build-order row 7: the entry table joins the three
+# pre-flight gates already here. Measured 18 Sep 2026 at 97; floor a
+# point under, same rule as the blocks above.
+"src/lesson_engine/gates/preflight.py" = 96
+"src/lesson_engine/gates/protocol.py" = 96
+"src/lesson_engine/gates/rejected_leak.py" = 95
+"src/lesson_engine/gates/structural.py" = 91
+
+# Outside gates/, but still on the path that decides what ships.
+# Raised 18 Sep 2026: tests/test_stage5_lane.py covers the Stage 5
+# assembler, including what it writes when a delivered input is absent
+# or damaged. Measured at 99; floor a point under.
+# Adjusted 09 Oct 2026: added real Gemini runner prompt instructions and repair handling (measured 95.17%).
+"src/lesson_engine/generators.py" = 95
+# Added 21 Sep 2026: every shape the quality-check loader refuses is now pinned
+# (tests/test_quality_checks.py). A definition nobody reviewed is a rule nobody
+# agreed to, so the refusals are the module. Measured 100; floor at 99.
+"src/lesson_engine/quality_checks.py" = 99
+"src/lesson_engine/job.py" = 90
+# Adjusted 09 Oct 2026: consolidated ladder modules with unparseable repair handling (measured 94.72%).
+"src/lesson_engine/ladder.py" = 94
+"src/lesson_engine/commit_protocol.py" = 94
+"src/lesson_engine/decision_validation.py" = 94
+"src/lesson_engine/ledger.py" = 94
+"src/lesson_engine/oracles.py" = 100
+"src/lesson_engine/registry.py" = 100
+"src/lesson_engine/runner.py" = 98
+"src/lesson_engine/sentinels.py" = 96
+"src/lesson_engine/specs.py" = 96
+"src/lesson_engine/structure.py" = 90
+
+# Agent Runtime enforcement path: routing policy, durable storage, ledger
+# backends. Measured 2026-09-06 (routing 100, run_storage 100,
+# model_router 96, firestore_ledger 95, gcs_store 90); floors sit a point
+# under so a rounding change does not fail the build, a real drop does.
+"src/lesson_engine/firestore_ledger.py" = 93
+"src/lesson_engine/gcs_store.py" = 89
+"src/lesson_engine/model_router.py" = 95
+"src/lesson_engine/routing.py" = 100
+
+# Curriculum extension seams: layered spec precedence and the typed
+# source-bundle loader. Measured 2026-09-07 (curriculum 97, source_bundle 99);
+# floors a point under, same rule as above.
+"src/lesson_engine/curriculum.py" = 96
+"src/lesson_engine/source_bundle.py" = 98
+
+# Course Builder Slices 1-5: LMS bot client, pure DAG policy, and StepJobService.
+"src/lesson_engine/builder_policy.py" = 96
+"src/lesson_engine/lms_client.py" = 95
+"src/lesson_engine/step_jobs.py" = 88
+
+# Dependency direction inside the flat lesson_engine package. Enforced by
+# tests/test_architecture.py running `lint-imports`. The package stays flat on
+# purpose -- these contracts are the architecture, the folder layout is not.
+[tool.importlinter]
+root_package = "lesson_engine"
+
+[[tool.importlinter.contracts]]
+name = "Engine layering: orchestration -> runners -> gates -> services -> data -> errors"
+type = "layers"
+containers = ["lesson_engine"]
+# Modules on one line share a layer and may not import each other.
+layers = [
+    "cli | step_jobs",
+    # review sits on the engine's line, so neither may import the other. The
+    # review surface therefore cannot run a stage, and the engine cannot be
+    # written to depend on a human interface being present.
+    "engine | review",
+    # unit_pass compares finished lessons against the ledger. It runs after a
+    # run rather than inside one, so it sits above the runners and below the
+    # CLI that calls it; nothing in the engine reaches down for it.
+    "commit_protocol | corrections | ladder | unit_pass",
+    "runner",
+    # Three policy-neutral mechanics modules, peers so none may import
+    # another. stage_attempt prepares one stage-generator call and reads its
+    # reply; quality_check_policy holds the quality checks' retry ladder, the two
+    # overrides that protect a person's decision, and finding-to-stage
+    # routing; checkpoint_policy holds what a reviewer's decision sets off --
+    # whose edit is whose, which steps an approval stamps, when a send-back
+    # is one too many, and how the run ends when a checkpoint ends it.
+    # The engine owns when any of them runs.
+    "builder_policy | checkpoint_policy | quality_check_policy | stage_attempt",
+    "fanin | gates",
+    "decision_validation | skillchain",
+    "approvals | config | emitters | generators | intake | lms_client | notifier | structure",
+    # The mock run mode's block content: ~700 lines of payload builders behind
+    # one method. It sits below the seam so `generators` can import it, and types
+    # the request structurally rather than importing GenerationRequest back upward.
+    "fake_payloads",
+    "model_router",
+    # source_bundle turns the job's pointer into loaded, hashed content; the
+    # runners consume it, gcs_store supplies the Cloud Storage reader.
+    "firestore_ledger | gcs_store | source_bundle",
+    "escalation | job | ledger | oracles | registry | runstore | specs",
+    # curriculum holds the overlay identifiers and precedence order that job,
+    # skillchain and runstore all read; it depends on nothing but errors.
+    "curriculum | quality_checks | routing | trajectory",
+    # gate_load derives the escalation metric from a finished run record and
+    # imports nothing: it observes the run, it takes no part in one.
+    "gate_load | runstate | sentinels",
+    "errors",
+]
+
+[[tool.importlinter.contracts]]
+name = "Gates stay pure: no side-effect seams, no ledger writes"
+type = "forbidden"
+source_modules = ["lesson_engine.gates"]
+forbidden_modules = [
+    "lesson_engine.emitters",
+    "lesson_engine.notifier",
+    "lesson_engine.escalation",
+    "lesson_engine.ledger",
+]
+
+[[tool.importlinter.contracts]]
+name = "The review surface records human judgement and produces none of the work it judges"
+type = "forbidden"
+source_modules = ["lesson_engine.review"]
+forbidden_modules = [
+    # It never writes skill text, gates, quality-check definitions, the schema,
+    # the ledger or the orchestrator -- verdicts and edits only.
+    "lesson_engine.gates",
+    "lesson_engine.structure",
+    "lesson_engine.ledger",
+    "lesson_engine.firestore_ledger",
+    "lesson_engine.engine",
+    "lesson_engine.commit_protocol",
+    "lesson_engine.cli",
+    "lesson_engine.runner",
+    "lesson_engine.ladder",
+    "lesson_engine.corrections",
+    # A human node is never a model call, so the surface holds no generator, no
+    # router and no model client to make one with.
+    "lesson_engine.generators",
+    "lesson_engine.model_router",
+    "lesson_engine.emitters",
+]
+
+[[tool.importlinter.contracts]]
+name = "StepRunner stays the simple reference runner: no notifier, escalation, or emit"
+type = "forbidden"
+source_modules = ["lesson_engine.runner"]
+forbidden_modules = [
+    "lesson_engine.notifier",
+    "lesson_engine.escalation",
+    "lesson_engine.emitters",
+]

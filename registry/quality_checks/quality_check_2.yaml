@@ -1,0 +1,172 @@
+# Quality Check 2 -- checks the quiz items the ID actually selected.
+#
+# Where it sits (Visual Spec, Stage 0-5 diagram, build-order row 6):
+#   stage-4-skill-4 -> [ASSESSMENT SELECTION] -> <Quality Check 2> -> stage-5-skill-5
+# It is the one quality check that runs AFTER a human node rather than before one,
+# because the page says so outright: "The ID's selection then passes through
+# Quality Check 2." The bank is a menu; what reaches a learner is the selection,
+# and the selection is what gets checked.
+#
+# The division of labour with the deterministic gates is deliberate.
+# `lesson_quiz_distribution` and `lesson_quiz_format` count and format-check
+# the whole bank at the agent step: the phase distribution, the scenario
+# items, the 12-word Phase 1 cap, the band, the numbering, and every format
+# rule the page says fails the import. None of that is repeated here. What is
+# left is the part no pattern can settle honestly -- whether an item is really
+# taught by this lesson's Learn It script, whether its explanation reteaches,
+# whether the items are distinct, and whether the wording suits the phase.
+#
+# How it runs: one stateless rubric call per attempt (purpose `quality_check`), one PASS or
+# FAIL line per criterion with quoted evidence. On a FAIL `stage-4-skill-4`
+# re-runs with the findings quoted back, up to `retry_cap` times; then the check
+# stops for a person (`on_exhausted: human_correction`). A selection a human
+# has already edited never goes back to the model.
+#
+# Every criterion carries `source`: the spec file and the wording it is lifted
+# from. A criterion with no source is refused by the loader
+# (lesson_engine.quality_checks). Changing this file is a reviewed PR; its sha256
+# is stamped on every verdict.
+#
+# NOTE ON ROOT TYPE: a mapping without `steps` or `sequence`, so
+# `StepRegistry.load`'s glob ignores it as a step file; the quality-check loader
+# reads this folder by name.
+
+version: 1
+id: quality_check_2
+label: QUALITY CHECK 2
+judges:
+  step_id: stage-4-skill-4
+  blocks: [lesson_quiz_selected]
+retry_cap: 2
+on_exhausted: human_correction
+
+criteria:
+  - id: EG2-C1
+    title: Every selected item is taught by this lesson's Learn It script
+    rule: >-
+      For each selected item, point to the segment of `learn_it_script` that
+      teaches the fact the item scores. An item whose supporting segment cannot
+      be named, or whose depth goes past what the script actually taught, is a
+      FAIL; quote the item and say what the script does and does not teach.
+    source:
+      file: specs/skills/stage-4/skill-4/SKILL.md
+      section: "The core rule"
+      quote: >-
+        Every question must be supported by a Learn It script inside the
+        current lesson's Research section. Nothing else is assessable.
+
+  - id: EG2-C2
+    title: No item is drawn from a forbidden source
+    rule: >-
+      No selected item may score a fact that reaches the learner only through
+      Reason & Relate, Apply It, a Knowledge Check, Discussion, Activity,
+      Explore, Look For or Notebook, the Introduction and Preparation, Project
+      content, a previous lesson or unit, or an objective, outline, memory card
+      or manifest. Where an idea appears in both Learn It and a forbidden
+      section, the item must assess the version and depth Learn It taught.
+      Quote the item and name the section it actually came from.
+    source:
+      file: specs/skills/stage-4/skill-4/SKILL.md
+      section: "The core rule (Forbidden as sources)"
+      quote: >-
+        A fact that appears only in Check It, Apply It, or Review It is not
+        assessable — IDs and teachers choose which options to use, so those
+        blocks cannot prove every learner received the instruction. ... If an
+        idea appears in both Learn It and a forbidden section, assess only the
+        version and depth the current lesson's Learn It actually taught.
+
+  - id: EG2-C3
+    title: Every Explanation reteaches the concept
+    rule: >-
+      Each selected item's Explanation must state the fact, relationship,
+      cause, comparison, definition or sequence being assessed, in language a
+      learner of this phase reads. An Explanation that only validates the
+      answer, restates it, adds a second answer, qualifies an ambiguous item or
+      patches a flawed question is a FAIL -- and so is a false True/False item
+      whose Explanation does not give the accurate correction. Quote the
+      Explanation.
+    source:
+      file: specs/skills/stage-4/skill-4/SKILL.md
+      section: "Explanations — reteach the concept"
+      quote: >-
+        Every Explanation must reteach the assessed concept — state the
+        relevant fact, relationship, cause, comparison, definition, or sequence
+        in clear student-facing language for the phase. ... For a false
+        True/False item, state the accurate correction. Never use an
+        Explanation to add a second answer, qualify an ambiguous item, or
+        repair a flawed question — repair the question.
+
+  - id: EG2-C4
+    title: Answer integrity and distractor quality hold
+    rule: >-
+      Each selected item must have exactly one defensible correct answer, with
+      every distractor clearly wrong to a learner who understood the script and
+      still plausible to one who did not. An item with two defensible answers,
+      no correct answer, or a giveaway distractor is a FAIL; quote the item and
+      say which answer is in question.
+    source:
+      file: specs/skills/stage-4/skill-4/SKILL.md
+      section: "Procedure (step 5)"
+      quote: >-
+        Run the quality gates: source fidelity (no R&R/Spiral),
+        distinctness, no leakage, answer integrity, distractor quality
+        (balanced lengths), reading level, coverage balance, no unsupported
+        facts.
+
+  - id: EG2-C5
+    title: The selected items are distinct and none leaks another's answer
+    rule: >-
+      No two selected items may assess the same fact in the same way, and no
+      item's wording, options or Explanation may hand a learner the answer to
+      another selected item. Quote both items when they collide.
+    source:
+      file: specs/skills/stage-4/skill-4/SKILL.md
+      section: "Procedure (step 5)"
+      quote: >-
+        Run the quality gates: source fidelity (no R&R/Spiral),
+        distinctness, no leakage, answer integrity, distractor quality
+        (balanced lengths), reading level, coverage balance, no unsupported
+        facts.
+
+  - id: EG2-C6
+    title: Wording sits at the phase's reading level and cognitive standard
+    rule: >-
+      Judge each selected item against the phase on the job: vocabulary,
+      sentence length and the reasoning the item demands. For Phase 1 that also
+      means no multi-step reasoning and no trick wording -- the two Phase 1
+      rules no deterministic gate can settle. Quote the wording that misses the
+      phase.
+    source:
+      file: specs/skills/stage-4/skill-4/SKILL.md
+      section: "Procedure (step 3); Phase distributions — exact"
+      quote: >-
+        Write items to the phase distribution and phase cognitive standard,
+        paraphrasing taught concepts rather than copying script sentences.
+
+  - id: EG2-C7
+    title: No generation metadata reached the selection
+    rule: >-
+      The coverage matrix, manifests, run logs, change logs, validation notes
+      and staff-only callouts are working reasoning. None of them may appear in
+      the selected items; quote anything that did.
+    source:
+      file: specs/skills/stage-4/skill-4/SKILL.md
+      section: "Explanations — reteach the concept"
+      quote: >-
+        Output no coverage matrices, manifests, run logs, change logs,
+        validation notes, staff-only toggles or callouts, or other generation
+        metadata anywhere on the lesson page.
+
+  - id: EG2-C8
+    title: Every scored response is auto-gradable
+    rule: >-
+      No selected item may need a human to score it. Short answer, essay,
+      drawing or any response requiring judgement is a FAIL, and an Explanation
+      standing in for a student response is one too. Quote the item.
+    source:
+      file: specs/skills/stage-4/skill-4/SKILL.md
+      section: "Format rules that fail the import"
+      quote: >-
+        Every scored response must be fully auto-gradable. No short answer,
+        essays, drawings, or anything needing human judgment. The Explanation
+        is keyed feedback, not a student response.

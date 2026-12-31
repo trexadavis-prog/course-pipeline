@@ -1,0 +1,276 @@
+{
+  "_comment": "2027-28 9-step / 5-role workflow DAG (`ID`, `SME`, `Editor`, `Video Editor`, `LMS`). Course pipeline: external SME outline (`course_outline` -> `course_scaffolding`) -> `course_outline_approval` [SME] -> `stage-0-skill-0` -> `course_map_review` [ID -> SME co-sign] -> `quality_check_0`. Lesson pipeline: `stage-1-skill-1` -> `gospel_principle_selection` [ID] -> `stage-1-skill-1.2` -> `lesson_plan_review` [ID -> SME co-sign] -> `stage-2-skill-2` -> `quality_check_1` -> `stage-3-skill-3.1` -> fork into Track A (`apply_it_selection` -> `stage-3-skill-3.2` -> `apply_it_cleanup_review` -> Phase 2/3 `stage-4-skill-4` / `assessment_selection` / `quality_check_2` -> `final_lesson_approval` [SME, `allows_reopen_script: true`]) and Track B (`script_review` [SME] -> `technical_script_edit` [Editor, `editable_blocks: [\"scripts_page\"]`] -> `video_production` [external `video_links`] -> `video_handoff` [Video Editor]) -> join at `stage-5-skill-5` -> `final_course_review` [ID] -> `quality_check_all` -> `emit`.",
+  "default": "lesson",
+  "pipelines": {
+    "course": {
+      "_comment": "Step 0: SME course outline intake and approval, Course Map generation, ID -> SME co-sign, and Quality Check 0.",
+      "emit_stage": null,
+      "sequence": [
+        {
+          "kind": "external",
+          "step_id": "course_outline",
+          "label": "COURSE OUTLINE",
+          "delivers": [
+            "course_scaffolding"
+          ]
+        },
+        {
+          "kind": "checkpoint",
+          "step_id": "course_outline_approval",
+          "label": "COURSE OUTLINE APPROVAL",
+          "reviewers": [
+            "SME"
+          ]
+        },
+        {
+          "kind": "stage",
+          "stage_id": 0,
+          "skill_id": "0"
+        },
+        {
+          "kind": "checkpoint",
+          "step_id": "course_map_review",
+          "label": "COURSE MAP REVIEW",
+          "reviewers": [
+            "ID",
+            "SME"
+          ],
+          "signoff_order": [
+            "ID",
+            "SME"
+          ]
+        },
+        {
+          "kind": "quality_check",
+          "step_id": "quality_check_0",
+          "label": "QUALITY CHECK 0"
+        }
+      ]
+    },
+    "lesson": {
+      "_comment": "Steps 1-9 for one lesson across Track A (Apply It & Assessment) and Track B (Video Track), joining at Step 5 Lesson Assembly.",
+      "emit_stage": "emit",
+      "sequence": [
+        {
+          "kind": "stage",
+          "stage_id": 1,
+          "skill_id": "1"
+        },
+        {
+          "kind": "checkpoint",
+          "step_id": "gospel_principle_selection",
+          "label": "GOSPEL PRINCIPLE & BREAK SELECTION",
+          "reviewers": [
+            "ID"
+          ],
+          "selects": [
+            {
+              "from": "gospel_bridge_options",
+              "to": "gospel_bridge_selected",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "from": "break_proposals",
+              "to": "breaks_selected",
+              "min": 2,
+              "max": 3
+            }
+          ]
+        },
+        {
+          "kind": "stage",
+          "stage_id": 1,
+          "skill_id": "1.2"
+        },
+        {
+          "kind": "checkpoint",
+          "step_id": "lesson_plan_review",
+          "label": "LESSON PLAN REVIEW",
+          "reviewers": [
+            "ID",
+            "SME"
+          ],
+          "signoff_order": [
+            "ID",
+            "SME"
+          ]
+        },
+        {
+          "kind": "stage",
+          "stage_id": 2,
+          "skill_id": "2"
+        },
+        {
+          "kind": "quality_check",
+          "step_id": "quality_check_1",
+          "label": "QUALITY CHECK 1"
+        },
+        {
+          "kind": "stage",
+          "stage_id": 3,
+          "skill_id": "3.1"
+        },
+        {
+          "kind": "checkpoint",
+          "step_id": "apply_it_selection",
+          "label": "APPLY IT SELECTION",
+          "depends_on": [
+            "stage-3-skill-3.1"
+          ],
+          "reviewers": [
+            "ID"
+          ],
+          "selects": [
+            {
+              "from": "apply_it_option_bank",
+              "to": "apply_it_options_selected",
+              "min": 1,
+              "max": null
+            }
+          ]
+        },
+        {
+          "kind": "stage",
+          "stage_id": 3,
+          "skill_id": "3.2"
+        },
+        {
+          "kind": "checkpoint",
+          "step_id": "apply_it_cleanup_review",
+          "label": "APPLY IT CLEANUP REVIEW",
+          "reviewers": [
+            "ID"
+          ]
+        },
+        {
+          "kind": "stage",
+          "stage_id": 4,
+          "skill_id": "4",
+          "phases": [
+            "2",
+            "3"
+          ]
+        },
+        {
+          "kind": "checkpoint",
+          "step_id": "assessment_selection",
+          "label": "ASSESSMENT SELECTION",
+          "phases": [
+            "2",
+            "3"
+          ],
+          "reviewers": [
+            "ID"
+          ],
+          "selects": [
+            {
+              "from": "lesson_quiz_bank",
+              "to": "lesson_quiz_selected",
+              "min": 1,
+              "max": null
+            }
+          ]
+        },
+        {
+          "kind": "quality_check",
+          "step_id": "quality_check_2",
+          "label": "QUALITY CHECK 2",
+          "phases": [
+            "2",
+            "3"
+          ]
+        },
+        {
+          "kind": "checkpoint",
+          "step_id": "final_lesson_approval",
+          "label": "FINAL LESSON APPROVAL",
+          "reviewers": [
+            "SME"
+          ],
+          "allows_reopen_script": true
+        },
+        {
+          "kind": "checkpoint",
+          "step_id": "script_review",
+          "label": "SCRIPT REVIEW",
+          "depends_on": [
+            "stage-3-skill-3.1"
+          ],
+          "reviewers": [
+            "SME"
+          ]
+        },
+        {
+          "kind": "checkpoint",
+          "step_id": "technical_script_edit",
+          "label": "TECHNICAL SCRIPT EDIT",
+          "reviewers": [
+            "Editor"
+          ],
+          "editable_blocks": [
+            "scripts_page"
+          ]
+        },
+        {
+          "kind": "external",
+          "step_id": "video_production",
+          "label": "VIDEO PRODUCTION",
+          "delivers": [
+            "video_links"
+          ]
+        },
+        {
+          "kind": "checkpoint",
+          "step_id": "video_handoff",
+          "label": "VIDEO HANDOFF",
+          "reviewers": [
+            "Video Editor"
+          ]
+        },
+        {
+          "kind": "stage",
+          "stage_id": 5,
+          "skill_id": "5",
+          "depends_on": [
+            "final_lesson_approval",
+            "video_handoff"
+          ]
+        },
+        {
+          "kind": "checkpoint",
+          "step_id": "final_course_review",
+          "label": "FINAL COURSE REVIEW",
+          "reviewers": [
+            "ID"
+          ]
+        },
+        {
+          "kind": "quality_check",
+          "step_id": "quality_check_all",
+          "label": "QUALITY CHECK ALL"
+        },
+        {
+          "kind": "stage",
+          "step_id": "emit"
+        }
+      ]
+    },
+    "unit_track": {
+      "parked": "unit test, unit project and unit prep are not part of the Stage 0-5 lesson workflow; they return when Notion documents them"
+    }
+  },
+  "defect_owners": {
+    "script": "stage-1-skill-1",
+    "break": "stage-1-skill-1",
+    "gospel_bridge": "stage-1-skill-1",
+    "reason_relate": "stage-1-skill-1.2",
+    "production": "stage-2-skill-2",
+    "teacher_activity": "stage-3-skill-3.1",
+    "apply_it_options": "stage-3-skill-3.1",
+    "student_adaptation": "stage-3-skill-3.2",
+    "apply_it_cleanup": "stage-3-skill-3.2",
+    "assessment": "stage-4-skill-4",
+    "prep_lms": "stage-5-skill-5"
+  }
+}

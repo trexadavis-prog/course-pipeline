@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate1-source-artifact-duplicate-bad",
+  "gate": "quality_check_1",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "production_handoff_manifest",
+  "artifactScope": "manifest_source_fields",
+  "inputExcerpt": "sourceArtifact: lesson marked “(DELETE DUP)”\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "WRONG_SOURCE_ARTIFACT",
+    "SOURCE_NOT_CURRENT",
+    "SOURCE_NOT_APPROVED"
+  ],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [],
+  "deterministicGates": [
+    {
+      "gate": "preflight_input_contract",
+      "codes": []
+    }
+  ],
+  "gap": "No EG1 criterion judges provenance. In the engine Agent 2 reads the named sentinel blocks of the run's own prior stage, so a duplicate page cannot be selected as input; the pre-flight input contract stops a run whose inputs are missing. This defect belongs to the manual Notion path, where a person chose the wrong page.",
+  "pairedWith": "gate1-source-artifact-current-good",
+  "rationale": [
+    "The Christmas Truce Props page documents an earlier Step 2 package generated from a duplicate lesson instead of the current approved lesson."
+  ],
+  "notGoldBecause": [],
+  "source": "Christmas Truce Props page, recorded correction",
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_1.yaml",
+    "sha256": "c27d3392dfb44c0b186489cf554c084570f2486b2bf7c40e56ac052f04abd184"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

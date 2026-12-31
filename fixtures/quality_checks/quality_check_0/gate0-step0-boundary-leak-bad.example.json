@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate0-step0-boundary-leak-bad",
+  "gate": "quality_check_0",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "course_map",
+  "artifactScope": "lesson_entry",
+  "inputExcerpt": "Faith Connection: Jesus helps us be brave.\nSelected gospel principle: Faith in Jesus Christ\nReason & Relate bridge: Aslan’s courage reminds us of Christ.\nProp: Lion puppet\nQuiz question: Who is Aslan?\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "MAP_FAITH_CONTENT_LEAKAGE",
+    "MAP_REASON_RELATE_LEAKAGE",
+    "MAP_PRODUCTION_LEAKAGE",
+    "MAP_ASSESSMENT_BANK_LEAKAGE"
+  ],
+  "expectedFailingCriteria": [
+    "EG0-C5"
+  ],
+  "exercisedCriteria": [],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": "gate0-step0-boundary-good",
+  "rationale": [
+    "Gospel principle, Faith Connection, bridge, prop and quiz item are each named in EG0-C5's rule as content the map may not contain. Every line here is quotable evidence."
+  ],
+  "notGoldBecause": [],
+  "source": null,
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_0.yaml",
+    "sha256": "1ce96c7dc7834abc68d6c085e4b9083e95a87cabd098165d38ea84bdbe9315d2"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

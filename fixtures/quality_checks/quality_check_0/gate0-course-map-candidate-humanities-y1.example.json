@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate0-course-map-candidate-humanities-y1",
+  "gate": "quality_check_0",
+  "kind": "candidate",
+  "label": "CANDIDATE",
+  "block": "course_map",
+  "artifactScope": "course_map_page",
+  "inputExcerpt": null,
+  "externalArtifact": "notion:b20eef7a-6df9-4906-9760-dced5c63fea5",
+  "expectedDecision": null,
+  "defectCodes": [],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": null,
+  "rationale": [
+    "Phase 1 Humanities Year 1 Course Map (American Classics) -- Step 0.",
+    "Four units, 32 lessons, course/unit/lesson Know-Do-Become, lesson questions, targets, vocabulary, observable objectives and phase-specific design: the shape Gate 0 judges."
+  ],
+  "notGoldBecause": [
+    "The page says it is awaiting ID review; Gate 0 judges the ID-approved map.",
+    "It carries 'Reviewer notes for ID', which do not belong inside a clean oracle.",
+    "Approval and spec-version metadata are not recorded on the page."
+  ],
+  "source": "Notion page, read 19 Sep 2026",
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_0.yaml",
+    "sha256": "1ce96c7dc7834abc68d6c085e4b9083e95a87cabd098165d38ea84bdbe9315d2"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

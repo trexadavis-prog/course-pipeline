@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate2-false-statement-corrective-explanation-good",
+  "gate": "quality_check_2",
+  "kind": "good",
+  "label": "PASS",
+  "block": "lesson_quiz_selected",
+  "artifactScope": "quiz_item",
+  "inputExcerpt": "1. Glass has the same orderly crystal structure as quartz because\nboth are made of silica.\n\nAnswer: False\n\nExplanation: Glass cools so fast that its insides freeze jumbled,\nwith no repeating pattern.\n",
+  "externalArtifact": null,
+  "expectedDecision": "accept",
+  "defectCodes": [],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [
+    "EG2-C1",
+    "EG2-C3",
+    "EG2-C8"
+  ],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": "gate2-generic-explanation-bad",
+  "rationale": [
+    "Supported by the current Research script.",
+    "Auto-gradable.",
+    "The explanation corrects the false statement and reteaches rather than saying 'the lesson says so'."
+  ],
+  "notGoldBecause": [],
+  "source": null,
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_2.yaml",
+    "sha256": "2c252e5b8585e2d11d8a288e99ccc4a99c2649b37735cdd97e53f8beabf37743"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

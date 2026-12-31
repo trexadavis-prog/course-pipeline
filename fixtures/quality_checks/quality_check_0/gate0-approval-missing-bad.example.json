@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate0-approval-missing-bad",
+  "gate": "quality_check_0",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "course_map",
+  "artifactScope": "status_line",
+  "inputExcerpt": "Step 0 status: Complete; awaiting ID review.\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "ID_APPROVAL_MISSING"
+  ],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [],
+  "deterministicGates": [],
+  "gap": "Approval is not a judge criterion. In the engine Gate 0 runs only after the COURSE MAP REVIEW node records a decision, so an unapproved map never reaches the judge. This example documents the manual Notion path, where a person could hand a draft to the gate.",
+  "pairedWith": null,
+  "rationale": [
+    "Gate 0 runs on the ID-approved map, not merely a completed draft."
+  ],
+  "notGoldBecause": [],
+  "source": null,
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_0.yaml",
+    "sha256": "1ce96c7dc7834abc68d6c085e4b9083e95a87cabd098165d38ea84bdbe9315d2"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

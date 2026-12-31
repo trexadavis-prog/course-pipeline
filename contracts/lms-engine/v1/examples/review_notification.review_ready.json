@@ -1,0 +1,17 @@
+{
+  "contract_version": "v1",
+  "notification_type": "review_ready",
+  "idempotency_key": "run-01JFAA01:lesson_plan_review:1:review_ready:ID",
+  "run_id": "run-01JFAA01",
+  "lms_course_id": "course-earth-sci-p3",
+  "lms_lesson_id": "lesson-u2-l3",
+  "track": "plan",
+  "step_id": "lesson_plan_review",
+  "label": "LESSON PLAN REVIEW",
+  "attempt": 1,
+  "action_roles": ["ID"],
+  "inform_roles": [],
+  "completed_roles": [],
+  "summary": "Lesson Plan Review is ready for ID sign-off (first half of ID -> SME co-sign).",
+  "at": "2026-12-19T19:15:00Z"
+}

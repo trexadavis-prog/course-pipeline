@@ -1,0 +1,67 @@
+# Deterministic rule for delivery links (Notion PACKAGE_NO_EXPIRING_LINKS).
+version: 1
+
+expiring:
+  source:
+    file: CLAUDE.md
+    section: "Non-negotiables carried into the code"
+    quote: "Notion image links expire after roughly an hour, and an expired fetch is reported only as a warning while the old image silently stays in place."
+  url_pattern: '(?i)\bhttps?://[^\s<>()\[\]"'']+'
+  # A URL matching any of these is signed or time-limited and cannot be
+  # published as-is; the asset has to be uploaded to durable storage first.
+  patterns:
+    - pattern: '(?i)[?&]X-Amz-(?:Expires|Signature|Credential|Date)='
+      label: "AWS pre-signed URL"
+    - pattern: '(?i)[?&](?:expirationTimestamp|expires|expiry|exp)=\d'
+      label: "URL with an expiry token"
+    - pattern: '(?i)//prod-files-secure\.s3\.'
+      label: "workspace file store (pre-signed)"
+    - pattern: '(?i)//file\.notion\.so/'
+      label: "workspace file proxy (time-limited)"
+    - pattern: '(?i)//s3\.[a-z0-9.-]*amazonaws\.com/secure\.notion-static\.com/'
+      label: "legacy workspace attachment store"
+    - pattern: '(?i)[?&]se=\d{4}-\d{2}-\d{2}'
+      label: "Azure SAS token (se= expiry)"
+
+# Deterministic rule for link well-formedness (#62).
+#
+# EGJ-C18 asks whether every link is "real and verifiable", and the judge
+# cannot fetch -- so the only part of that question it can answer is whatever
+# the text shows. The part that needs no fetch at all, whether the address is
+# even one a browser could resolve, is mechanical, and belongs here where it
+# costs no model call. What is left to the judge is everything this cannot
+# decide: whether a resolvable address points at the thing the line claims.
+#
+# `url_pattern` is deliberately the same expression as `expiring.url_pattern`;
+# tests/test_links_gate.py fails if the two drift apart, because two gates
+# reading the same line must agree on where a URL starts and ends.
+wellformed:
+  source:
+    file: specs/migrated/step1_check_p3.md
+    section: "E.1 No invented facts \u2014 escalate instead"
+    quote: >-
+      Every fact, story, statistic, name, date, and link used in an edit must be
+      real and verifiable. When a rule cannot be satisfied with confidence,
+      escalate instead of guessing.
+  url_pattern: '(?i)\bhttps?://[^\s<>()\[\]"'']+'
+  # A host with no dot in it is not a public address. Names listed here are the
+  # exception, so a local staging link in a draft is not reported as broken.
+  host_allowlist: [localhost]
+  # How an address cut in half by a space is recognised. `url_pattern` stops at
+  # the first whitespace, so
+  #   .../6-H-03-01-02-The Archduke and His Family-jf.pdf
+  # is matched only as far as `...-The`, shows no expiry marker, and passes
+  # every other check. The signal that what follows is the rest of the filename
+  # rather than prose is that it ends in a media or document extension while
+  # the matched part does not.
+  #
+  # The residual false positive is a sentence that follows a bare URL, carries
+  # no punctuation, and happens to end in a filename ("...  /doc and open
+  # notes.pdf"). It costs a repair retry with the line quoted back; it cannot
+  # let a broken link through, which is the direction that matters.
+  truncation:
+    max_words: 8
+    word_pattern: '^[A-Za-z0-9._~%+&=/-]+$'
+    extensions:
+      [pdf, doc, docx, ppt, pptx, key, jpg, jpeg, png, gif, webp, svg, heic,
+       mp3, mp4, mov, m4v, wav, avi, webm]

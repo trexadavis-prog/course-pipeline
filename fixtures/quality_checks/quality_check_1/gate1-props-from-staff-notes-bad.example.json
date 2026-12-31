@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate1-props-from-staff-notes-bad",
+  "gate": "quality_check_1",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "props_page",
+  "artifactScope": "segment_props",
+  "inputExcerpt": "Research Segment 3:\n- Row of dominoes\n- Paper-doll chain\n- Two stuffed animals and a ball\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "PROP_NOT_IN_APPROVED_SCRIPT",
+    "STAFF_NOTE_USED_AS_SOURCE",
+    "PRODUCTION_CONTENT_INVENTED"
+  ],
+  "expectedFailingCriteria": [
+    "EG1-C3"
+  ],
+  "exercisedCriteria": [],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": "gate1-props-script-supported-good",
+  "rationale": [
+    "These objects appeared in legacy self-check text but were not staged or narrated in the approved Research transcript. A prop traced to a staff note is traced to something other than a recorded segment: EG1-C3.",
+    "The corrected production page flags them rather than including them."
+  ],
+  "notGoldBecause": [],
+  "source": "Christmas Truce Props page, recorded correction",
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_1.yaml",
+    "sha256": "c27d3392dfb44c0b186489cf554c084570f2486b2bf7c40e56ac052f04abd184"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

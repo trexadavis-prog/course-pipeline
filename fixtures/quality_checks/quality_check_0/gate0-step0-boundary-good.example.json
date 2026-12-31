@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate0-step0-boundary-good",
+  "gate": "quality_check_0",
+  "kind": "good",
+  "label": "PASS",
+  "block": "course_map",
+  "artifactScope": "lesson_entry",
+  "inputExcerpt": "Become: I can be brave and help others.\n",
+  "externalArtifact": null,
+  "expectedDecision": "accept",
+  "defectCodes": [],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [
+    "EG0-C5"
+  ],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": "gate0-step0-boundary-leak-bad",
+  "rationale": [
+    "Academic learner identity only. Step 0 owns this and nothing downstream."
+  ],
+  "notGoldBecause": [],
+  "source": null,
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_0.yaml",
+    "sha256": "1ce96c7dc7834abc68d6c085e4b9083e95a87cabd098165d38ea84bdbe9315d2"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

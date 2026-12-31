@@ -1,0 +1,224 @@
+# How gates locate things inside a sentinel block's payload.
+#
+# NON-NEGOTIABLE, from CLAUDE.md:
+#   "Gates address blocks by name only. Section ordering differs between
+#    phases, so positional indexing is structurally unsafe."
+#
+# Everything below is a LABEL pattern. A video is found by the "#N" its own
+# label carries, not by being the third one down. A module is found by its
+# ALL-CAPS name. If a label is absent, the element is ABSENT -- the parser
+# never falls back to counting, and no gate may ask it to.
+
+version: 1
+
+# Sentinel block names gates read. These must match the output contracts in
+# registry/steps/*.json and external deliveries in registry/pipeline.json.
+block_roles:
+  course_scaffolding:
+    description: "the external SME course outline scaffolding fed into Step 0"
+    sentinel_names: ["course_scaffolding"]
+  learn_it_scripts:
+    description: "the recorded-teacher video scripts (Learn It / the KNOW half)"
+    sentinel_names: ["learn_it_script", "scripts_page", "learn_it_scripts", "recorded_video_scripts", "know_scripts"]
+  apply_it_teacher:
+    description: "the Stage 3.1 ranked Check It, Apply It, and Review It option bank"
+    sentinel_names: ["apply_it_option_bank", "teacher_option_bank", "apply_it_teacher_modules", "live_teacher_modules"]
+  apply_it_student:
+    description: "the Stage 3.2 finalized Research modules and Materials toggle"
+    sentinel_names: ["research_modules_final", "materials_module", "student_modules", "apply_it_student_modules", "student_module_placeholders"]
+  become_reason_and_relate:
+    description: "the Stage 1.2 Reason & Relate module and Research FAITH HOOK blocks"
+    sentinel_names: ["reason_and_relate", "faith_hooks", "reason_relate_module", "become_reason_and_relate"]
+  lesson_quiz:
+    description: "the Stage 4 Lesson Quiz option bank"
+    sentinel_names: ["lesson_quiz_bank", "lesson_quiz_options"]
+  lesson_page:
+    description: "the assembled LMS-ready lesson page emitted by Stage 5"
+    sentinel_names: ["lms_lesson_page", "lesson_page", "lms_ready_lesson"]
+  self_check:
+    description: "the Structural Self-Check, regenerated at delivery"
+    sentinel_names: ["structural_self_check", "self_check"]
+
+# --- numbered videos -----------------------------------------------------
+videos:
+  source:
+    file: sources/spec-snapshot/pages/6f6b4cc5-b195-4399-8bee-77633024989f.json
+    quote: >-
+      every recorded segment lives inside a Learn It toggle carrying
+      `**Link:**` and `**Transcript:**`
+  label_patterns:
+    - id: retired_bold_italic
+      pattern: '^\s*\*\*\*Learn It\*\s+Hook Video Start\s+#(?P<number>\d+)\*\*'
+      current: false
+      retired: "Aug 7, 2026"
+    - id: learn_it_toggle
+      pattern: '^\s*\**Learn It\**[^#\n]*#(?P<number>\d+)'
+      current: true
+  transcript_marker: "Transcript:"
+  link_marker: "Link:"
+  excluded_from_word_count:
+    - id: prop_prep_line
+      pattern: '^\s*\*?\(Props to prep for this video:.*\)\*?\s*$'
+      quote: >-
+        This line is production guidance — never read aloud and never counted
+        in the word budget.
+    - id: camera_note
+      pattern: '^\s*\*?\[Camera note:.*\]\*?\s*$'
+      quote: "never spoken, never counted in the word budget"
+    - id: visitor_suggestion
+      pattern: '^\s*\*\[Visitor Suggestion:.*\]\*\s*$'
+
+# --- numbered live modules ----------------------------------------------
+modules:
+  source:
+    file: specs/lesson-template.md
+    quote: >-
+      Blocks are ALL-CAPS lines inside a toggle. LEARNING OBJECTIVES, FAITH
+      HOOK, KNOWLEDGE CHECK, DISCUSSION, ACTIVITY, EXPLORE, EXPLORE LINK, LOOK
+      FOR, NOTEBOOK, VOCABULARY, SCRIPTURE, QUOTE, VIDEO, IMAGE, OTHER.
+  label_patterns:
+    - id: retired_bold_italic
+      pattern: '^\s*\*\*\*Apply It\*\s+(?P<audience>Teacher|Student)\s+Module\s+#?(?P<number>\d+)\*\*'
+      current: false
+      retired: "Aug 7, 2026"
+    - id: apply_it_toggle
+      pattern: '^\s*\**Apply It\s*\((?P<audience>Teacher|Student)\)\**[^#\n]*#(?P<number>\d+)'
+      current: true
+  type_line_pattern: '^\s*\**(?P<type>[A-Z][A-Za-z0-9 &/-]{2,40}?)\**\s*$'
+  type_vocabulary:
+    - "LEARNING OBJECTIVES"
+    - "FAITH HOOK"
+    - "MATERIALS"
+    - "TEACHER VIDEO"
+    - "KNOWLEDGE CHECK"
+    - "DISCUSSION"
+    - "ACTIVITY"
+    - "EXPLORE"
+    - "EXPLORE LINK"
+    - "LOOK FOR"
+    - "NOTEBOOK"
+    - "VOCABULARY"
+    - "BRIDGE STATEMENT"
+    - "REASON PROMPTS"
+    - "PROJECT"
+    - "ASSIGNMENT"
+    - "WONDER TALK"
+    - "CREATE"
+    - "SHARE"
+    - "SCRIPTURE"
+    - "QUOTE"
+    - "VIDEO"
+    - "IMAGE"
+    - "OTHER"
+  recommended_marker: "Recommended: yes"
+  retired_recommended_markers: ["→", "*", "bold"]
+  option_pattern: '^\s*\**Option (?P<letter>[A-Z])\**'
+
+# --- fields --------------------------------------------------------------
+fields:
+  pattern: '^\s*\**(?P<label>[A-Z][A-Za-z0-9 &/-]{0,34}?)\**\s*:(?!//)\s*(?P<value>.*)$'
+  known_labels:
+    - "Block Title"
+    - "Learning Objectives"
+    - "Faith Connection"
+    - "Academic Concept"
+    - "Apply It Supplies"
+    - "Optional Supplies"
+    - "Printables"
+    - "Review Question"
+    - "Follow Up"
+    - "Possible Answers"
+    - "Possible Answers & Instructions"
+    - "Expand Learning"
+    - "Follow-up"
+    - "Share Prompt"
+    - "Instructions"
+    - "Instructions 2"
+    - "Instructions richtext"
+    - "Teacher Notes"
+    - "Online Accommodation"
+    - "Online Accommodations"
+    - "Answer Key"
+    - "Images"
+    - "Image Key"
+    - "Worksheet"
+    - "Workbook"
+    - "Printable"
+    - "Project Overview"
+    - "Link"
+    - "Link 2"
+    - "Link nonvideo"
+    - "Link or Title"
+    - "Title"
+    - "Duration"
+    - "Passage"
+    - "Reference"
+    - "Quote"
+    - "Image"
+    - "Prompt"
+    - "Recommended Block"
+    - "Vocabulary List"
+    - "Audience"
+    - "Bridge Statement"
+    - "Reason"
+    - "Reflect"
+    - "Transcript"
+    - "Recommended"
+    - "Submit"
+    - "Points"
+    - "Grade Levels"
+    - "Key"
+    - "Blueprint"
+    - "Status"
+    - "Fresh questions"
+    - "Max Attempts"
+    - "Max attempts"
+    - "Shuffle questions"
+    - "Reveal Answers"
+    - "Multiplayer"
+    - "Answer"
+    - "Explanation"
+    - "Choices"
+
+# --- inline labelled elements -------------------------------------------
+inline_elements:
+  prop_demonstration:
+    patterns:
+      - '\*\*Prop Demonstration #(?P<number>\d+)\*\*'
+      - '\*\*\*Prop Demonstration #(?P<number>\d+)\*\*\*'
+  immersive_moment:
+    patterns:
+      - '\*\*Immersive Moment #(?P<number>\d+)\*\*'
+      - '\*\*\*Immersive Moment #(?P<number>\d+)\*\*\*'
+  imaginary_field_trip:
+    patterns:
+      - '\*\*Imaginary Field Trip\*\*'
+      - '\*\*\*Imaginary Field Trip\*\*\*'
+  chant_or_song:
+    patterns:
+      - '\*\*Memory-Aid (?P<kind>Song|Chant)\*\*'
+      - '^\s*\**(?P<kind>Chant|Song)\**\s*:'
+
+# --- stage isolation -----------------------------------------------------
+placeholders:
+  source:
+    file: CLAUDE.md
+    quote: >-
+      Stage isolation. A stage never authors another stage's artifacts.
+      Placeholders instead, wrapped in sentinel markers.
+  bare_placeholder_patterns:
+    - '(?i)\bTBD\b'
+    - '(?i)\bto be (?:filled|added|completed) (?:in|by) step\b'
+    - '(?i)\[placeholder\]'
+    - '(?i)\bcoming in step \d+\b'
+  ownership:
+    course_outline: [course_scaffolding]
+    stage-0-skill-0: []
+    stage-1-skill-1: [learn_it_scripts]
+    stage-1-skill-1.2: [become_reason_and_relate]
+    stage-2-skill-2: [learn_it_scripts]
+    stage-3-skill-3.1: [apply_it_teacher]
+    stage-3-skill-3.2: [apply_it_student]
+    stage-4-skill-4: [lesson_quiz]
+    stage-5-skill-5: [lesson_page, self_check]
+    emit: []

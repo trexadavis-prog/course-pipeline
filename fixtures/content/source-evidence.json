@@ -1,0 +1,6 @@
+{
+  "claim": "A fixture is not authoritative merely because it imports successfully.",
+  "sourcePointer": "notion:5cc3ed6c-870b-4bb5-9106-e74fd006e8d6",
+  "purpose": "Pins a source-supported policy statement for content-fixture tests."
+}
+

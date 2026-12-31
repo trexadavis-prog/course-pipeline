@@ -1,0 +1,19 @@
+{
+  "contract_version": "v1",
+  "lms_lesson_id": "les-p3-u01-l04",
+  "lms_course_id": "crs-earth-systems-01",
+  "course_title": "Earth Systems & Stewardship",
+  "course_slug": "earth-systems-stewardship",
+  "unit_id": "unit-p3-01",
+  "unit_number": 1,
+  "unit_title": "Foundations of Earth's Spheres",
+  "lesson_number": 4,
+  "lesson_slug": "biosphere-interdependence",
+  "title": "Biosphere Interdependence",
+  "phase": "3",
+  "lesson_type": "standard",
+  "has_assignment": true,
+  "has_lesson_quiz": true,
+  "skipped_step_ids": [],
+  "run_id": "20261218T030000Z-7a8d1e2b"
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate0-work-selection-developmental-bad",
+  "gate": "quality_check_0",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "course_map",
+  "artifactScope": "lesson_entry",
+  "inputExcerpt": "Music lesson: Use “Respect” to analyze adult relationships.\nPop lesson: Use “Thriller” and discuss the song’s frightening imagery.\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "PHASE_DEVELOPMENTAL_MISMATCH",
+    "WORK_TARGET_INAPPROPRIATE",
+    "ACTIVITY_EXCEEDS_PHASE"
+  ],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [],
+  "deterministicGates": [],
+  "gap": "No Gate 0 criterion rule judges whether a selected work fits the phase. EG0-C4's source quote names 'developmental calibration' but its rule text is about cross-unit coherence. A criterion for developmental fit of the chosen works is needed before this example can be expected to FAIL on a named criterion.",
+  "pairedWith": "gate0-work-selection-developmental-good",
+  "rationale": [
+    "Based on corrections recorded in the Humanities map: 'Respect' and 'Thriller'/'Billie Jean' were replaced by more developmentally suitable selections."
+  ],
+  "notGoldBecause": [],
+  "source": "Humanities Year 1 Course Map, recorded corrections",
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_0.yaml",
+    "sha256": "1ce96c7dc7834abc68d6c085e4b9083e95a87cabd098165d38ea84bdbe9315d2"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

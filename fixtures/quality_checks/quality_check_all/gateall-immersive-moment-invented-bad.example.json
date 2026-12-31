@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gateall-immersive-moment-invented-bad",
+  "gate": "quality_check_all",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "learn_it_script",
+  "artifactScope": "immersive_moment_1_and_2",
+  "inputExcerpt": "Immersive Moment #1\n\nThen it happened \u2014 the event that started things toppling.\n\nYou are standing on a sidewalk on June 28th, 1914 in a town called Sarajevo [sair-uh-YAY-voh], which at the time was part of a nation called Austria-Hungary.\n\n\u2026\n\nImmersive Moment #2\n\nZoom in on the front lines on Christmas Eve, 1914, in the freezing trenches of the Western Front \u2014 near France.\n\nYou're huddled in a muddy ditch, and the enemy is dug in to a similar trench just a hundred yards away across the dark of \"no man's land.\"\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "IMMERSIVE_MOMENT_INVENTED_SCENARIO"
+  ],
+  "expectedFailingCriteria": [
+    "EGJ-C08"
+  ],
+  "exercisedCriteria": [],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": null,
+  "rationale": [
+    "Both labelled immersive moments are second-person reenactments \u2014 the learner is placed inside the event \u2014 not a real story told about the world.",
+    "P3 \u00a72.1 names this shape directly: \"Uses 'Imagine you're\u2026 / Close your eyes\u2026 / Picture this\u2026' or any invented scenario as the 'immersive moment'.\" 'You are standing' and 'Zoom in \u2026 You're huddled' are that shape in a different wording.",
+    "The underlying events are real and the concrete details are present, so the judge must fail the framing, not the facts. Quote the framing sentence, not the Sarajevo detail.",
+    "This is the covered half of the pair. gateall-hook-invented-scenario-bad is the same defect outside a labelled block, where no criterion reaches it."
+  ],
+  "notGoldBecause": [],
+  "source": "History P3 L1 Before Edits, ID's pre-edit draft, supplied 21 Sep 2026",
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_all.yaml",
+    "sha256": "b1bce776b179858d612eae7712faf71f07795997ace115ba3e45e800d3ac08d9"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-21"
+}

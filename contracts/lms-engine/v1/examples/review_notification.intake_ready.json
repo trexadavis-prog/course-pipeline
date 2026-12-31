@@ -1,0 +1,17 @@
+{
+  "contract_version": "v1",
+  "notification_type": "intake_ready",
+  "idempotency_key": "run-01JFAA01:video_production:1:intake_ready:Video Editor",
+  "run_id": "run-01JFAA01",
+  "lms_course_id": "course-earth-sci-p3",
+  "lms_lesson_id": "lesson-u2-l3",
+  "track": "video_track",
+  "step_id": "video_production",
+  "label": "VIDEO PRODUCTION",
+  "attempt": 1,
+  "action_roles": ["Video Editor"],
+  "inform_roles": [],
+  "completed_roles": [],
+  "summary": "Technical Script Edit is complete — Video Editor may record/produce and submit video_links.",
+  "at": "2026-12-19T19:45:00Z"
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gateall-phase3-register-good",
+  "gate": "quality_check_all",
+  "kind": "good",
+  "label": "PASS",
+  "block": "learn_it_script",
+  "artifactScope": "learn_it_videos_1_to_3",
+  "inputExcerpt": "Welcome to Modern US History!\n\nLet\u2019s start with a question:\n\nHave you ever stuck up for a friend?\n\n\u2026\n\nAnd fourth, each nation was bursting with pride in itself, to the point of\nlooking down on others \u2014 that's called nationalism.\n\n\u2026\n\nGermany announced it would restart unrestricted submarine warfare \u2014 meaning\nGerman submarines would sink ships headed toward Britain without warning.\n",
+  "externalArtifact": null,
+  "expectedDecision": "accept",
+  "defectCodes": [],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [
+    "EGJ-C03",
+    "EGJ-C11"
+  ],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": null,
+  "rationale": [
+    "EGJ-C11 asks for Phase 3's band \u2014 6th to 8th grade, 7th-grade target. Every paragraph is one sentence; every discipline term is defined at the moment it is introduced (\"that's called nationalism\", \"unrestricted submarine warfare \u2014 meaning German submarines would sink ships headed toward Britain without warning\"). The register neither talks down to the band nor outruns it.",
+    "EGJ-C03 asks whether the recorded teacher speaks as if a live teacher is in the room. The recorded script addresses the learner directly throughout and never hands off to, mentions, or assumes a teacher present. The two \"(Pause \u2026)\" cues in this draft are in the BECOME Reason & Relate video, outside C03's blocks.",
+    "This record exists to calibrate a PASS on two criteria that are judgment calls rather than string matches. Without a worked PASS the judge has only FAIL examples for them.",
+    "Scope note: \"Have you ever stuck up for a friend?\" is quoted here as register, and it is good register. It also used to trip the singular_address cap's Phase 3 term `friend`, because the cap scanned the bare noun while its source bans the vocative. Fixed 21 Sep 2026 \u2014 see docs/followup-good-script-fails-hard-caps.md \u00a72. This excerpt now clears hard_caps as well as the criteria it exercises."
+  ],
+  "notGoldBecause": [],
+  "source": "History P3 L1 After Edits, the ID's post-edit draft, supplied 21 Sep 2026",
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_all.yaml",
+    "sha256": "b1bce776b179858d612eae7712faf71f07795997ace115ba3e45e800d3ac08d9"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-21"
+}

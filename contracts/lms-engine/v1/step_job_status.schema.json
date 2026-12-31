@@ -1,0 +1,438 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://course-pipeline.example.org/contracts/lms-engine/v1/step_job_status.schema.json",
+  "title": "StepJobStatus",
+  "description": "Engine -> LMS latest status snapshot for one Step Job (GET /step-jobs/{step_job_id}). Shares the exact field set and validation invariants of StepJobEvent as of the latest seq (ADR 0015 §5).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "step_job_id",
+    "run_id",
+    "lms_course_id",
+    "lms_lesson_id",
+    "step_id",
+    "stage_id",
+    "track",
+    "workflow_role",
+    "seq",
+    "state",
+    "phase",
+    "checkpoint_id",
+    "awaiting_checkpoints",
+    "co_signoffs",
+    "reopen_script",
+    "stale_reason",
+    "version_id",
+    "halt",
+    "counters",
+    "at"
+  ],
+  "properties": {
+    "contract_version": { "type": "string", "const": "v1" },
+    "step_job_id": { "type": "string", "minLength": 1 },
+    "run_id": { "type": "string", "minLength": 1 },
+    "lms_course_id": { "type": "string", "minLength": 1 },
+    "lms_lesson_id": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "null" }
+      ]
+    },
+    "step_id": { "$ref": "#/$defs/builder_step_id" },
+    "stage_id": {
+      "oneOf": [
+        { "$ref": "#/$defs/stage_number" },
+        { "type": "null" }
+      ]
+    },
+    "track": { "$ref": "#/$defs/track" },
+    "workflow_role": {
+      "oneOf": [
+        { "$ref": "#/$defs/workflow_role" },
+        { "type": "null" }
+      ]
+    },
+    "seq": { "type": "integer", "minimum": 1 },
+    "state": { "$ref": "#/$defs/job_state" },
+    "phase": {
+      "oneOf": [
+        { "$ref": "#/$defs/execution_phase" },
+        { "type": "null" }
+      ]
+    },
+    "checkpoint_id": {
+      "oneOf": [
+        { "$ref": "#/$defs/checkpoint_id" },
+        { "type": "null" }
+      ]
+    },
+    "awaiting_checkpoints": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/checkpoint_id" }
+    },
+    "co_signoffs": {
+      "oneOf": [
+        { "$ref": "#/$defs/co_signoffs" },
+        { "type": "null" }
+      ]
+    },
+    "reopen_script": { "type": "boolean" },
+    "stale_reason": {
+      "oneOf": [
+        { "$ref": "#/$defs/stale_reason" },
+        { "type": "null" }
+      ]
+    },
+    "version_id": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "null" }
+      ]
+    },
+    "halt": {
+      "oneOf": [
+        { "$ref": "#/$defs/halt_detail" },
+        { "type": "null" }
+      ]
+    },
+    "counters": { "$ref": "#/$defs/counters" },
+    "at": { "$ref": "#/$defs/utc_timestamp" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "track": { "not": { "const": "course" } }
+        }
+      },
+      "then": {
+        "properties": {
+          "lms_lesson_id": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "state": { "const": "halted" } }
+      },
+      "then": {
+        "properties": { "halt": { "$ref": "#/$defs/halt_detail" } }
+      },
+      "else": {
+        "properties": { "halt": { "type": "null" } }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": { "const": "needs_review" },
+          "co_signoffs": { "type": "object" }
+        },
+        "required": ["state", "co_signoffs"]
+      },
+      "then": {
+        "properties": {
+          "co_signoffs": {
+            "type": "object",
+            "properties": {
+              "awaiting_roles": { "const": ["ID", "SME"] },
+              "signed": { "maxItems": 0 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "state": { "const": "awaiting_cosign" } }
+      },
+      "then": {
+        "properties": {
+          "co_signoffs": {
+            "type": "object",
+            "required": ["awaiting_roles", "signed"],
+            "properties": {
+              "awaiting_roles": { "const": ["SME"] },
+              "signed": { "minItems": 1, "maxItems": 1 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": { "const": "approved" },
+          "co_signoffs": { "type": "object" }
+        },
+        "required": ["state", "co_signoffs"]
+      },
+      "then": {
+        "properties": {
+          "co_signoffs": {
+            "type": "object",
+            "properties": {
+              "awaiting_roles": { "const": [] },
+              "signed": { "minItems": 2, "maxItems": 2 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "state": { "const": "stale" } }
+      },
+      "then": {
+        "properties": {
+          "stale_reason": { "$ref": "#/$defs/stale_reason" }
+        }
+      },
+      "else": {
+        "properties": {
+          "stale_reason": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "reopen_script": { "const": true } }
+      },
+      "then": {
+        "anyOf": [
+          {
+            "properties": {
+              "checkpoint_id": { "const": "final_lesson_approval" }
+            }
+          },
+          {
+            "properties": {
+              "state": { "const": "stale" }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "utc_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "sha256_hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "stage_number": {
+      "type": "integer",
+      "enum": [0, 1, 2, 3, 4, 5]
+    },
+    "workflow_role": {
+      "type": "string",
+      "enum": ["ID", "SME", "Editor", "Video Editor", "LMS"]
+    },
+    "track": {
+      "type": "string",
+      "enum": ["course", "plan", "build3", "lesson_track", "video_track", "publish"]
+    },
+    "job_state": {
+      "type": "string",
+      "enum": [
+        "queued",
+        "running",
+        "needs_review",
+        "awaiting_cosign",
+        "skipped",
+        "stale",
+        "approved",
+        "halted"
+      ]
+    },
+    "builder_step_id": {
+      "type": "string",
+      "enum": [
+        "course_outline",
+        "course_outline_approval",
+        "stage-0-skill-0",
+        "course_map_review",
+        "quality_check_0",
+        "stage-1-skill-1",
+        "gospel_principle_selection",
+        "stage-1-skill-1.2",
+        "lesson_plan_review",
+        "stage-2-skill-2",
+        "quality_check_1",
+        "stage-3-skill-3.1",
+        "apply_it_selection",
+        "stage-3-skill-3.2",
+        "apply_it_cleanup_review",
+        "stage-4-skill-4",
+        "assessment_selection",
+        "quality_check_2",
+        "final_lesson_approval",
+        "script_review",
+        "technical_script_edit",
+        "video_production",
+        "video_handoff",
+        "stage-5-skill-5",
+        "final_course_review",
+        "quality_check_all"
+      ]
+    },
+    "checkpoint_id": {
+      "type": "string",
+      "enum": [
+        "course_outline_approval",
+        "course_map_review",
+        "gospel_principle_selection",
+        "lesson_plan_review",
+        "apply_it_selection",
+        "apply_it_cleanup_review",
+        "assessment_selection",
+        "final_lesson_approval",
+        "script_review",
+        "technical_script_edit",
+        "video_handoff",
+        "final_course_review"
+      ]
+    },
+    "execution_phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "label"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": ["fetching", "writing", "checking", "repairing", "judging", "saving"]
+        },
+        "label": { "type": "string", "minLength": 1 }
+      }
+    },
+    "cosign_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workflow_role", "lms_user_id", "snapshot_id", "sha256", "signed_at"],
+      "properties": {
+        "workflow_role": { "$ref": "#/$defs/workflow_role" },
+        "lms_user_id": { "type": "string", "minLength": 1 },
+        "snapshot_id": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/$defs/sha256_hex" },
+        "signed_at": { "$ref": "#/$defs/utc_timestamp" }
+      }
+    },
+    "co_signoffs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_order", "awaiting_roles", "signed"],
+      "properties": {
+        "required_order": { "const": ["ID", "SME"] },
+        "awaiting_roles": {
+          "type": "array",
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/workflow_role" }
+        },
+        "signed": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 2,
+          "prefixItems": [
+            {
+              "allOf": [
+                { "$ref": "#/$defs/cosign_record" },
+                { "properties": { "workflow_role": { "const": "ID" } } }
+              ]
+            },
+            {
+              "allOf": [
+                { "$ref": "#/$defs/cosign_record" },
+                { "properties": { "workflow_role": { "const": "SME" } } }
+              ]
+            }
+          ],
+          "items": false
+        }
+      }
+    },
+    "stale_reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["triggered_by_checkpoint", "triggered_by_user_id", "notes", "at"],
+      "properties": {
+        "triggered_by_checkpoint": { "$ref": "#/$defs/checkpoint_id" },
+        "triggered_by_user_id": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string", "minLength": 1 },
+        "at": { "$ref": "#/$defs/utc_timestamp" }
+      }
+    },
+    "halt_finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stage_id", "step_id", "source", "rule", "block_name", "quote", "message"],
+      "properties": {
+        "stage_id": {
+          "oneOf": [
+            { "$ref": "#/$defs/stage_number" },
+            { "type": "null" }
+          ]
+        },
+        "step_id": { "$ref": "#/$defs/builder_step_id" },
+        "source": {
+          "type": "string",
+          "enum": ["gate", "quality_check", "preflight", "checkpoint"]
+        },
+        "rule": { "type": "string", "minLength": 1 },
+        "block_name": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "null" }
+          ]
+        },
+        "quote": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "null" }
+          ]
+        },
+        "message": { "type": "string", "minLength": 1 }
+      }
+    },
+    "halt_detail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "message", "findings"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "gates_failed",
+            "preflight",
+            "quality_check_failed",
+            "call_cap_reached",
+            "missing_prior_signoff",
+            "engine_error"
+          ]
+        },
+        "message": { "type": "string", "minLength": 1 },
+        "findings": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/halt_finding" }
+        }
+      }
+    },
+    "counters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pipeline_calls", "call_cap", "reruns_used", "rerun_budget"],
+      "properties": {
+        "pipeline_calls": { "type": "integer", "minimum": 0 },
+        "call_cap": { "type": "integer", "minimum": 1 },
+        "reruns_used": { "type": "integer", "minimum": 0 },
+        "rerun_budget": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

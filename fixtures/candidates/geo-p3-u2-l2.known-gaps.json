@@ -1,0 +1,1814 @@
+{
+  "_comment": [
+    "Accepted structural differences between Agent 5's lms_lesson_page and the GEO P3 U2 L2 candidate.",
+    "Read by scripts/compare_structure.py and tests/test_structure_vs_candidate.py. A gap with no entry fails the test (NEW);",
+    "an entry that matches no gap also fails (STALE): delete it, the gap is closed. Every entry names the issue or decision that owns it."
+  ],
+  "gaps": [
+    {
+      "side": "missing",
+      "path": [
+        "(header)",
+        "Lesson Image"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Introduction",
+        "Introduction"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Introduction",
+        "Introduction",
+        "Academic Concept:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Introduction",
+        "Introduction",
+        "Faith Connection:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Preparation"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Preparation",
+        "Materials"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Preparation",
+        "Materials",
+        "Apply It Supplies:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Preparation",
+        "Materials",
+        "Optional Supplies:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Preparation",
+        "Printables"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Preparation",
+        "Printables",
+        "For Students:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Preparation",
+        "Printables",
+        "For Teachers:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "Audience:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "KNOWLEDGE CHECK"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "KNOWLEDGE CHECK",
+        "Review Question:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "KNOWLEDGE CHECK",
+        "Follow-up:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "KNOWLEDGE CHECK",
+        "Possible Answers:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "DISCUSSION"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "DISCUSSION",
+        "Expand Learning:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "DISCUSSION",
+        "Follow-up:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "DISCUSSION",
+        "Possible Answers:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "DISCUSSION",
+        "Share Prompt:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "ACTIVITY"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "ACTIVITY",
+        "Title:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "ACTIVITY",
+        "Instructions:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "EXPLORE"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "EXPLORE",
+        "Instructions:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "EXPLORE",
+        "Link:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "Audience:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "KNOWLEDGE CHECK"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "KNOWLEDGE CHECK",
+        "Review Question:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "KNOWLEDGE CHECK",
+        "Follow-up:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "KNOWLEDGE CHECK",
+        "Possible Answers:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "DISCUSSION"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "DISCUSSION",
+        "Expand Learning:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "DISCUSSION",
+        "Follow-up:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "DISCUSSION",
+        "Possible Answers:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "DISCUSSION",
+        "Share Prompt:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "ACTIVITY"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "ACTIVITY",
+        "Title:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "ACTIVITY",
+        "Instructions:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "EXPLORE"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "EXPLORE",
+        "Instructions:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "EXPLORE",
+        "Link:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "LOOK FOR"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "LOOK FOR",
+        "Prompt:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "LOOK FOR",
+        "Images:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "LOOK FOR",
+        "Image Key:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "NOTEBOOK"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Teacher)",
+        "NOTEBOOK",
+        "Prompt:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "LOOK FOR"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "LOOK FOR",
+        "Prompt:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "LOOK FOR",
+        "Images:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "LOOK FOR",
+        "Image Key:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "NOTEBOOK"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Research",
+        "Apply It (Student)",
+        "NOTEBOOK",
+        "Prompt:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Sources"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Sources",
+        "SCRIPTURE"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Sources",
+        "SCRIPTURE",
+        "Passage:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Sources",
+        "SCRIPTURE",
+        "Reference:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Sources",
+        "SCRIPTURE",
+        "Link:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Sources",
+        "QUOTE"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Sources",
+        "QUOTE",
+        "Quote:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Sources",
+        "QUOTE",
+        "Reference:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Sources",
+        "QUOTE",
+        "Link:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Sources",
+        "VIDEO"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Sources",
+        "VIDEO",
+        "Title:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Sources",
+        "VIDEO",
+        "Link:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Sources",
+        "VIDEO",
+        "Duration:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Prompts"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Prompts",
+        "Reason:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Prompts",
+        "Reflect:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Lesson Quiz"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Lesson Quiz",
+        "True / False"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Lesson Quiz",
+        "True / False",
+        "Answer:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Lesson Quiz",
+        "True / False",
+        "Spiral:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Lesson Quiz",
+        "Multiple Choice"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Lesson Quiz",
+        "Multiple Choice",
+        "Answer:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Lesson Quiz",
+        "Matching"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Lesson Quiz",
+        "Matching",
+        "Answer:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Lesson Quiz",
+        "Matching",
+        "Spiral:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Lesson Quiz",
+        "Sequencing"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Lesson Quiz",
+        "Sequencing",
+        "Answer:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Lesson Quiz",
+        "Fill in the Blank"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Reason & Relate",
+        "Lesson Quiz",
+        "Fill in the Blank",
+        "Answer:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Project"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Project",
+        "Project"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Project",
+        "Project",
+        "Title"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Project",
+        "Project",
+        "Description"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Project",
+        "Project",
+        "Materials"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Project",
+        "Project",
+        "Instructions"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Project",
+        "Project",
+        "Instructions",
+        "Estimated Time:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Project",
+        "Project",
+        "How This Builds Your Project"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "missing",
+      "path": [
+        "Project",
+        "Project",
+        "Rubric"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "(header)",
+        "Unit 2:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "(header)",
+        "Lesson 2:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Introduction",
+        "Learning Objectives"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Introduction",
+        "Learning Objectives",
+        "Learning Objectives:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Introduction",
+        "Learning Objectives",
+        "Faith Connection:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Introduction",
+        "Materials"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Introduction",
+        "Materials",
+        "Instructions:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Introduction",
+        "Materials",
+        "Apply It Supplies:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Introduction",
+        "Materials",
+        "Printables:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Check It"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Check It",
+        "FAITH HOOK"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Check It",
+        "FAITH HOOK",
+        "Prompt:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Check It",
+        "KNOWLEDGE CHECK"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Check It",
+        "KNOWLEDGE CHECK",
+        "Review Question:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Check It",
+        "KNOWLEDGE CHECK",
+        "Possible Answers:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Check It",
+        "NOTEBOOK"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Check It",
+        "NOTEBOOK",
+        "Prompt:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "FAITH HOOK"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "FAITH HOOK",
+        "Prompt:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "FAITH HOOK",
+        "Recommended Block:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "KNOWLEDGE CHECK"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "KNOWLEDGE CHECK",
+        "Review Question:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "KNOWLEDGE CHECK",
+        "Possible Answers:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "DISCUSSION"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "DISCUSSION",
+        "Expand Learning:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "DISCUSSION",
+        "Follow-up:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "DISCUSSION",
+        "Possible Answers & Instructions:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "ACTIVITY"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "ACTIVITY",
+        "Audience:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "ACTIVITY",
+        "Title:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "ACTIVITY",
+        "Instructions:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "ACTIVITY",
+        "Link:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "ACTIVITY",
+        "Teacher Notes:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "ACTIVITY",
+        "Answer Key:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "ACTIVITY",
+        "Online Accommodations:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "VIDEO"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "VIDEO",
+        "Block Title:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "VIDEO",
+        "Instructions:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "VIDEO",
+        "Link:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "EXPLORE LINK"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "EXPLORE LINK",
+        "Block Title:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "EXPLORE LINK",
+        "Instructions:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "EXPLORE LINK",
+        "Link:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "NOTEBOOK"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Apply It",
+        "NOTEBOOK",
+        "Prompt:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Review It"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Review It",
+        "LEARNING OBJECTIVES"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Review It",
+        "LEARNING OBJECTIVES",
+        "Learning Objectives:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Review It",
+        "ACTIVITY"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Review It",
+        "ACTIVITY",
+        "Audience:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Review It",
+        "ACTIVITY",
+        "Title:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Review It",
+        "ACTIVITY",
+        "Instructions:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Review It",
+        "ACTIVITY",
+        "Link:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Review It",
+        "ACTIVITY",
+        "Teacher Notes:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Review It",
+        "ACTIVITY",
+        "Answer Key:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Review It",
+        "ACTIVITY",
+        "Online Accommodations:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Review It",
+        "VOCABULARY"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Review It",
+        "VOCABULARY",
+        "Block Title:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Review It",
+        "VOCABULARY",
+        "Title:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Review It",
+        "VOCABULARY",
+        "Status:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Review It",
+        "VOCABULARY",
+        "Shuffle questions:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Review It",
+        "VOCABULARY",
+        "Max attempts:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Review It",
+        "VOCABULARY",
+        "Reveal Answers:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Review It",
+        "VOCABULARY",
+        "Instructions:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Review It",
+        "VOCABULARY",
+        "Answer:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Research",
+        "Review It",
+        "VOCABULARY",
+        "Explanation:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Reason & Relate",
+        "Learn It",
+        "Audience:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Reason & Relate",
+        "Apply It"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Reason & Relate",
+        "Apply It",
+        "DISCUSSION"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Reason & Relate",
+        "Apply It",
+        "DISCUSSION",
+        "Block Title:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Reason & Relate",
+        "Apply It",
+        "DISCUSSION",
+        "Expand Learning:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Reason & Relate",
+        "Apply It",
+        "DISCUSSION",
+        "Follow-up:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Reason & Relate",
+        "Apply It",
+        "DISCUSSION",
+        "Possible Answers & Instructions:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Reason & Relate",
+        "Apply It",
+        "NOTEBOOK"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Reason & Relate",
+        "Apply It",
+        "NOTEBOOK",
+        "Block Title:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Reason & Relate",
+        "Apply It",
+        "NOTEBOOK",
+        "Prompt:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Record"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Record",
+        "Project"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Record",
+        "Project",
+        "Title:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Record",
+        "Project",
+        "Instructions:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Record",
+        "Project",
+        "Instructions richtext:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Record",
+        "Project",
+        "Workbook:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Record",
+        "Project",
+        "Printable:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Record",
+        "Project",
+        "Project Overview:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Record",
+        "Lesson Quiz"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Record",
+        "Lesson Quiz",
+        "Title:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Record",
+        "Lesson Quiz",
+        "Blueprint:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Record",
+        "Lesson Quiz",
+        "Status:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Record",
+        "Lesson Quiz",
+        "Fresh questions:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Record",
+        "Lesson Quiz",
+        "Max Attempts:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Record",
+        "Lesson Quiz",
+        "Answer:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Record",
+        "Lesson Quiz",
+        "Explanation:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Record",
+        "Lesson Game"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Record",
+        "Lesson Game",
+        "Title:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Record",
+        "Lesson Game",
+        "Blueprint:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Record",
+        "Lesson Game",
+        "Status:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    },
+    {
+      "side": "extra",
+      "path": [
+        "Record",
+        "Lesson Game",
+        "Multiplayer:"
+      ],
+      "why": "Dec 17 2027-28 Lesson Template cutover (specs/lesson-template.md, feat/2027-28-workflow): candidate is the Oct 2026 sample; Stage 5 now emits the 4-section host-lms Lesson Template."
+    }
+  ]
+}

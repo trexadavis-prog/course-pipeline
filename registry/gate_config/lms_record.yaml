@@ -1,0 +1,360 @@
+# Stage 5 (Lesson Assembly / LMS Record) deterministic rules (`host-lms` parser guards).
+#
+# Every section carries `source` quoting `specs/skills/stage-5/skill-5/SKILL.md`
+# or `specs/lesson-template.md` verbatim. `tests/test_stage5_lane.py` verifies
+# every quote against the page it cites.
+
+version: 1
+
+module_shape:
+  title_pattern: '^\s*(?:[-*]\s+)?\**(?P<title>[A-Za-z][A-Za-z0-9 &/-]{1,58}?)\**\s*$'
+  heading_pattern: '^(?P<hashes>#{1,6})\s*(?P<title>.+?)\s*$'
+  field_pattern: '^\s*\**(?P<field>[A-Z][A-Za-z0-9 &/-]{1,34}?)\**\s*:(?!//)\**\s*(?P<value>.*)$'
+  names:
+    - Learning Objectives
+    - Materials
+    - Learn It
+    - Check It
+    - Apply It
+    - Review It
+    - Bridge
+    - Project
+    - Activities
+    - Assignment
+    - Lesson Quiz
+    - Lesson Game
+
+# --- Header Zone (`host-lms` NotionLessonParser.HeaderState) ------------------
+header_zone:
+  source:
+    file: specs/lesson-template.md
+    section: "The rules; Header Zone"
+    quote: >-
+      Anything in [square brackets] counts as not filled in. ... # [Lesson title]
+      Course: ... Course Slug: ... Unit #: ... Lesson #: ... Lesson Slug: ...
+      Subtitle: [~70 characters (no more than 100), shows under the title on the
+      course page] ### Lesson Description [One paragraph, ~70 words (no more
+      than 90)
+  required_fields:
+    - Course
+    - Course Slug
+    - Lesson Slug
+    - Subtitle
+  unit_pattern: '(?m)^\s*\**Unit\s+(?P<num>\d+)\**\s*:\**\s*(?P<title>\S.*)$'
+  lesson_pattern: '(?m)^\s*\**Lesson\s+(?P<num>\d+)\**\s*:\**\s*(?P<title>\S.*)$'
+  lesson_min: 1
+  lesson_max: 32
+  subtitle_max_chars: 100
+  description_max_words: 90
+  allowed_square_brackets:
+    - "[To be added by instructor]"
+
+# --- Exact 4 Heading 1 sections ------------------------------------------
+sections:
+  source:
+    file: specs/skills/stage-5/skill-5/SKILL.md
+    section: "LMS write boundary"
+    quote: >-
+      Then unnumbered Heading 1 sections, in order: # Introduction, # Research,
+      # Reason & Relate, # Record. Nothing else. ... Every item inside a section
+      is a correctly titled toggle module ... No duplicate sections or modules.
+  order:
+    - Introduction
+    - Research
+    - Reason & Relate
+    - Record
+  allow_repeat_modules_in:
+    Research:
+      - Learn It
+    Reason & Relate:
+      - Learn It
+
+# --- Phase output matrix for `# Record` ----------------------------------
+matrix:
+  source:
+    file: specs/skills/stage-5/skill-5/SKILL.md
+    section: "Phase output matrix"
+    quote: "| Module | Phase 1 | Phase 2 | Phase 3 |"
+  rows:
+    - module: Project
+      section: Record
+      quote: "| Project in Record (first) | 1 | 1 | 1 |"
+      counts: {"1": 1, "2": 1, "3": 1}
+    - module: Assignment
+      section: Record
+      quote: "| Assignment in Record | L4 or L8 only | L4 or L8 only | L4 or L8 only |"
+      lesson_4_or_8: true
+      lessons: [4, 8]
+    - module: Lesson Quiz
+      section: Record
+      quote: "| Lesson Quiz in Record | No | 1 | 1 |"
+      counts: {"1": 0, "2": 1, "3": 1}
+    - module: Lesson Game
+      section: Record
+      quote: "| Lesson Game in Record (last) | 1 | 1 | 1 |"
+      counts: {"1": 1, "2": 1, "3": 1}
+    - module: Activities
+      section: Record
+      quote: "Remove any legacy empty Activities toggle from Record."
+      counts: {"1": 0, "2": 0, "3": 0}
+
+# --- Module order per section --------------------------------------------
+order:
+  source:
+    file: specs/skills/stage-5/skill-5/SKILL.md
+    section: "LMS write boundary; Record order"
+    quote: >-
+      # Introduction: Learning Objectives toggle → Materials toggle. ... #
+      Research: Learn It → Check It → Learn It → Apply It → Learn It → Review
+      It. ... # Reason & Relate: Bridge → Learn It → Apply It → Learn It (if
+      media break). ... Phase 1: Project → Assignment (Lesson 4 or 8 only) →
+      Lesson Game, with no Lesson Quiz. Phase 2/3: Project → Assignment (Lesson
+      4 or 8 only) → Lesson Quiz → Lesson Game.
+  exact_sequences:
+    Introduction:
+      - Learning Objectives
+      - Materials
+    Research:
+      - Learn It
+      - Check It
+      - Learn It
+      - Apply It
+      - Learn It
+      - Review It
+  allowed_sequences:
+    Reason & Relate:
+      - [Bridge, Learn It, Apply It]
+      - [Bridge, Learn It, Apply It, Learn It]
+  sections:
+    Record:
+      - Project
+      - Assignment
+      - Lesson Quiz
+      - Lesson Game
+
+# --- Introduction rules --------------------------------------------------
+introduction_rules:
+  source:
+    file: specs/lesson-template.md
+    section: "The rules"
+    quote: >-
+      Introduction holds two toggles: Learning Objectives (numbered 1, 2, 3,
+      then Faith Connection) → Materials. There is no Preparation toggle or
+      separate Printables toggle.
+  required_fields:
+    - Learning Objectives
+    - Faith Connection
+
+# --- Research, Transcripts, Video URLs & Review It -----------------------
+research_rules:
+  source:
+    file: specs/lesson-template.md
+    section: "The rules; Review It"
+    quote: >-
+      Research runs Learn It → Check It → Learn It → Apply It → Learn It →
+      Review It. ... Review It always opens with a LEARNING OBJECTIVES block
+      whose Learning Objectives field repeats the Introduction's numbered
+      objectives word for word, and every Review It has a VOCABULARY block.
+      Phase 2/3 Review It: LEARNING OBJECTIVES, VOCABULARY and the Review Quiz
+      (three questions, one per objective, copied from the Lesson Quiz), plus an
+      optional ACTIVITY. Phase 1 Review It: LEARNING OBJECTIVES, three ACTIVITY
+      blocks ... Phase 1 has no Review Quiz or quiz prep block ... Transcripts
+      are only what the teacher says, ready to copy and paste. No props-needed
+      notes, prop-prep lines, prop demo titles, immersive moment titles ...
+      Block Title: Review Quiz ... Status: draft Shuffle questions: no Max
+      attempts: unlimited Reveal Answers: after each question ... 1. OBJECTIVE 1
+      —
+  dirty_transcript_patterns:
+    - pattern: '⏸️|\bBREAK\s*\d+\s*:'
+      says: "a break callout marker"
+    - pattern: '(?i)\(Props to prep for this video:'
+      says: "a prop-prep guidance line"
+    - pattern: '(?i)\*{0,3}Prop Demonstration\s*#\d+'
+      says: "a Prop Demonstration heading"
+    - pattern: '(?i)\*{0,3}Immersive Moment\s*#\d+'
+      says: "an Immersive Moment heading"
+    - pattern: '(?im)^\s*#{1,6}\s*Learn It\s+Video\s+\d+'
+      says: "a Learn It Video heading"
+  video_url_patterns:
+    - '^https?://(?:www\.)?(?:youtube\.com/watch\?v=|youtu\.be/|youtube\.com/embed/|yout-ube\.com/watch\?v=)[A-Za-z0-9_-]{6,}(?:[&#?][^\s]*)?$'
+    - '^https?://(?:www\.|player\.)?vimeo\.com/(?:video/)?\d+(?:\?h=[A-Za-z0-9]+(?:&[^\s]*)?|\?[^\s]*)?$'
+    - '^https?://[^\s]+\.(?:mp4|m4v|webm|ogv|ogg|mov)(?:\?[^\s]*)?$'
+  review_quiz_fixed_fields:
+    Block Title: Review Quiz
+    Status: draft
+    Shuffle questions: "no"
+    Max attempts: unlimited
+    Reveal Answers: after each question
+
+# --- Lesson Quiz (Phase 2/3 only) ----------------------------------------
+lesson_quiz:
+  source:
+    file: specs/skills/stage-5/skill-5/SKILL.md
+    section: "Module rules"
+    quote: >-
+      Lesson Quiz (Phase 2/3 only) — settings lines in this order ... Blueprint:
+      Lesson Quiz - Phase #, Status: draft, Fresh questions: yes, Max Attempts:
+      3. ... No Multiplayer field. Preserve the complete ID-approved Agent 4
+      bank without rewriting it
+  named_fields:
+    - Title
+    - Blueprint
+  templated_fields:
+    Blueprint: "Lesson Quiz - Phase {phase}"
+  fixed_fields:
+    Status: draft
+    Fresh questions: "yes"
+    Max Attempts: "3"
+  banned_fields:
+    - Score of record
+    - Multiplayer
+  bank_block: lesson_quiz_selected
+  item_body_field: body
+
+# --- Lesson Game (all phases; 4 bespoke questions in Phase 1 only) -------
+lesson_game:
+  source:
+    file: specs/lesson-template.md
+    section: "The rules; Lesson Game"
+    quote: >-
+      The Lesson Game has a bank of questions (Phase 1 only). In phases 2/3, the
+      Lesson Game pulls its questions from the Lesson Quiz, and thus has no
+      question bank itself. However phase 1 has no Lesson Quiz, so it needs
+      bespoke questions written inside the Lesson Game. Each Game has four
+      questions: two True/False and two Multiple Choice. ... Blueprint: [Lesson
+      Game - Phase #] Status: published Multiplayer: yes
+  named_fields:
+    - Title
+    - Blueprint
+  templated_fields:
+    Blueprint: "Lesson Game - Phase {phase}"
+  fixed_fields:
+    Status: published
+    Multiplayer: "yes"
+  phase_1_counts:
+    "True / False": 2
+    "Multiple Choice": 2
+
+lesson_game_bans:
+  source:
+    file: specs/skills/stage-5/skill-5/SKILL.md
+    section: "Module rules"
+    quote: >-
+      Never use coach or class names; add no directions, links, or scoring
+      fields.
+  banned_fields:
+    - Questions
+    - Directions
+    - Description
+    - Link
+    - Links
+    - Score
+    - Scoring
+    - Points
+  banned_patterns:
+    - id: coach_name
+      pattern: '(?i)\bcoach\b'
+      says: "a coach name"
+    - id: class_name
+      pattern: "(?i)\\bclass\\s+[A-Z0-9]"
+      says: "a class name"
+
+# --- Project 6-field container (all phases) ------------------------------
+project_container:
+  source:
+    file: specs/skills/stage-5/skill-5/SKILL.md
+    section: "Module rules"
+    quote: >-
+      Project (all phases) — first in Record, with only Title:, Instructions:,
+      Instructions richtext:, Workbook:, Printable:, and Project Overview:, in
+      that order. No Worksheet field.
+  module: Project
+  field_order:
+    - Title
+    - Instructions
+    - Instructions richtext
+    - Workbook
+    - Printable
+    - Project Overview
+  banned_fields:
+    - Worksheet
+
+# --- Legacy Activities container -----------------------------------------
+containers:
+  source:
+    file: specs/skills/stage-5/skill-5/SKILL.md
+    section: "Module rules"
+    quote: >-
+      Remove any legacy empty Activities toggle from Record. If it contains
+      content, stop and ask whether to preserve it.
+  modules:
+    - Activities
+
+# --- Assignment (L4 / L8 only) -------------------------------------------
+assignment:
+  source:
+    file: specs/skills/stage-5/skill-5/SKILL.md
+    section: "Module rules"
+    quote: >-
+      Assignment — literal Lesson 4 or Lesson 8 only. ... Key:
+      [subj]_P[#]_U[#]_L4 or _L8 using the established subject abbreviation ...
+      Submit: file, text, video, link · no File Types field · Grade Levels:
+      Phase [#]. No due dates, rubrics, categories, or attempt limits. Never
+      both variants on one lesson.
+  key_field: Key
+  key_template: "{subject}_P{phase}_U{unit}_L{lesson}"
+  lessons: [4, 8]
+  named_fields:
+    - Title
+    - Key
+    - Instructions
+  fixed_fields:
+    Submit: "file, text, video, link"
+    Points: "100"
+  templated_fields:
+    Grade Levels: "Phase {phase}"
+  banned_fields:
+    - File Types
+    - Due date
+    - Due
+    - Rubric
+    - Category
+    - Attempts
+    - Max attempts
+
+# --- Banned staff/internal sections on the page --------------------------
+page_bans:
+  source:
+    file: specs/skills/stage-5/skill-5/SKILL.md
+    section: "Stop conditions"
+    quote: >-
+      Internal validation only. Write no manifest, run log, coverage matrix,
+      change log, validation note, or staff-only section on the lesson page.
+  patterns:
+    - id: manifest
+      pattern: '(?im)^\s*#{1,6}\s*.*\bmanifest\b'
+      says: "a manifest section"
+    - id: run_log
+      pattern: '(?im)^\s*#{1,6}\s*.*\brun log\b'
+      says: "a run log"
+    - id: coverage_matrix
+      pattern: '(?im)^\s*#{1,6}\s*.*\bcoverage matrix\b'
+      says: "a coverage matrix"
+    - id: change_log
+      pattern: '(?im)^\s*#{1,6}\s*.*\bchange ?log\b'
+      says: "a change log"
+    - id: validation_note
+      pattern: '(?im)^\s*#{1,6}\s*.*\bvalidation note'
+      says: "a validation note"
+    - id: staff_only
+      pattern: '(?im)^\s*#{1,6}\s*.*\bstaff[- ]only\b'
+      says: "a staff-only section"
+
+# --- Production video links ----------------------------------------------
+video_links:
+  source:
+    file: specs/skills/stage-5/skill-5/SKILL.md
+    section: "Procedure"
+    quote: "Insert the production video links into the Learn It fields."
+  block: video_links
+  url_field: url

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "cp-fixture-v1",
+  "fixtureId": "negative-duplicate-sentinel-v1",
+  "fixtureClass": "negative",
+  "artifactPath": "negative/duplicate-sentinel.md",
+  "artifactSha256": "76e185c70b75078f142c2a97410da41d5b4aae5513cc8b0f1656e2690d586ed1",
+  "externalArtifact": null,
+  "scopeBoundaries": ["Sentinel uniqueness only; the duplicate is intentional."],
+  "sourcePointers": ["src/lesson_engine/sentinels.py"],
+  "expectedGateResults": {"structural_sentinels": false},
+  "oracle": null
+}

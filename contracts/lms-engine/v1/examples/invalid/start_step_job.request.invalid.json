@@ -1,0 +1,18 @@
+{
+  "contract_version": "v1",
+  "idempotency_key": "bad-01",
+  "lms_course_id": "crs-1",
+  "lms_lesson_id": "les-1",
+  "run_id": null,
+  "step_id": "agent-1-skill-1",
+  "stage_id": 1,
+  "track": "plan",
+  "mode": "normal",
+  "charge": "pipeline",
+  "approval_ref": null,
+  "send_back_id": null,
+  "requested_by": {
+    "lms_user_id": "usr-1",
+    "workflow_role": "PM"
+  }
+}

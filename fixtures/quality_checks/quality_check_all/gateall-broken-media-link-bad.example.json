@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gateall-broken-media-link-bad",
+  "gate": "quality_check_all",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "learn_it_script",
+  "artifactScope": "learn_it_video_2_b_roll_cue",
+  "inputExcerpt": "[B-ROLL MOMENT: Picture of Archduke Franz Ferdinand with his family.\nhttps://d3on0sn17ay79c.cloudfront.net/files/history/modern/6-H-03-01-02-The Archduke and His Family-jf.pdf]\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "MEDIA_LINK_MALFORMED",
+    "MEDIA_CUE_TYPE_MISMATCH"
+  ],
+  "expectedFailingCriteria": [
+    "EGJ-C18"
+  ],
+  "exercisedCriteria": [],
+  "deterministicGates": [
+    {
+      "gate": "link_wellformed",
+      "codes": [
+        "malformed_link"
+      ]
+    }
+  ],
+  "gap": "Half closed (#62). `link_wellformed` now owns the malformed address: the URL pattern stops at whitespace, so the three literal spaces cut the link in two, and the gate reads the rest of the filename back out of the line and fails it before any model call. What is still unowned is MEDIA_CUE_TYPE_MISMATCH -- a cue that says \"Picture of...\" pointing at a .pdf. EGJ-C14 is the only rule about a link matching its stated purpose and it is scoped to Explore modules in `teacher_modules_final`; widening it to B-ROLL cues in the recorded script would be an invented rule the loader refuses. That half needs a sourced sentence about media cues first, and no page in the corpus has one.",
+  "pairedWith": null,
+  "rationale": [
+    "The address carries three literal spaces (\"\u202602-The Archduke and His Family-jf.pdf\"), so it is not a resolvable URL as written.",
+    "The cue asks for a picture and points at a .pdf. Both halves are visible in the text, so EGJ-C18 can fail it without opening anything \u2014 which matters, because the judge cannot fetch.",
+    "EGJ-C18's \"unverified: \u2026\" wording is the right verdict shape here: the judge reports that the link cannot be confirmed, and a person checks it."
+  ],
+  "notGoldBecause": [],
+  "source": "History P3 L1 Before Edits, ID's pre-edit draft, supplied 21 Sep 2026",
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_all.yaml",
+    "sha256": "b1bce776b179858d612eae7712faf71f07795997ace115ba3e45e800d3ac08d9"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-21"
+}

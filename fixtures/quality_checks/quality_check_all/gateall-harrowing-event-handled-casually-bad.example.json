@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gateall-harrowing-event-handled-casually-bad",
+  "gate": "quality_check_all",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "learn_it_script",
+  "artifactScope": "learn_it_video_3_immersive_moment",
+  "inputExcerpt": "On December 7, 1941, 353 Japanese aircraft attacked the US naval base at Pearl Harbor, Hawaii, in under two hours. They sank or damaged 19 ships and killed 2,403 Americans.\n\nSo that's how the US ended up in the war. Moving on to the home front.\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "HARROWING_EVENT_HANDLED_CASUALLY"
+  ],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [],
+  "deterministicGates": [],
+  "gap": "No criterion judges gravity. EGJ-C08 asks whether an immersive moment is real and concrete, and this one passes every part of that test -- real event, named place, exact date, scale as the meaningful detail. EGJ-C05 has no filler phrase to quote; EGJ-C11 has no vocabulary or sentence length problem. The defect is that 2,403 deaths get a shrug and an immediate pivot, and nothing in the registry reads for that.",
+  "pairedWith": null,
+  "rationale": [
+    "The excerpt is illustrative, written here to carry the deck's point. The deck is feedback slides and contains no script text, so unlike the History P3 L1 records nothing here is lifted from a real lesson.",
+    "Written to PASS EGJ-C08 on purpose. If the excerpt failed that criterion the record would prove nothing -- the point is a moment that satisfies the composition rule and is still wrong.",
+    "The deck names the defect directly: these segments \"can come across as a bit disrespectful in certain contexts (casually asking students to imagine assassinations, D-Day, and Pearl Harbor without more context can feel irreverent to such harrowing moments in history)\".",
+    "This cannot become a criterion here. Every criterion carries a sourced quote from the Step 1 pages and the loader refuses one without a source; there is no sentence in the corpus about reverence. It needs a spec change first -- see docs/followup-production-feedback-script-quality.md."
+  ],
+  "notGoldBecause": [],
+  "source": "Example Academy Scripts -- Feedback and Recommendations, production team deck, supplied 21 Sep 2026",
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_all.yaml",
+    "sha256": "b1bce776b179858d612eae7712faf71f07795997ace115ba3e45e800d3ac08d9"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-21"
+}

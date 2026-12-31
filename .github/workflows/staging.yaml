@@ -1,0 +1,183 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+name: Deploy to Staging
+
+# Staging deploys on push to main after the offline verification job passes.
+# Production is NOT called from here. The template chained
+# deploy-to-prod.yaml onto the end of this workflow, which made every merge to
+# main a production deployment. Production is now reached only by manually
+# dispatching "Deploy to Production", which waits on the protected
+# `production` environment for a human approval.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'app/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'registry/**'
+      - 'specs/**'
+      - 'migration/**'
+      - 'scripts/**'
+      - 'deployment/**'
+      - '.github/workflows/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+
+jobs:
+  # Same offline gate as PR Checks. A deploy never starts from a tree that
+  # does not lint, type-check, and pass its tests and coverage floors.
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'read'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v8.0.0
+        with:
+          enable-cache: true
+
+      - name: Install locked dependencies (Python 3.12)
+        run: uv sync --locked --extra dev --python 3.12
+
+      - name: Lint with Ruff
+        run: uv run ruff check app src tests
+
+      - name: Type-check the engine and the runtime boundary
+        run: uv run mypy --strict src/lesson_engine app
+
+      - name: Run tests with coverage
+        run: uv run pytest -p no:warnings --cov=lesson_engine --cov-report=term-missing:skip-covered
+
+      - name: Per-file coverage floors
+        run: uv run python scripts/check_coverage_floors.py
+
+  deploy_and_test_staging:
+    runs-on: ubuntu-latest
+    needs: verify
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v8.0.0
+
+      - id: 'auth'
+        name: 'Authenticate to Google Cloud'
+        uses: 'google-github-actions/auth@v2'
+        with:
+          workload_identity_provider: 'projects/${{ vars.GCP_PROJECT_NUMBER }}/locations/global/workloadIdentityPools/${{ secrets.WIF_POOL_ID }}/providers/${{ secrets.WIF_PROVIDER_ID }}'
+          service_account: '${{ secrets.GCP_SERVICE_ACCOUNT }}'
+          create_credentials_file: true
+          project_id: ${{ vars.CICD_PROJECT_ID }}
+
+      - name: Set up Cloud SDK
+        uses: 'google-github-actions/setup-gcloud@v2'
+        with:
+          install_components: 'beta'
+
+      - name: Install locked dependencies (Python 3.12)
+        run: uv sync --locked --python 3.12
+
+      # The engine refuses real-model runs without a dedicated runs bucket, so
+      # a deploy without one would come up able to run mocked jobs only. Fail
+      # here, before the deploy, rather than discover it in the runtime logs.
+      - name: Check deploy configuration is complete
+        run: |
+          missing=""
+          for name in RUNS_BUCKET_NAME_STAGING LESSON_ENGINE_GEMINI_MODEL LESSON_ENGINE_GEMINI_THINKING_LEVEL LESSON_ENGINE_FIRESTORE_COLLECTION TEAMS_WEBHOOK_URL_SECRET_ID; do
+            eval "value=\${$name}"
+            if [ -z "$value" ]; then missing="$missing $name"; fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Missing GitHub Actions variables:$missing. Apply deployment/terraform/cicd (github.tf publishes them)."
+            exit 1
+          fi
+        env:
+          RUNS_BUCKET_NAME_STAGING: ${{ vars.RUNS_BUCKET_NAME_STAGING }}
+          LESSON_ENGINE_GEMINI_MODEL: ${{ vars.LESSON_ENGINE_GEMINI_MODEL }}
+          LESSON_ENGINE_GEMINI_THINKING_LEVEL: ${{ vars.LESSON_ENGINE_GEMINI_THINKING_LEVEL }}
+          LESSON_ENGINE_FIRESTORE_COLLECTION: ${{ vars.LESSON_ENGINE_FIRESTORE_COLLECTION }}
+          TEAMS_WEBHOOK_URL_SECRET_ID: ${{ vars.TEAMS_WEBHOOK_URL_SECRET_ID }}
+
+      # Destination credentials travel as secret REFERENCES, never as env
+      # values: --update-env-vars would print the webhook URL into the
+      # workflow log and store it in the deployment spec in plaintext. Only
+      # the secret IDS are repository variables; the values live in Secret
+      # Manager and are resolved by the platform at container start, so the
+      # engine needs no Secret Manager client. The Notion pair is optional
+      # while emission is dry-run only (#21); the notifier is not, because
+      # without it a halted review node pages nobody (#58).
+      - name: Compose secret references
+        id: secrets
+        run: |
+          refs="TEAMS_WEBHOOK_URL=${TEAMS_WEBHOOK_URL_SECRET_ID}:latest"
+          for pair in "NOTION_API_TOKEN=${NOTION_API_TOKEN_SECRET_ID}" \
+                      "NOTION_PARENT_PAGE_ID=${NOTION_PARENT_PAGE_ID_SECRET_ID}"; do
+            name="${pair%%=*}"
+            id="${pair#*=}"
+            if [ -n "$id" ]; then refs="${refs},${name}=${id}:latest"; fi
+          done
+          echo "refs=${refs}" >> "$GITHUB_OUTPUT"
+        env:
+          TEAMS_WEBHOOK_URL_SECRET_ID: ${{ vars.TEAMS_WEBHOOK_URL_SECRET_ID }}
+          NOTION_API_TOKEN_SECRET_ID: ${{ vars.NOTION_API_TOKEN_SECRET_ID }}
+          NOTION_PARENT_PAGE_ID_SECRET_ID: ${{ vars.NOTION_PARENT_PAGE_ID_SECRET_ID }}
+
+      # GOOGLE_CLOUD_PROJECT is injected by Agent Runtime and must not be set
+      # here. Every LESSON_ENGINE_* name matches src/lesson_engine/config.py.
+      - name: Deploy to Staging (Agent Runtime)
+        run: |
+          uvx google-agents-cli@1.5.0 deploy \
+            --project ${{ vars.STAGING_PROJECT_ID }} \
+            --region ${{ vars.REGION }} \
+            --service-account=${{ vars.APP_SERVICE_ACCOUNT_STAGING }} \
+            --update-env-vars="OTEL_RESOURCE_ATTRIBUTES=service.version=${{ github.sha }},LOGS_BUCKET_NAME=${{ vars.LOGS_BUCKET_NAME_STAGING }},LESSON_ENGINE_RUNS_BUCKET=${{ vars.RUNS_BUCKET_NAME_STAGING }},LESSON_ENGINE_LEDGER_BACKEND=firestore,LESSON_ENGINE_FIRESTORE_COLLECTION=${{ vars.LESSON_ENGINE_FIRESTORE_COLLECTION }},LESSON_ENGINE_GEMINI_MODEL=${{ vars.LESSON_ENGINE_GEMINI_MODEL }},LESSON_ENGINE_GEMINI_THINKING_LEVEL=${{ vars.LESSON_ENGINE_GEMINI_THINKING_LEVEL }},LESSON_ENGINE_CALL_CAP=${{ vars.LESSON_ENGINE_CALL_CAP }}" \
+            --secrets="${{ steps.secrets.outputs.refs }}"
+
+      - name: Fetch Auth Token
+        id: fetch-token
+        run: |
+          _AUTH_TOKEN=$(gcloud auth print-access-token -q)
+          echo "::add-mask::${_AUTH_TOKEN}"
+          echo "_auth_token=${_AUTH_TOKEN}" >> $GITHUB_OUTPUT
+
+      - name: Run load test
+        run: |
+          export _AUTH_TOKEN="${{ steps.fetch-token.outputs._auth_token }}"
+          uvx locust==2.31.1 \
+          -f tests/load_test/load_test.py \
+          --headless \
+          -t 30s -u 2 -r 0.5 \
+          --csv=tests/load_test/.results/results \
+          --html=tests/load_test/.results/report.html
+
+      - name: Export Load Test Results to GCS
+        run: |
+          TIMESTAMP=$(date +%Y%m%d-%H%M%S)
+          gcloud storage cp --recursive tests/load_test/.results gs://${{ vars.LOGS_BUCKET_NAME_STAGING }}/load-test-results/results-${TIMESTAMP} --quiet
+          echo "_________________________________________________________________________"
+          echo "Load test results copied to gs://${{ vars.LOGS_BUCKET_NAME_STAGING }}/load-test-results/results-${TIMESTAMP}"
+          echo "HTTP link: https://console.cloud.google.com/storage/browser/${{ vars.LOGS_BUCKET_NAME_STAGING }}/load-test-results/results-${TIMESTAMP}"
+          echo "_________________________________________________________________________"

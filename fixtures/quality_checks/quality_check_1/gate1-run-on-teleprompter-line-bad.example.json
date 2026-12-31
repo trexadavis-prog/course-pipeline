@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate1-run-on-teleprompter-line-bad",
+  "gate": "quality_check_1",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "scripts_page",
+  "artifactScope": "teleprompter_passage",
+  "inputExcerpt": "Now the alliance system meant that when Austria-Hungary declared war on Serbia, Russia mobilized to defend Serbia, which brought Germany in to defend Austria-Hungary, which brought France in because France had a treaty with Russia, and then Germany marched through Belgium to reach France, which brought Britain in because Britain had promised to protect Belgian neutrality, and within about five weeks most of Europe was at war.\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "RUN_ON_TELEPROMPTER_LINE"
+  ],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [],
+  "deterministicGates": [],
+  "gap": "Nothing judges sentence length on the teleprompter. EG1-C1 is about SPACING -- one paragraph per spoken line, blank line between -- and this passage satisfies it: it is a single line correctly set as its own paragraph. ID-26 covers the opposite defect (sentence fragments). A 69-word single sentence is exactly what the deck reports as unreadable on camera, and no criterion or cap measures it.",
+  "pairedWith": null,
+  "rationale": [
+    "The excerpt is illustrative, written here to carry the deck's point. The deck is feedback slides and contains no script text, so unlike the History P3 L1 records nothing here is lifted from a real lesson.",
+    "Written to PASS EG1-C1 on purpose, for the same reason as the Pearl Harbor record: the interesting case is correct spacing around an unspeakable line.",
+    "The deck lists \"Run-on sentence structure is confusing on teleprompter\" as its own feedback item, separate from the AI-sound and conciseness items, because it is a delivery problem rather than a prose problem.",
+    "Pairs against gate1-teleprompter-collapsed-bad, which is the same block failing the spacing rule. Between them they mark the two axes: how the lines are laid out, and how long a line is. Only the first has an owner."
+  ],
+  "notGoldBecause": [],
+  "source": "Example Academy Scripts -- Feedback and Recommendations, production team deck, supplied 21 Sep 2026",
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_1.yaml",
+    "sha256": "c27d3392dfb44c0b186489cf554c084570f2486b2bf7c40e56ac052f04abd184"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-21"
+}

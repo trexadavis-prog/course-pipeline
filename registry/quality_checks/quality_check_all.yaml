@@ -1,0 +1,595 @@
+# Quality Check ALL -- the one quality check over the finished lesson.
+#
+# Where it sits (merged 19 Sep 2026, ADR 0008):
+#   stage-5-skill-5 -> [FINAL REVIEW - ID] -> [PM SIGN OFF] -> <Quality Check ALL>
+#     -> emit
+#
+# It carries two bodies of rules that used to be two checks running back to
+# back:
+#
+#   EGA-C1..C7    whether the chain BETWEEN stages holds (ADR 0006). Each is a
+#                 claim no single-stage check can see, because it spans at least
+#                 two stages.
+#   EGJ-C01..C18  the judgment calls the Step 1 Check pages ask a person to
+#                 make about a finished lesson (ADR 0007), carried here from
+#                 the retired Quality Check JUDGMENT.
+#
+# WHY THEY ARE ONE GATE. Both judged the same finished lesson at the same
+# point, after both sign-offs, with `retry_cap: 0` and no power to change
+# anything. Run in series, the first FAIL stopped the run, so the second gate
+# never judged: a person fixed one list of findings, resumed, and only then met
+# the second list. One gate judges once and hands over every finding at the
+# same moment. The two prefixes stay because provenance lives on each
+# criterion's own `source`, not on which file holds it.
+#
+# WHAT THE JUDGMENT RULES REPLACE. Until ADR 0007 the failure ladder ran two
+# critics after every model stage: a judgment critic carrying the 31 rules in
+# specs/skills/critic/P1.md, P2.md and P3.md, and a language critic that
+# rewrote wording in place behind a diff-scope gate. Both are retired. The
+# language critic's rules stay in static specs rather than patching one lesson
+# at runtime. The judgment critic's rules are the EGJ criteria below: same
+# rules, same source pages, judged once over the finished lesson with quoted
+# evidence, and routed to the stage that owns the fix rather than repaired by a
+# model behind two reviewers' backs.
+#
+# WHY IT CANNOT RETRY. Every other quality check sits between a stage and the
+# next stage, so a FAIL re-runs the judged stage (on unedited outputs). This one
+# sits after the ID and the PM have both signed the lesson off. Sending it back
+# to a model would overwrite two people's approved work without asking them,
+# which the engine refuses to do anywhere else and will not do here. So
+# `judges.scope: lesson`, `retry_cap: 0`, and a FAIL stops delivery and calls a
+# person. The loader refuses any other combination.
+#
+# The Stage 5 page names this check outright: "A whole-pipeline eval also runs
+# across the finished lesson. It is owned by Eval, not by this skill, and this
+# skill may not edit or bypass it."
+#
+# OWNERS. Each criterion carries an `owner` -- a defect category the registry
+# resolves to a step through `defect_owners` -- so a finding reaches the stage
+# that has to change. Nothing a deterministic gate or Quality Check 0/1/2
+# already settles is repeated here.
+#
+# PHASES. The Step 1 Check pages are per phase (P1 = Kindergarten-2nd grade,
+# P2 = 3rd-5th, P3 = 6th-8th). The judge is told the lesson's phase. A
+# criterion that only one page states says so in its rule and PASSes for the
+# other phases with the reason quoted.
+#
+# SOURCES. Every criterion carries `source`: the file and the wording it is
+# lifted from. A criterion with no source is refused by the loader. The EGA
+# criteria cite the skill entry points; the EGJ criteria cite the verbatim
+# Notion migration of the Step 1 Check page they came from
+# (specs/migrated/step1_check_p{1,2,3}.md). Where two or three pages state the
+# same rule the Phase 2 wording is quoted and the rule names the other phases.
+# tests/test_quality_check_judgment.py checks every quote against the file it
+# cites. Changing this file is a reviewed PR; its sha256 is stamped on every
+# verdict.
+#
+# RULE MAP -- every judgment-critic rule and the criterion that carries it:
+#   P1-C01 P2-C01 P3-C01 -> EGJ-C01   concept sequencing across videos
+#   P1-C02 P2-C04 P3-C03 -> EGJ-C02   live modules built on the preceding video
+#   P1-C03 P2-C11        -> EGJ-C03   recorded teacher never names the live one
+#   P1-C04               -> EGJ-C04   one chant or song, not both (Phase 1)
+#   P1-C05 P2-C09 P3-C08 -> EGJ-C05   phrasing that sounds AI-generated
+#   P1-C06               -> EGJ-C06   read-aloud link for a recommended book (Phase 1)
+#   P2-C02               -> EGJ-C07   Step 1 quality expectations met (Phase 2)
+#   P2-C03 P3-C02        -> EGJ-C08   immersive moments are real and concrete
+#   P2-C05               -> EGJ-C09   LOOK FOR modules are guided observation (Phase 2)
+#   P2-C06               -> EGJ-C10   props and immersives sit in videos #2 and #3 (Phase 2)
+#   P2-C07 P3-C04        -> EGJ-C11   language matches the phase's grade band
+#   P2-C08 P3-C05        -> EGJ-C12   Reason & Relate media variety and fit
+#   P2-C10 P3-C07        -> EGJ-C13   US customary units, converted correctly
+#   P3-C09               -> EGJ-C14   every Explore link matches its stated purpose
+#   P3-C06               -> EGJ-C15   Explore sources fit the organization's tone and mission (Phase 3)
+#   P3-C10               -> EGJ-C16   every Explore module offers a primary source (Phase 3)
+#   P2-C13               -> EGJ-C17   every bolded vocabulary word reviewed in video #4 (Phase 2)
+#   P2-C12 P3-C11        -> EGJ-C18   every fact real and verifiable; unsure means FAIL
+#   P2-C14 stays excluded, as the critic file already recorded.
+# tests/test_quality_check_judgment.py fails if a rule heading in P1-P3.md is
+# missing from this map.
+#
+# NOTE ON ROOT TYPE: a mapping without `steps` or `sequence`, so
+# `StepRegistry.load`'s glob ignores it as a step file; the quality-check loader
+# reads this folder by name.
+
+version: 1
+id: quality_check_all
+label: QUALITY CHECK ALL
+judges:
+  scope: lesson
+  blocks:
+    - learn_it_script
+    - reason_and_relate
+    - faith_hooks
+    - gospel_bridge_selected
+    - research_modules_final
+    - materials_module
+    - lesson_quiz_selected
+    - props_page
+    - scripts_page
+    - video_links
+    - lms_lesson_page
+  optional_blocks_in_phases:
+    "1":
+      - lesson_quiz_selected
+retry_cap: 0
+on_exhausted: human_correction
+
+criteria:
+  - id: EGA-C1
+    title: Every lesson objective is actually taught by the Learn It script
+    owner: script
+    rule: >-
+      The approved course map sets this lesson's objectives; they are in the
+      course context supplied with this request. For each one, name the segment
+      of `learn_it_script` that teaches it to the depth the objective claims.
+      An objective no segment teaches is a FAIL -- quote the objective and say
+      what the script does teach instead. Judge the objective against the
+      script, not against the quiz; C2 covers the quiz.
+    source:
+      file: specs/skills/stage-0/skill-0/SKILL.md
+      section: "Output contract"
+      quote: >-
+        Every lesson objective must be observable, assessable, distinct from
+        its siblings, and fully teachable inside that lesson's Research Learn
+        It content — because Agent 4 may assess only what a Learn It script
+        actually taught.
+
+  - id: EGA-C2
+    title: Every objective the script teaches is assessed in the phase-appropriate review and record
+    owner: assessment
+    rule: >-
+      In Phase 2 and Phase 3, for each objective in the course context, name the
+      item in `lesson_quiz_selected` that assesses it; an objective the script
+      teaches and no selected quiz item assesses is a FAIL. In Phase 1 (where
+      there is no Lesson Quiz and `lesson_quiz_selected` is absent), confirm the
+      three Review It objective `ACTIVITY` pairs and the four bespoke `Lesson Game`
+      questions on `lms_lesson_page` cover the three taught objectives. An
+      objective the script never taught is C1's failure, not this one -- do not
+      report it twice.
+    source:
+      file: specs/skills/stage-4/skill-4/SKILL.md
+      section: "Procedure (step 2)"
+      quote: >-
+        Build an internal coverage matrix — item ID, type, objective,
+        Know/Skill/Attribute, difficulty, proposed answer, and an exact source
+        pointer to the supporting script segment. Objectives guide
+        prioritization but cannot authorize unsupported content.
+
+  - id: EGA-C3
+    title: Apply It grows out of the script and never re-teaches or outruns it
+    owner: teacher_activity
+    rule: >-
+      Every module in `research_modules_final` and `materials_module` must build
+      on academic Learn It content that `learn_it_script` taught BEFORE that
+      module's break marker, and may not introduce a vital new term or fact. An
+      option that re-teaches a Learn It segment rather than applying it, that
+      is built on Reason & Relate or gospel material, or that needs vocabulary
+      the script has not yet taught at that point, is a FAIL. Quote the option
+      and name the segment it outran.
+    source:
+      file: specs/skills/stage-3/skill-3.1/SKILL.md
+      section: "Quality rules the reviewers actually check"
+      quote: >-
+        Check It uses Learn It 1; Apply It uses Learn Its 1–2; Review It uses
+        Learn Its 1–3. Never introduce a vital new term or fact; flag upstream
+        defects to the Research Script Skill. ... Step 3 draws only on academic
+        Learn It content. Never build an option on Reason & Relate or gospel
+        material.
+
+  - id: EGA-C4
+    title: The bridge the reviewer selected is the bridge the lesson uses, verbatim
+    owner: reason_relate
+    rule: >-
+      `gospel_bridge_selected` is the one option the ID picked at the script
+      review. `reason_and_relate` must use it verbatim. Any rewording,
+      blending of a rejected option, or broadening of its doctrinal meaning is
+      a FAIL -- quote the selected bridge beside the words the module actually
+      carries.
+    source:
+      file: specs/skills/stage-1/skill-1.2/SKILL.md
+      section: "Procedure"
+      quote: >-
+        Use the selected bridge verbatim. Do not swap options, blend in a
+        rejected option, or broaden its doctrinal meaning.
+
+  - id: EGA-C5
+    title: Nothing working-only or rejected reached the assembled page
+    owner: prep_lms
+    rule: >-
+      `lms_lesson_page` is what a learner and a teacher see. No option
+      identifier (`Option A/B`), parenthesized Activity format label, rejected
+      option, working-only field (`Angle`, `Burning Question`, `AI Image Prompt`),
+      `Teacher Notes` or `Online Accommodations` on a Student `ACTIVITY` version,
+      coverage matrix, manifest, run log, change log, validation note or
+      staff-only callout may appear anywhere on it. Quote anything that did and
+      say which upstream artifact it came from.
+    source:
+      file: specs/skills/stage-5/skill-5/SKILL.md
+      section: "Stop conditions"
+      quote: >-
+        Internal validation only. Write no manifest, run log, coverage matrix,
+        change log, validation note, or staff-only section on the lesson page.
+
+  - id: EGA-C6
+    title: Every video the production scripts labelled has a link on the page
+    owner: prep_lms
+    rule: >-
+      For each video `scripts_page` labels, `lms_lesson_page` must carry the
+      matching link from `video_links` in the right Learn It field. A labelled
+      video with no link, a link in the wrong field, or a link for a video no
+      script labels is a FAIL; name the video number.
+    source:
+      file: specs/skills/stage-5/skill-5/SKILL.md
+      section: "Procedure (steps 3 and 8)"
+      quote: >-
+        Insert the production video links into the Learn It fields. ...
+        Re-read the lesson page and run the Step 5 §12 checklist.
+
+  - id: EGA-C7
+    title: Agent 5 preserved Materials from Step 3.2 and did not duplicate Agent 2 filming prep
+    owner: prep_lms
+    rule: >-
+      Agent 2 owns the pre-filming Materials List and on-camera Printables on
+      `props_page`, while Step 3.2 owns the `Materials` toggle (`materials_module`)
+      inside `# Introduction` (`Instructions:`, `Apply It Supplies:`, at most one
+      `Printables:` item). `lms_lesson_page` must preserve `materials_module`
+      inside `# Introduction` without regenerating, duplicating, merging, or
+      supplementing it, and must never republish Agent 2's pre-filming props or
+      create a separate Lesson Prep page. Quote any violation and the upstream
+      artifact it conflicts with.
+    source:
+      file: specs/skills/stage-5/skill-5/SKILL.md
+      section: "Owns"
+      quote: >-
+        Agent 2 owns the pre-filming Materials List and on-camera Printables on
+        the Props page. Step 3.2 owns the Materials toggle inside #
+        Introduction (Instructions:, Apply It Supplies:, at most one
+        Printables: item). Agent 5 preserves these approved outputs without
+        regenerating, duplicating, merging, or supplementing them. No step
+        creates a separate Lesson Prep page.
+
+  # ----------------------------------------------------------------------
+  # The Step 1 Check judgment rules (ADR 0007), merged in here by ADR 0008.
+  # ----------------------------------------------------------------------
+  - id: EGJ-C01
+    title: Concepts are taught before they are used, within and across the videos
+    owner: script
+    rule: >-
+      All phases. Read `learn_it_script` and `scripts_page` in video order (#1
+      to #4). Every idea a segment asks students to use must have been taught
+      in that segment or an earlier one. A segment that leans on an idea taught
+      only later, or that depends on or refers to a live teacher module, is a
+      FAIL -- quote the sentence and name the segment where the idea is first
+      taught. Do not count a smooth transition word as teaching.
+    source:
+      file: specs/migrated/step1_check_p2.md
+      section: "Concept sequencing within and across videos"
+      quote: >-
+        Concepts are introduced in a logical, teachable sequence within each
+        video and across videos ... so students are not asked to use ideas they
+        haven’t been taught yet.
+
+  - id: EGJ-C02
+    title: Every live teacher module is built only on the video just before it
+    owner: teacher_activity
+    rule: >-
+      All phases. For every module in `research_modules_final`, every option
+      must draw only on content the immediately preceding recorded video
+      taught. An option that uses a topic a later video covers, that adds
+      information the curriculum guidelines require and the video did not
+      teach, or that simply repeats the video instead of reinforcing it, is a
+      FAIL -- quote the option and name the video the content actually belongs
+      to.
+    source:
+      file: specs/migrated/step1_check_p2.md
+      section: "Live modules align to the preceding video; Live DO"
+      quote: >-
+        Each Live Teacher Instructional Module (and each module type under it)
+        is based only on content already taught in the immediately preceding
+        recorded video. ... THIS INCLUDES ANY TOPICS THAT ARE COVERED IN LATER
+        VIDEOS. ... No new necessary information (things mentioned in the KNOW
+        curriculum guidelines) is introduced in these modules
+
+  - id: EGJ-C03
+    title: The recorded teacher never speaks as if a live teacher is in the room
+    owner: script
+    rule: >-
+      All phases. In `learn_it_script` and `scripts_page` the recorded teacher
+      may not mention, hand off to, or assume a teacher in the room ("your
+      teacher is right there to help you", "your teacher has something special
+      for you next"). The Phase 2 page states the same rule as register: the
+      language is one an online teacher would use, not an in-person one. Any
+      such line is a FAIL; quote it.
+    source:
+      file: specs/migrated/step1_check_p1.md
+      section: "References to Live Teacher"
+      quote: >-
+        The Recorded Teacher in the videos should not reference or mention a
+        Teacher (Live)
+
+  - id: EGJ-C04
+    title: A Phase 1 lesson has exactly one chant or one song, never both
+    owner: script
+    rule: >-
+      Phase 1 only. Count the chants and songs the recorded teacher leads in
+      `learn_it_script`. Exactly one chant or exactly one song is a PASS; both,
+      neither, or two of one kind is a FAIL -- quote each one you counted. For
+      a Phase 2 or Phase 3 lesson output PASS with the reason "not a Phase 1
+      lesson".
+    source:
+      file: specs/migrated/step1_check_p1.md
+      section: "Chant or Song"
+      quote: >-
+        The lesson contains 1 chant OR song—not both—in the lesson taught by
+        the recorded video teacher.
+
+  - id: EGJ-C05
+    title: Nothing in the lesson reads as AI-generated filler
+    owner: script
+    rule: >-
+      All phases, every block. Look for repetitive, unnatural or generic
+      phrasing of the kind the Step 1 Check pages list -- rhetorical filler
+      such as "isn't that cool?", "pretty amazing, right?", "sit with that",
+      "hold onto that", "pull together", "here is the part I love most", and
+      anything similar in shape. In Phase 1 "Say it with me" is allowed to
+      keep its meaning but must not repeat verbatim. Quote every instance you
+      find; one instance is a FAIL. Judge the wording only -- do not rewrite
+      it.
+    source:
+      file: specs/migrated/step1_check_p2.md
+      section: "AI Language; AI Phrases"
+      quote: >-
+        Repetitive, unnatural, or overly generic phrasing that sounds
+        AI-generated (rhetorical filler, “isn’t that cool?”, “hold onto that,”
+        etc.). ... Phrases similar to these in any way: ... Any other phrase
+        you mark as blatantly AI or repetitive
+
+  - id: EGJ-C06
+    title: A Phase 1 Explore option that recommends a book links to a read-aloud
+    owner: teacher_activity
+    rule: >-
+      Phase 1 only. For every Explore option in `research_modules_final` that
+      recommends a book, there must be a link to a video of that book being
+      read aloud, on the line below the recommendation. A recommendation with
+      no such link is a FAIL; quote it. For a Phase 2 or Phase 3 lesson output
+      PASS with the reason "not a Phase 1 lesson".
+    source:
+      file: specs/migrated/step1_check_p1.md
+      section: "Explore book links"
+      quote: >-
+        A live teacher module’s explore option recommending a book to read
+        contains a link to a youtube video of the book being read aloud
+
+  - id: EGJ-C07
+    title: A Phase 2 lesson meets the Step 1 quality expectations, not just the shape
+    owner: script
+    rule: >-
+      Phase 2 only. The deterministic gates already check structure and
+      required components, so judge the quality expectations: each Learn It
+      segment teaches its concept to the depth a 3rd-5th grade learner needs,
+      each required component does the job its name promises rather than
+      filling the slot, and where original wording and the Step 1 requirement
+      conflict, the requirement won. A component that is present but hollow is
+      a FAIL; quote it and say what it was meant to do. For a Phase 1 or Phase
+      3 lesson output PASS with the reason "not a Phase 2 lesson".
+    source:
+      file: specs/migrated/step1_check_p2.md
+      section: "Alignment to Phase 2 Step 1 Project Instructions"
+      quote: >-
+        The lesson meets all Step 1 requirements for Phase 2 (structure,
+        required components, and quality expectations) as defined in the Step
+        1 instructions page.
+
+  - id: EGJ-C08
+    title: Every immersive moment is a real, concrete story from the world
+    owner: script
+    rule: >-
+      Phase 2 and Phase 3. Each immersive moment in `learn_it_script` must be a
+      real story, event, person, invention or experience that connects
+      directly to the concept being taught, with concrete details (who or
+      what, where or when, and one meaningful detail such as scale or impact).
+      An invented scenario ("imagine you're...", "close your eyes...",
+      "picture this..."), or a real example with no concrete details, is a
+      FAIL; quote it. For a Phase 1 lesson output PASS with the reason "Phase
+      1 lesson".
+    source:
+      file: specs/migrated/step1_check_p2.md
+      section: "Immersive moment composition"
+      quote: >-
+        An immersive moment is a real story/event/person/invention/experience
+        from the world that connects directly to the concept being taught and
+        includes concrete details. ... Uses “Imagine you’re… / Close your
+        eyes… / Picture this…” or any invented scenario as the “immersive
+        moment,” or gives a real example with no concrete details (too vague).
+
+  - id: EGJ-C09
+    title: Every Phase 2 LOOK FOR module is a guided observation with a thinking question
+    owner: teacher_activity
+    rule: >-
+      Phase 2 only. Every LOOK FOR module in `research_modules_final` must name
+      a specific image, map, chart or photo to display and pair it with a
+      question that asks students to compare, contrast, notice or infer from
+      what they see. A LOOK FOR with no specific visual, or with a recall
+      question instead of an observation question, is a FAIL; quote it. For a
+      Phase 1 or Phase 3 lesson output PASS with the reason "not a Phase 2
+      lesson".
+    source:
+      file: specs/migrated/step1_check_p2.md
+      section: "Live DO"
+      quote: >-
+        Every LOOK FOR module type is a guided observation of a specific
+        image/map/chart/photo displayed in class, paired with a question asking
+        students to compare, contrast, notice, or infer from what they see.
+
+  - id: EGJ-C10
+    title: In Phase 2 both prop demonstrations and both immersive moments sit in videos #2 and #3
+    owner: script
+    rule: >-
+      Phase 2 only. Using the break markers in `learn_it_script` and the video
+      labels in `scripts_page`, locate each prop demonstration and each
+      immersive moment. All of them must fall in video #2 or video #3, none in
+      #1 or #4, and the transitions around them must read as if they were
+      written to sit there rather than forced in. Anything in #1 or #4, or a
+      placement the surrounding text does not support, is a FAIL; name the
+      video and quote the passage. For a Phase 1 or Phase 3 lesson output PASS
+      with the reason "not a Phase 2 lesson".
+    source:
+      file: specs/migrated/step1_check_p2.md
+      section: "Prop demonstration and immersive moment placement"
+      quote: >-
+        Both prop demonstrations and both immersive moments occur in Video #2
+        and Video #3 (none in #1 or #4). The lesson’s order, transitions, and
+        modules must be updated so this placement is coherent.
+
+  - id: EGJ-C11
+    title: Vocabulary, sentence length and examples fit the phase's grade band
+    owner: script
+    rule: >-
+      All phases, every block. The lesson is written for one grade band --
+      Phase 1: Kindergarten to 2nd grade; Phase 2: 3rd to 5th grade with a
+      4th-grade target; Phase 3: 6th to 8th grade with a 7th-grade target.
+      Vocabulary, sentence length and examples must match that band while
+      staying accurate. A passage a typical learner in the band could not
+      follow, or one that talks down to the band, is a FAIL; quote it and say
+      which way it misses. Judge against the phase you were told, never
+      against another phase's page.
+    source:
+      file: specs/migrated/step1_check_p2.md
+      section: "Age-appropriate language"
+      quote: >-
+        Vocabulary, sentence length, and examples match a typical 3rd–5th grade
+        learner (with a 4th-grade target) while remaining scientifically
+        accurate.
+
+  - id: EGJ-C12
+    title: Reason & Relate media is varied, from approved sources, and reinforces the concept
+    owner: reason_relate
+    rule: >-
+      Phase 2 and Phase 3. The media options in `reason_and_relate` must
+      span at least two different media types (short videos, live-action
+      stories, interviews, church leader addresses), each must come from an
+      approved source (the official Church of Jesus Christ website and media
+      library, or an affiliated channel), and each must directly reinforce the
+      lesson concept. One media type only, an unapproved source, or an option
+      that does not reinforce the concept is a FAIL; quote the option. For a
+      Phase 1 lesson output PASS with the reason "Phase 1 lesson".
+    source:
+      file: specs/migrated/step1_check_p2.md
+      section: "Reason & Relate media judgment"
+      quote: >-
+        Media options include a variety of short animated videos, live-action
+        stories, interviews, and church leader addresses from approved sources,
+        and they directly reinforce the lesson concept(s). ... at least 2
+        different media types are represented.
+
+  - id: EGJ-C13
+    title: Measurements use US customary units, and converted numbers are actually converted
+    owner: script
+    rule: >-
+      Phase 2 and Phase 3, every block. Where a measurement appears it must be
+      in US customary units (miles, feet, Fahrenheit) unless the concept itself
+      is about another system. A metric figure, or a unit label changed while
+      the number stayed the same, is a FAIL; quote the measurement and give
+      the correct figure. For a Phase 1 lesson output PASS with the reason
+      "Phase 1 lesson".
+    source:
+      file: specs/migrated/step1_check_p2.md
+      section: "Unit system (American/US customary)"
+      quote: >-
+        Measurements use the American/US customary system when applicable
+        (e.g., miles, feet, Fahrenheit) and numbers are adjusted correctly when
+        converting.
+
+  - id: EGJ-C14
+    title: Every Explore link matches the teaching purpose stated beside it
+    owner: teacher_activity
+    rule: >-
+      Phase 2 and Phase 3. For every link in every Explore module of
+      `research_modules_final`, the destination the link text and address
+      describe must match the teaching purpose the option states. A link whose
+      visible target contradicts the purpose, or a purpose with no link, is a
+      FAIL; quote both. You cannot open links: when the link text gives you
+      nothing to judge, output PASS with the reason "link target not
+      judgeable from text" rather than guessing. For a Phase 1 lesson output
+      PASS with the reason "Phase 1 lesson".
+    source:
+      file: specs/migrated/step1_check_p2.md
+      section: "Explore link relevance"
+      quote: >-
+        Every link in every Explore module opens and matches the stated
+        teaching purpose.
+
+  - id: EGJ-C15
+    title: Phase 3 Explore sources fit the organization's tone and mission and are not heavily biased
+    owner: teacher_activity
+    rule: >-
+      Phase 3 only. Every Explore link in `research_modules_final` must point
+      to a site whose tone and mission fit Example Academy and that does not
+      carry heavy bias. The Step 1 page names History Channel, History.com and
+      Crash Course as sources that do not qualify. A link to any of those, or
+      to a source you judge heavily biased, is a FAIL; quote the link and say
+      why. For a Phase 1 or Phase 2 lesson output PASS with the reason "not a
+      Phase 3 lesson".
+    source:
+      file: specs/migrated/step1_check_p3.md
+      section: "2.5 Explore module source suitability"
+      quote: >-
+        Explore module links are for appropriate sites that match the tone and
+        mission of Example Academy worldwide and don’t show heavy bias.
+
+  - id: EGJ-C16
+    title: Every Phase 3 Explore module offers at least one primary source
+    owner: teacher_activity
+    rule: >-
+      Phase 3 only. Each Explore module in `research_modules_final` must have
+      at least one option built on a primary source, and the prompts about
+      that source must suit a 6th-8th grade learner. A module with no primary
+      source among its options, or a primary-source prompt pitched above the
+      band, is a FAIL; name the module. For a Phase 1 or Phase 2 lesson output
+      PASS with the reason "not a Phase 3 lesson".
+    source:
+      file: specs/migrated/step1_check_p3.md
+      section: "4.3 Primary source identification"
+      quote: >-
+        Each Explore module has at least 1 primary source as an option. Ensure
+        prompts and questions regarding the primary source are age
+        appropriate.
+
+  - id: EGJ-C17
+    title: In Phase 2 every bolded vocabulary word is reviewed in the video #4 conclusion
+    owner: script
+    rule: >-
+      Phase 2 only. List every bolded vocabulary word in `learn_it_script`.
+      The conclusion (video #4) must review each one with a brief definition
+      or a connection to another topic, at most one line per word, with words
+      allowed to share a line when they connect. A bolded word the conclusion
+      does not review, or a review that runs past one line, is a FAIL; name
+      the word. For a Phase 1 or Phase 3 lesson output PASS with the reason
+      "not a Phase 2 lesson".
+    source:
+      file: specs/migrated/step1_check_p2.md
+      section: "Consistency"
+      quote: >-
+        Every Bolded vocabulary word is reviewed (along with a brief
+        definition/connection to other topics) in the conclusion (video #4).
+        ... There should be no more than one line per word and words may share
+        a line if they connect.
+
+  - id: EGJ-C18
+    title: Every fact, name, date, statistic and link is real and verifiable
+    owner: script
+    rule: >-
+      All phases, every block. Every fact, story, statistic, name, date and
+      link in the lesson must be real and something a reviewer could verify. A
+      claim you know to be false is a FAIL. A claim you cannot verify with
+      confidence is also a FAIL, worded "unverified: ..." -- the Step 1 pages
+      say to escalate rather than guess, and at this gate escalating means
+      failing the criterion so a person checks it. Quote each claim. Never
+      supply a corrected fact yourself.
+    source:
+      file: specs/migrated/step1_check_p3.md
+      section: "E.1 No invented facts — escalate instead"
+      quote: >-
+        Every fact, story, statistic, name, date, and link used in an edit must
+        be real and verifiable. When a rule cannot be satisfied with
+        confidence, escalate instead of guessing.

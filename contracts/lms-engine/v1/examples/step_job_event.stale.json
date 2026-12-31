@@ -1,0 +1,35 @@
+{
+  "contract_version": "v1",
+  "step_job_id": "sjob-01JFA6001",
+  "run_id": "20261218T030000Z-7a8d1e2b",
+  "lms_course_id": "crs-earth-systems-01",
+  "lms_lesson_id": "les-p3-u01-l04",
+  "step_id": "technical_script_edit",
+  "stage_id": 2,
+  "track": "video_track",
+  "workflow_role": "Editor",
+  "seq": 5,
+  "state": "stale",
+  "phase": null,
+  "checkpoint_id": "technical_script_edit",
+  "awaiting_checkpoints": [
+    "technical_script_edit"
+  ],
+  "co_signoffs": null,
+  "reopen_script": true,
+  "stale_reason": {
+    "triggered_by_checkpoint": "final_lesson_approval",
+    "triggered_by_user_id": "usr-sme-peter",
+    "notes": "Segment 2 teleprompter transition needs to name the watershed diagram before the Check It break.",
+    "at": "2026-12-18T04:05:00Z"
+  },
+  "version_id": "ver-20-0001",
+  "halt": null,
+  "counters": {
+    "pipeline_calls": 9,
+    "call_cap": 45,
+    "reruns_used": 1,
+    "rerun_budget": 20
+  },
+  "at": "2026-12-18T04:05:01Z"
+}

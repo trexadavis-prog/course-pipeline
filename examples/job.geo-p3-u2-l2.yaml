@@ -1,0 +1,33 @@
+# Deterministic rehearsal of the GEO P3 U2 L2 fixed-point path.
+# Switch `model` to `real` only after completing docs/gcp-gemini-pilot.md.
+schema_version: 1
+
+lesson:
+  unit: P3_U2
+  lesson_id: P3_U2_L2
+  phase: "3"
+  lesson_type: standard
+  subject: GEO
+  title: Language Diversity Across the Continent
+  standards: []
+
+source_bundle:
+  kind: path
+  location: fixtures/candidates/geo-p3-u2-l2
+  reference_docs:
+    - fixtures/candidates/geo-p3-u2-l2/lesson.md
+    - fixtures/candidates/geo-p3-u2-l2/Hidden_Languages_Place_Name_Evidence.pdf
+    - fixtures/candidates/geo-p3-u2-l2/Boarding_School_Language_Policy_Evidence.pdf
+    - fixtures/candidates/geo-p3-u2-l2/language_layers_look_for.png
+    - fixtures/candidates/geo-p3-u2-l2/language_layers_image_key.png
+  notes: >
+    Frozen candidate reference for the stage-by-stage fixed-point rehearsal.
+    It is not an approved golden until package re-read, importer validation,
+    and human approval are recorded.
+
+options:
+  spec_source: local:./specs
+  model: mock
+  dry_run_emit: true
+  emitter: notion
+  max_send_backs: 2

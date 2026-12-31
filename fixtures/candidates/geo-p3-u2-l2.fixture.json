@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "cp-fixture-v1",
+  "fixtureId": "geo-p3-u2-l2-candidate",
+  "fixtureClass": "structure",
+  "artifactPath": "candidates/geo-p3-u2-l2/lesson.md",
+  "artifactSha256": "9d61a6e9c6fa4079e01c74471f651eb39ad418daebd33fee978219280dc35629",
+  "externalArtifact": null,
+  "scopeBoundaries": [
+    "LMS-ready body starts at the H1 lesson title and ends after the sixth Project toggle (Rubric)."
+  ],
+  "sourcePointers": [
+    "notion:5cc3ed6c-870b-4bb5-9106-e74fd006e8d6",
+    "notion:3ce6ba6c-5a0d-817f-98cf-e749043d93a8"
+  ],
+  "expectedGateResults": {
+    "package_destination_reread_match": true,
+    "importer_all_tabs_pass": true
+  },
+  "oracle": {
+    "metadataVersion": "cp-oracle-metadata-v1",
+    "oracleStatus": "candidate",
+    "oracleVersion": "geo-p3-u2-l2-candidate-v1",
+    "lmsSchemaVersion": {
+      "id": "lms-importer-schema",
+      "version": "unverified-candidate",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "curriculumSpecVersions": [],
+    "sourceArtifactVersions": [
+      {
+        "id": "candidates/geo-p3-u2-l2/lesson.md",
+        "version": "notion-export-2026-09-04",
+        "sha256": "9d61a6e9c6fa4079e01c74471f651eb39ad418daebd33fee978219280dc35629"
+      },
+      {
+        "id": "candidates/geo-p3-u2-l2/Boarding_School_Language_Policy_Evidence.pdf",
+        "version": "notion-export-2026-09-04",
+        "sha256": "dab6a0a35e330a970d0502862cbf6291bfee75afa745499be9d98f1475a6c057"
+      },
+      {
+        "id": "candidates/geo-p3-u2-l2/Hidden_Languages_Place_Name_Evidence.pdf",
+        "version": "notion-export-2026-09-04",
+        "sha256": "19556c4757c0715c7945fd54015961a56ad3aadab171b92cbcdec295aeea3e85"
+      },
+      {
+        "id": "candidates/geo-p3-u2-l2/language_layers_image_key.png",
+        "version": "notion-export-2026-09-04",
+        "sha256": "199c70ec56b0e69bb8831f5177a0821fa8954de7794303e685aa8bc0663ad3c6"
+      },
+      {
+        "id": "candidates/geo-p3-u2-l2/language_layers_look_for.png",
+        "version": "notion-export-2026-09-04",
+        "sha256": "5ec69b386fbbbbf0d496a834c0544c17eb2e30a48befe22148d52819825bcebe"
+      }
+    ],
+    "validationRunId": null,
+    "validatedAt": null,
+    "validatedBy": null,
+    "knownLimitations": [
+      "Package-stage re-read has not been recorded.",
+      "Importer validation has not been recorded.",
+      "Human approval has not been recorded.",
+      "The migration checklist on the governing policy page remains open.",
+      "The two exported language-layer PNGs contain visibly overlapping or garbled labels and need human quality review."
+    ],
+    "evidenceArtifact": null
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "contract_version": "v1",
+  "lms_lesson_id": "les-bad",
+  "lms_course_id": "crs-bad",
+  "course_title": "Bad Course",
+  "course_slug": "bad-course",
+  "unit_id": "u-1",
+  "unit_number": 1,
+  "unit_title": "Unit 1",
+  "lesson_number": 33,
+  "lesson_slug": "bad-lesson",
+  "title": "Bad Lesson",
+  "phase": "1",
+  "lesson_type": "standard",
+  "has_assignment": false,
+  "has_lesson_quiz": true,
+  "skipped_step_ids": [],
+  "run_id": null
+}

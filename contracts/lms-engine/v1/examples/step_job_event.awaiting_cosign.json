@@ -1,0 +1,47 @@
+{
+  "contract_version": "v1",
+  "step_job_id": "sjob-01JFA1200",
+  "run_id": "20261218T010000Z-4f9b2c1a",
+  "lms_course_id": "crs-earth-systems-01",
+  "lms_lesson_id": "les-u01-l01",
+  "step_id": "lesson_plan_review",
+  "stage_id": 1,
+  "track": "plan",
+  "workflow_role": "SME",
+  "seq": 6,
+  "state": "awaiting_cosign",
+  "phase": null,
+  "checkpoint_id": "lesson_plan_review",
+  "awaiting_checkpoints": [
+    "lesson_plan_review"
+  ],
+  "co_signoffs": {
+    "required_order": [
+      "ID",
+      "SME"
+    ],
+    "awaiting_roles": [
+      "SME"
+    ],
+    "signed": [
+      {
+        "workflow_role": "ID",
+        "lms_user_id": "usr-id-kylee",
+        "snapshot_id": "snap-lp-id-0003",
+        "sha256": "451e3c12636e6148b9cd45966b67de19c700c108c36efd9d5e9b2d9265406577",
+        "signed_at": "2026-12-18T01:50:00Z"
+      }
+    ]
+  },
+  "reopen_script": false,
+  "stale_reason": null,
+  "version_id": "ver-12-0001",
+  "halt": null,
+  "counters": {
+    "pipeline_calls": 2,
+    "call_cap": 45,
+    "reruns_used": 0,
+    "rerun_budget": 20
+  },
+  "at": "2026-12-18T01:50:02Z"
+}

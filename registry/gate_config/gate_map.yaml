@@ -1,0 +1,810 @@
+# Notion Gate Registry -> Python gate suite: one explicit disposition per gate ID.
+#
+# Authority: the Notion "Gate Registry" page, snapshotted at
+#   sources/spec-snapshot/pages/c7ee313c-bd8a-4b06-b217-4318205664fb.json
+# Every uppercase gate ID on that page appears below exactly once, and
+# tests/test_gate_map.py fails the build if the snapshot gains or loses
+# an ID that this file does not account for. No gate disappears silently.
+#
+# Dispositions (the seven classes the reconciliation was asked for):
+#   implemented_directly            a dedicated check exists for this condition
+#   implemented_under_broader_gate  a wider gate or rule covers it (partial flag says how much)
+#   eval_gate_owned                 needs a model judgment; a judgment criterion of Eval Gate ALL (ADR 0007)
+#   post_write                      can only be checked after the emitter writes
+#   missing                         deterministic, spec-backed, not built yet (carries a priority)
+#   not_applicable                  cannot occur in this engine; `predicate` records why
+#   blocked_lms                     needs LMS functionality that does not exist yet
+#
+# `via.kind`: gate (registered gate id + finding codes) | harness (dotted Python
+# ref) | ledger | parser | eval_gate (gate id + criterion ids) | none.
+# `partial: true` means the Python side enforces less than the Notion wording;
+# `gap` says what is left. Judgment gates with no criterion yet say
+# `gap: no_criterion` so the gap is visible instead of implied.
+
+version: 1
+source:
+  file: sources/spec-snapshot/pages/c7ee313c-bd8a-4b06-b217-4318205664fb.json
+  title: Gate Registry
+  quote: "Unchecked gates are failures. not_applicable requires a recorded applicability predicate."
+
+registry_external_gates:
+  - preflight_spec
+  - preflight_input_contract
+  - preflight_ledger
+  - spec_attestation
+
+gates:
+  # ------------------------------------------------------------------ universal
+  - id: RUN_ENVELOPE_VALID
+    group: universal
+    disposition: implemented_under_broader_gate
+    via: {kind: harness, ref: lesson_engine.job.JobFile.from_dict}
+    partial: true
+    gap: "The job file is this engine's envelope. It validates schema_version, lesson identity, source bundle and known option keys, but carries no destination, targetScope or inputVersion fields."
+    why: "Malformed job files raise JobFileError before any registry lookup or model call."
+
+  - id: SPEC_CHAIN_HASH_MATCH
+    group: universal
+    disposition: implemented_directly
+    via: {kind: gate, gate: preflight_spec, codes: [spec_hash_mismatch, spec_pin_missing]}
+    why: "Dry runs may omit pins and record SHAs for development. A live emit requires every loaded spec path to be pinned, and any missing or mismatched pin hard-stops before model spend."
+
+  - id: INPUT_VERSION_MATCH
+    group: universal
+    disposition: implemented_under_broader_gate
+    via: {kind: harness, ref: lesson_engine.fanin.check_roster}
+    partial: true
+    gap: "Only unit fan-in compares input versions. Within one lesson the inputs are the run's own prior stage files."
+    why: "Fan-in rejects a lesson whose declared input version differs from the roster's expected version."
+
+  - id: TARGET_SCOPE_PHASE_MATCH
+    group: universal
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "Registry resolution keys on (stage, phase, lesson_type) and fan-in checks unit and phase per lesson, so a stage cannot run under the wrong phase's row. The retired migrated-rule gate also refused a phase it had no rules for; nothing now asserts that a produced artifact's declared scope matches its job. The Step 0-5 pages are now snapshotted (21 Sep 2026, #49); no page defines a per-stage 'scope' field to re-read, so this is generic engine work, not Notion-spec-blocked. Genericscope/phase cross-check against the job envelope (lesson_engine.job.JobFile) rather than any one step's spec."
+
+  - id: DESTINATION_EXACT
+    group: universal
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "No emitter compares its configured destination with a destination declared on the job. Notion is a temporary emitter; the check belongs on the emitter interface."
+
+  - id: SENTINELS_EXACTLY_ONCE
+    group: universal
+    disposition: implemented_under_broader_gate
+    via: {kind: gate, gate: structural_sentinels, codes: [missing_sentinel, undeclared_sentinel, empty_sentinel]}
+    why: "The sentinel parser raises SentinelError on a duplicated block (hard stop), and the reference gate reports declared blocks that are missing or empty."
+
+  - id: OWNERSHIP_BOUNDARY
+    group: universal
+    disposition: implemented_directly
+    via: {kind: gate, gate: stage_isolation, codes: [foreign_artifact_authored, stage_ownership_undeclared]}
+    why: "Each stage owns named block roles; authoring another stage's role fails the run."
+
+  - id: PROTECTED_HASH_EQUALITY
+    group: universal
+    disposition: not_applicable
+    via: {kind: none}
+    predicate: "No model edits an artifact after its gates pass: the language critic that could was retired (ADR 0007), and a repair regenerates its own step's block. Human edits at review nodes are recorded as correction pairs, not hashed."
+    why: "A protected-region hash guards a post-gate edit; the pipeline no longer makes one."
+
+  - id: LOCKED_VALUES_EQUALITY
+    group: universal
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "Nothing compares Course, Unit, Lesson and Slug values in an artifact against the job's lesson identity; the skeleton gate that confirmed the header lines existed was retired with the pre-Step 0-5 stage set."
+
+  - id: REQUIRED_FIELDS_COMPLETE
+    group: universal
+    disposition: missing
+    priority: high
+    via: {kind: none}
+    why: "The completeness gate that failed a bold label with no value was written against the retired stage set and removed with it. The Step 0-5 pages are now snapshotted (21 Sep 2026, #49) and each spec (course_map.md, research_script.md, reason_relate.md, production.md, apply_it_teacher.md, apply_it_student.md, assessment.md, lesson_prep_lms.md) names its own fixed/named fields verbatim (e.g. lms_record.yaml's `named_fields`/`fixed_fields` pattern), so a generic 'every declared field carries a non-empty value' gate is buildable per step against those field lists. Until then an empty field is caught only by Eval Gate ALL."
+
+  - id: NO_COMPLETED_PLACEHOLDERS
+    group: universal
+    disposition: missing
+    priority: high
+    via: {kind: none}
+    why: "The completeness gate's bare-placeholder and bracketed-token checks were removed with the retired stage set. stage_isolation.unwrapped_placeholder still covers text outside sentinels and self_check.unchecked_item covers self-check lists; a Step 0-5 completeness gate is needed for a stage's own blocks. The Step 0-5 pages are now snapshotted (21 Sep 2026, #49); this is generic engine work (a bare-`[...]`/bracketed-token scan on a stage's own declared blocks), not blocked on any one page's wording."
+
+  - id: NATIVE_MARKDOWN_PARSE
+    group: universal
+    disposition: implemented_directly
+    via: {kind: gate, gate: markdown_render}
+    why: "The render gate parses the artifact as native markdown and fails escaped or unrenderable output."
+
+  - id: SOURCE_TRACEABILITY_COMPLETE
+    group: universal
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "Stages record spec SHAs on the run, but artifacts carry no per-block source pointers to verify."
+
+  - id: MANIFEST_SCHEMA_VALID
+    group: universal
+    disposition: not_applicable
+    predicate: "The engine writes its run manifest from typed dataclasses (lesson_engine.runstore); there is no free-form manifest document to validate against a schema. Becomes `missing` if a JSON manifest contract is adopted."
+    via: {kind: none}
+    why: "Structure is guaranteed by construction rather than by a post-hoc schema check."
+
+  - id: WRITER_PROPOSAL_IDEMPOTENT
+    group: universal
+    disposition: implemented_directly
+    via: {kind: ledger, ref: lesson_engine.ledger.LedgerWriter.commit}
+    why: "Search-then-upsert behind UNIQUE(unit, commitment_type, value); WriteResult separates inserted from existing rows, and fan-in dedupes proposals across sub-tasks."
+
+  - id: POST_WRITE_REREAD_MATCH
+    group: universal
+    disposition: post_write
+    implemented: false
+    via: {kind: none}
+    why: "Emitters have no read-back path yet. Requires reading the written page and comparing it with the artifact."
+
+  # -------------------------------------------------------------------- outline
+  - id: OUTLINE_PHASE_SKELETON
+    group: outline
+    disposition: not_applicable
+    via: {kind: none}
+    predicate: "No Agent 0-5 step owns a standalone per-lesson outline pass: course_map.md (Step 0) draws the course map once per course and explicitly disclaims a per-lesson outline pass, and Step 1 (research_script.md) opens straight onto the copy-exact script skeleton. There is no artifact left for a phase-specific outline skeleton to check."
+    why: "The `outline_skeleton` gate that enforced this was written against the retired stage-name `outline` stage. The Step 0-5 pages are now snapshotted (21 Sep 2026, #49) and confirm no step reintroduces a separate outline artifact."
+
+  - id: OUTLINE_MEASURABLE_OBJECTIVE
+    group: outline
+    disposition: eval_gate_owned
+    via: {kind: quality_check, criteria: []}
+    gap: no_criterion
+    why: "Whether an objective is measurable is a judgment; no eval-gate criterion covers it yet."
+
+  - id: OUTLINE_LOCKED_IDENTITY_COMPLETE
+    group: outline
+    disposition: not_applicable
+    via: {kind: none}
+    predicate: "There is no standalone outline artifact left to carry a locked-identity header (see OUTLINE_PHASE_SKELETON). Header-identity fields (course, unit, lesson, title) are asserted equal across a lesson's own artifacts by LOCKED_VALUES_EQUALITY, which is already implemented and unblocked."
+    why: "The `completeness` gate that enforced this was written against the retired stage-name `outline` stage. The Step 0-5 pages are now snapshotted (21 Sep 2026, #49); locked-identity equality is covered by LOCKED_VALUES_EQUALITY, not a separate outline-only check."
+
+  - id: OUTLINE_COMMITMENTS_UNIQUE
+    group: outline
+    disposition: implemented_directly
+    via: {kind: ledger, ref: lesson_engine.ledger.LedgerWriter.commit}
+    why: "Props, hooks, scriptures, links and modalities are unique per unit by database constraint, written only after gates pass."
+
+  - id: OUTLINE_NO_DOWNSTREAM_PROSE
+    group: outline
+    disposition: implemented_under_broader_gate
+    via: {kind: gate, gate: stage_isolation, codes: [foreign_artifact_authored]}
+    why: "The outline owns no script or module roles, so any Learn It, Apply It or Reason & Relate block in its output is a foreign artifact."
+
+  - id: OUTLINE_CAPSTONE_OVERRIDE_VALID
+    group: outline
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "No registry row exists for lesson_type unit_capstone_review, so there is no capstone spec chain to validate."
+
+  # ---------------------------------------------------------------------- draft
+  - id: DRAFT_EXACT_SKELETON
+    group: draft
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "The `migrated_gate_rules` gate that enforced this was written against the retired stage-name `draft` stage and removed with it. The Step 0-5 pages are now snapshotted (21 Sep 2026, #49): research_script.md Section 10 gives Step 1's exact copy-exact output skeleton per phase. A gate comparing produced headings/order against that skeleton is deterministic and buildable now."
+
+  - id: DRAFT_MODULE_CARDINALITY
+    group: draft
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "The `migrated_gate_rules` gate that enforced this was written against the retired stage-name `draft` stage and removed with it. The Step 0-5 pages are now snapshotted (21 Sep 2026, #49): apply_it_teacher.md Section 1 gives the exact per-phase Apply It module cardinality table. A gate comparing produced module count against that table is deterministic and buildable now."
+
+  - id: DRAFT_RECOMMENDED_ONE_PER_APPLY_IT
+    group: draft
+    disposition: not_applicable
+    via: {kind: none}
+    predicate: "apply_it_teacher.md Section 9 explicitly retires the 'Recommended: Yes' / prep-list pattern this gate checked; Step 3.1's Apply It options carry no 'Recommended' flag at all under the Agent 0-5 spec."
+    why: "The `migrated_gate_rules` gate that enforced this was written against the retired stage-name `draft` stage. The Step 0-5 pages are now snapshotted (21 Sep 2026, #49) and confirm the checked pattern no longer exists in the current spec."
+
+  - id: DRAFT_PHASE_WORD_BUDGET
+    group: draft
+    disposition: implemented_directly
+    via: {kind: gate, gate: hard_caps, codes: [word_budget_exceeded, word_budget_under]}
+    why: "Per-phase word budgets from hard_caps.yaml, sourced to the phase specs."
+
+  - id: DRAFT_SINGULAR_ADDRESS
+    group: draft
+    disposition: implemented_directly
+    via: {kind: gate, gate: hard_caps, codes: [plural_address]}
+    why: "Recorded scripts must address one learner; plural address forms fail."
+
+  - id: DRAFT_REAL_EVENT_IMMERSIVES
+    group: draft
+    disposition: eval_gate_owned
+    via: {kind: quality_check, gate: quality_check_all, criteria: [EGJ-C08, EGJ-C18]}
+    why: "Whether an immersive moment depicts a real event is fact-checking; the eval gate fails invented facts rather than repairing them."
+
+  - id: DRAFT_LOOK_FOR_IMAGE_COMPARE_INFER
+    group: draft
+    disposition: eval_gate_owned
+    via: {kind: quality_check, gate: quality_check_all, criteria: [EGJ-C09]}
+    why: "LOOK FOR modules must be guided observation (image, compare, infer); a judgment about instructional design."
+
+  - id: DRAFT_SOURCE_LINKS_VERIFIED
+    group: draft
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "The `migrated_gate_rules` gate that enforced this was written against the retired stage-name `draft` stage and removed with it. The Step 0-5 pages are now snapshotted (21 Sep 2026, #49); no page changes the underlying requirement that every source link resolve. Same non-expiring-link scope as PACKAGE_NO_EXPIRING_LINKS, earlier in the pipeline — deterministic and buildable now."
+
+  - id: DRAFT_DOWNSTREAM_FIELDS_PENDING
+    group: draft
+    disposition: implemented_under_broader_gate
+    via: {kind: gate, gate: stage_isolation, codes: [foreign_artifact_authored, unwrapped_placeholder]}
+    why: "Draft does not own Apply It (Student); authoring it is a foreign artifact, and downstream slots must be wrapped placeholders."
+
+  # -------------------------------------------------------------- language critic (retired)
+  - id: CRITIC_EDITABLE_REGION_ONLY
+    group: critic
+    disposition: not_applicable
+    via: {kind: none}
+    predicate: "The language critic was retired on 18 Sep 2026 (ADR 0007); no model edits an artifact after its gates pass, so there is no critic diff to bound or re-validate."
+    why: "Bounded which fields the critic could rewrite."
+
+  - id: CRITIC_STRUCTURE_EQUALITY
+    group: critic
+    disposition: not_applicable
+    via: {kind: none}
+    predicate: "The language critic was retired on 18 Sep 2026 (ADR 0007); no model edits an artifact after its gates pass, so there is no critic diff to bound or re-validate."
+    why: "Held headings, labels, sentinels and list structure identical across the critic pass."
+
+  - id: CRITIC_URL_EQUALITY
+    group: critic
+    disposition: not_applicable
+    via: {kind: none}
+    predicate: "The language critic was retired on 18 Sep 2026 (ADR 0007); no model edits an artifact after its gates pass, so there is no critic diff to bound or re-validate."
+    why: "Held the URL multiset unchanged across the critic pass."
+
+  - id: CRITIC_NUMBER_ENTITY_VOCAB_EQUALITY
+    group: critic
+    disposition: not_applicable
+    via: {kind: none}
+    predicate: "The language critic was retired on 18 Sep 2026 (ADR 0007); no model edits an artifact after its gates pass, so there is no critic diff to bound or re-validate."
+    why: "Held numbers, proper nouns, bolded vocabulary and scripture references unchanged across the critic pass."
+
+  - id: CRITIC_FACTUAL_EQUIVALENCE
+    group: critic
+    disposition: eval_gate_owned
+    via: {kind: quality_check, gate: quality_check_all, criteria: [EGJ-C18]}
+    why: "Whether the finished lesson states only supportable facts is a judgment; with no critic rewrite left to compare, the eval gate judges the artifact itself."
+
+  - id: CRITIC_PHASE_VOICE
+    group: critic
+    disposition: eval_gate_owned
+    via: {kind: quality_check, gate: quality_check_all, criteria: [EGJ-C03, EGJ-C05, EGJ-C11]}
+    why: "Age-appropriate language, teaching register and AI-language rules are phase-voice judgments."
+
+  - id: CRITIC_DRAFT_REVALIDATION
+    group: critic
+    disposition: not_applicable
+    via: {kind: none}
+    predicate: "The language critic was retired on 18 Sep 2026 (ADR 0007); no model edits an artifact after its gates pass, so there is no critic diff to bound or re-validate."
+    why: "Re-ran the gate set after a critic pass; a repair now re-runs the gates on its own step's block instead (lesson_engine.ladder)."
+
+  # ---------------------------------------------------------------------- adapt
+  - id: ADAPT_ROUTE_VERIFIED
+    group: adapt
+    disposition: implemented_under_broader_gate
+    via: {kind: gate, gate: preflight_spec, codes: [skill_chain_empty, spec_missing, spec_not_loaded, spec_empty]}
+    partial: true
+    gap: "Verifies the spec chain resolves and loads, not a route document."
+    why: "The registry row for (adapt, phase, lesson_type) must resolve and every spec in its chain must load."
+
+  - id: ADAPT_PLACEHOLDERS_EXACTLY_ONCE
+    group: adapt
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "The `adapt_structure` gate that enforced this was written against the retired stage-name `adapt` stage and removed with it. The Step 0-5 pages are now snapshotted (21 Sep 2026, #49): apply_it_teacher.md Section 5 gives the Explore/Project-shell placeholder pattern Step 3.1 must emit exactly once. Deterministic and buildable now."
+
+  - id: ADAPT_TEACHER_SELECTION_FINAL
+    group: adapt
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "The `adapt_structure` gate that enforced this was written against the retired stage-name `adapt` stage and removed with it. The Step 0-5 pages are now snapshotted (21 Sep 2026, #49): apply_it_teacher.md Section 8 states the ID's Teacher Activity Selection is final once made ('ID review gate'). A gate verifying Step 3.2 (Agent 3.2) does not reopen the selection is deterministic and buildable now."
+
+  - id: ADAPT_STUDENT_EQUIVALENCE
+    group: adapt
+    disposition: eval_gate_owned
+    via: {kind: quality_check, criteria: []}
+    gap: no_criterion
+    why: "Whether the student module teaches what the teacher module teaches is a judgment; no eval-gate criterion covers it yet."
+
+  - id: ADAPT_INTRO_FIELDS_VALID
+    group: adapt
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "The `adapt_structure` gate that enforced this was written against the retired stage-name `adapt` stage and removed with it. The Step 0-5 pages are now snapshotted (21 Sep 2026, #49): lesson_prep_lms.md Section 3 gives the Introduction module's exact required fields (Academic Concept, Faith Connection) and the organic noun/verb-link rule. Field-presence is deterministic and buildable now; the organic-link judgment stays outside this gate's scope."
+
+  - id: ADAPT_INDEPENDENT_RR_LENGTH
+    group: adapt
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "The `adapt_structure` gate that enforced this was written against the retired stage-name `adapt` stage and removed with it. The Step 0-5 pages are now snapshotted (21 Sep 2026, #49), but reason_relate.md does not carry a separate word/length budget for an 'independent' Reason & Relate pass distinct from the whole-lesson word budgets DRAFT_PHASE_WORD_BUDGET already enforces. Left `missing` rather than `not_applicable` because the boundary between the two is not yet confirmed with an ID; flag for scoping before building."
+
+  - id: ADAPT_MEDIA_RANGES_PRESENT
+    group: adapt
+    disposition: not_applicable
+    via: {kind: none}
+    predicate: "apply_it_teacher.md Section 0 states Apply It has no recorded-video component, and Section 4 confirms no media-range fields belong on Teacher/Student Apply It modules; there is no media-range field for this gate to check."
+    why: "The `adapt_structure` gate that enforced this was written against the retired stage-name `adapt` stage. The Step 0-5 pages are now snapshotted (21 Sep 2026, #49) and confirm Apply It carries no media-range field."
+
+  - id: ADAPT_PROTECTED_DRAFT_UNCHANGED
+    group: adapt
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "The `adapt_structure` gate that enforced this was written against the retired stage-name `adapt` stage and removed with it. The Step 0-5 pages are now snapshotted (21 Sep 2026, #49): apply_it_student.md Section 8 states the final Teacher/Student cleanup must leave the approved Teacher selection's protected content unchanged. A diff-based gate comparing Step 3.2's output against Step 3.1's approved artifact is deterministic and buildable now."
+
+  # -------------------------------------------------------------------- extract
+  - id: EXTRACT_SEGMENT_CARDINALITY
+    group: extract
+    disposition: missing
+    priority: medium
+    blocked_on: extract_output_contract
+    via: {kind: none}
+    why: "research_script.md Section 4 gives the exact break/segment cardinality per phase, but there is no extracted-scripts payload for this gate to count against yet, same as its EXTRACT_NO_LIVE_CONTENT/EXTRACT_MEDIA_RANGES_PRESENT/EXTRACT_PROP_EVIDENCE_COMPLETE/EXTRACT_MEMORY_CARD_EVIDENCE_COMPLETE siblings."
+
+  - id: EXTRACT_SOURCE_OUTPUT_SHA_EQUAL
+    group: extract
+    disposition: missing
+    priority: medium
+    blocked_on: extract_output_contract
+    via: {kind: none}
+    why: "Verifies the extracted scripts payload's source SHA matches the recorded artifact it was pulled from; the extracted-scripts payload does not exist yet, same as its extract-group siblings."
+
+  - id: EXTRACT_NO_LIVE_CONTENT
+    group: extract
+    disposition: missing
+    priority: medium
+    blocked_on: extract_output_contract
+    via: {kind: none}
+    why: "stage_isolation blocks extract from authoring live modules, but the recorded-only filter on the scripts payload is not enforced."
+
+  - id: EXTRACT_MEDIA_RANGES_PRESENT
+    group: extract
+    disposition: missing
+    priority: medium
+    blocked_on: extract_output_contract
+    via: {kind: none}
+    why: "Same predicate as ADAPT_MEDIA_RANGES_PRESENT applied to the extracted scripts payload."
+
+  - id: EXTRACT_PROP_EVIDENCE_COMPLETE
+    group: extract
+    disposition: missing
+    priority: medium
+    blocked_on: extract_output_contract
+    via: {kind: none}
+    why: "Each prop row needs a quoted source line; the prop list payload does not exist yet."
+
+  - id: EXTRACT_MEMORY_CARD_EVIDENCE_COMPLETE
+    group: extract
+    disposition: missing
+    priority: medium
+    blocked_on: extract_output_contract
+    via: {kind: none}
+    why: "Each memory card field needs a quoted source line; the memory card payload does not exist yet."
+
+  - id: EXTRACT_DESTINATIONS_VERIFIED
+    group: extract
+    disposition: missing
+    priority: low
+    via: {kind: none}
+    why: "Destination verification belongs on the emitter interface; see DESTINATION_EXACT."
+
+  # ---------------------------------------------------------- lesson assessment
+  - id: LQ_COVERAGE_MATRIX_VALID
+    group: lesson_assessment
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "Requires a per-item coverage manifest (objective, section, source video) that the assess output contract does not carry."
+
+  - id: LQ_PHASE_COUNTS
+    group: lesson_assessment
+    disposition: implemented_directly
+    via: {kind: gate, gate: lesson_quiz_distribution, codes: [quiz_type_count, quiz_total]}
+    why: "LessonQuizDistributionGate._counts validates item-type counts against the exact Phase1=20/Phase2=30/Phase3=45 breakdown in lesson_quiz.yaml's `distribution` (sourced to assessment.md Section 4), raising quiz_type_count/quiz_total findings on mismatch."
+
+  - id: LQ_ONE_DEFENSIBLE_ANSWER
+    group: lesson_assessment
+    disposition: eval_gate_owned
+    via: {kind: quality_check, criteria: []}
+    gap: no_criterion
+    why: "Whether the keyed answer is the only defensible one is a judgment; the deterministic answer-key checks that backed it were retired with the assess stage."
+
+  - id: LQ_AUTOGRADABLE
+    group: lesson_assessment
+    disposition: implemented_directly
+    via: {kind: gate, gate: lesson_quiz_distribution, codes: [quiz_type_unknown]}
+    why: "LessonQuizDistributionGate._counts restricts every item to the five known gradable types in lesson_quiz.yaml's `type_order`, raising quiz_type_unknown on anything else — the same restriction that makes an item auto-gradable, sourced to assessment.md Section 7."
+
+  - id: LQ_DISTRACTORS_DISTINCT
+    group: lesson_assessment
+    disposition: eval_gate_owned
+    via: {kind: quality_check, gate: quality_check_2, criteria: [EG2-C4]}
+    why: "Distractor quality (each distractor clearly wrong to a learner who understood the script, still plausible to one who did not) is a judgment; lesson_quiz.yaml's `multiple_choice.gap` note says so directly: 'Balanced option length is not checked... Eval Gate 2 reads distractor quality (EG2-C4).' EG2-C4 in eval_gate_2.yaml covers it, sourced to assessment.md's Procedure step 5 quality-gates list."
+
+  - id: LQ_SOURCE_SUPPORTED
+    group: lesson_assessment
+    disposition: eval_gate_owned
+    via: {kind: quality_check, criteria: []}
+    gap: no_criterion
+    why: "Whether the script supports the keyed answer is a judgment; no eval-gate criterion covers it yet."
+
+  - id: LQ_SECTION_BOUNDARIES
+    group: lesson_assessment
+    disposition: implemented_directly
+    via: {kind: gate, gate: lesson_quiz_distribution, codes: [quiz_band]}
+    why: "LessonQuizDistributionGate._band validates a single 'Research' heading-3 band and never a custom label, raising quiz_band on violation, sourced to assessment.md's Section 0/1/3 section-boundary rules."
+
+  - id: LQ_SPIRAL_DISTINCT
+    group: lesson_assessment
+    disposition: not_applicable
+    via: {kind: none}
+    predicate: "The Agent 0-5 spec (lesson_quiz.yaml `band`) permits exactly one 'Research' heading-3 band and no other; there is no separate 'Spiral' band left for a spiral-distinctness check to compare against, structurally precluded by the single-band rule LQ_SECTION_BOUNDARIES already enforces."
+    why: "The `assessment_structure` gate that enforced this was written against the retired stage-name `assess (lesson quiz)` stage. The Step 0-5 pages are now snapshotted (21 Sep 2026, #49) and confirm the current spec carries no spiral band."
+
+  - id: LQ_ANSWER_KEY_SYNC
+    group: lesson_assessment
+    disposition: implemented_directly
+    via: {kind: gate, gate: lesson_quiz_format, codes: [answer_line_missing, explanation_line_missing, answer_explanation_order]}
+    why: "LessonQuizFormatGate._answer_block validates the bold `Answer:` line is followed by the required bold `Explanation:` line in order, with no separate answer key — sourced to lesson_quiz.yaml's `answer_and_explanation` section and assessment.md Section 8's answer-key-sync rule."
+
+  # ------------------------------------------------------------ unit assessment
+  - id: UT_FAN_IN_EXACT
+    group: unit_assessment
+    disposition: implemented_directly
+    via: {kind: harness, ref: lesson_engine.fanin.check_roster}
+    why: "Fan-in refuses missing, duplicate, extra or cross-unit lessons and sorts the rest into canonical order."
+
+  - id: UT_MATRIX_40_ROWS
+    group: unit_assessment
+    disposition: missing
+    priority: medium
+    blocked_on: unit_scope_registry_rows
+    via: {kind: none}
+    why: "The exact 40-row coverage matrix needs the unit roster and per-item coverage manifest; `registry/steps/base.json`'s `_not_built_yet` list names 'unit-scope tests for Agent 4' directly, matching its UT_ALL_LESSONS_OBJECTIVES_COVERED/UT_LESSON_MAX_EIGHT_PRIMARY/UT_SYNTHESIS_MIN_TEN/UT_PRIOR_ITEM_OVERLAP_NONE siblings."
+
+  - id: UT_TYPE_COUNTS
+    group: unit_assessment
+    disposition: missing
+    priority: medium
+    blocked_on: unit_scope_registry_rows
+    via: {kind: none}
+    why: "Per-type item counts for the unit test need the same unit-scope registry rows as its siblings; `registry/steps/base.json`'s `_not_built_yet` list names 'unit-scope tests for Agent 4' directly."
+
+  - id: UT_ALL_LESSONS_OBJECTIVES_COVERED
+    group: unit_assessment
+    disposition: missing
+    priority: medium
+    blocked_on: unit_scope_registry_rows
+    via: {kind: none}
+    why: "Needs the item coverage manifest and the unit roster."
+
+  - id: UT_LESSON_MAX_EIGHT_PRIMARY
+    group: unit_assessment
+    disposition: missing
+    priority: medium
+    blocked_on: unit_scope_registry_rows
+    via: {kind: none}
+    why: "Needs per-item primary-lesson tags from the coverage manifest."
+
+  - id: UT_SYNTHESIS_MIN_TEN
+    group: unit_assessment
+    disposition: missing
+    priority: medium
+    blocked_on: unit_scope_registry_rows
+    via: {kind: none}
+    why: "P3 requires at least 10 synthesis items; P1 and P2 state synthesis without a count. Needs per-item synthesis tags."
+
+  - id: UT_PRIOR_ITEM_OVERLAP_NONE
+    group: unit_assessment
+    disposition: missing
+    priority: medium
+    blocked_on: unit_scope_registry_rows
+    via: {kind: none}
+    why: "Exact-stem overlap with lesson quizzes is deterministic once both artifacts are available to one gate."
+
+  - id: UT_ANSWER_KEY_40
+    group: unit_assessment
+    disposition: missing
+    priority: medium
+    blocked_on: unit_scope_registry_rows
+    via: {kind: none}
+    why: "Answer-key sync across the 40-item unit test needs the same unit-scope registry rows as its siblings; `registry/steps/base.json`'s `_not_built_yet` list names 'unit-scope tests for Agent 4' directly."
+
+  # ------------------------------------------------------------------- projects
+  - id: PROJECT_FAN_IN_EXACT
+    group: projects
+    disposition: implemented_directly
+    via: {kind: harness, ref: lesson_engine.fanin.check_roster}
+    why: "Shared roster check for every unit fan-in."
+
+  - id: PROJECT_ARC_COMPLETE
+    group: projects
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "Eight steps per unit and 32 per master project are countable, but the project_brief output has no declared step format."
+
+  - id: PROJECT_EVERY_LESSON_COVERED
+    group: projects
+    disposition: missing
+    priority: medium
+    blocked_on: unit_scope_registry_rows
+    via: {kind: none}
+    why: "Needs the lesson roster and per-step lesson tags."
+
+  - id: PROJECT_STEP_TIME_MAX_20
+    group: projects
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "The projects spec states a $20 material cap; no per-step time cap was found in specs/skills/projects. Confirm the predicate source before implementing."
+
+  - id: PROJECT_MATERIALS_BUILDABLE
+    group: projects
+    disposition: eval_gate_owned
+    via: {kind: quality_check, criteria: []}
+    gap: no_criterion
+    why: "Buildability from household items is a judgment."
+
+  - id: PROJECT_COST_POLICY
+    group: projects
+    disposition: missing
+    priority: low
+    via: {kind: none}
+    why: "Projects P2 line 123: the full project costs at most $20. Deterministic once the Master Materials List carries a cost field."
+
+  - id: PROJECT_UPLOAD_POLICY
+    group: projects
+    disposition: missing
+    priority: low
+    via: {kind: none}
+    why: "Upload checkpoints per step are declared in the spec but the output has no declared field to check."
+
+  - id: PROJECT_RUBRIC_OBSERVABLE
+    group: projects
+    disposition: eval_gate_owned
+    via: {kind: quality_check, criteria: []}
+    gap: no_criterion
+    why: "Whether a rubric criterion is observable is a judgment."
+
+  - id: PROJECT_CHECKPOINT_ESCALATION
+    group: projects
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "Unit Checkpoint Rubrics after steps 8, 16, 24 and 32 in master mode are countable once the step format is declared."
+
+  # ----------------------------------------------------------------------- prep
+  - id: PREP_FAN_IN_EXACT
+    group: prep
+    disposition: implemented_directly
+    via: {kind: harness, ref: lesson_engine.fanin.check_roster}
+    why: "Shared roster check for every unit fan-in."
+
+  - id: PREP_SOURCE_BIJECTION
+    group: prep
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "The `prep_quantities` gate that enforced this was written against the retired stage-name `prep` stage and removed with it. The Step 0-5 pages are now snapshotted (21 Sep 2026, #49); production.md (Step 2, owning Props/Materials/Printables) gives the prop-sourcing rules this bijection checks. Deterministic and buildable now, alongside PREP_QUANTITIES_EXACT."
+
+  - id: PREP_QUANTITIES_EXACT
+    group: prep
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "The `prep_quantities` gate that enforced this was written against the retired stage-name `prep` stage and removed with it. The Step 0-5 pages are now snapshotted (21 Sep 2026, #49); production.md gives the recorded per-prop quantities this gate checks against the Materials List. Deterministic and buildable now."
+
+  - id: PREP_RECORDED_PROPS_LABELED
+    group: prep
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "Props used only in recorded video must be labeled as such; deterministic from the prop list's video column."
+
+  - id: PREP_WITHIN_LESSON_DEDUP
+    group: prep
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "The `prep_dedup` gate that enforced this was written against the retired stage-name `prep` stage and removed with it. The Step 0-5 pages are now snapshotted (21 Sep 2026, #49): production.md's Props rules state to 'Deduplicate sourceable items across the lesson.' Deterministic and buildable now."
+
+  - id: PREP_NO_CROSS_LESSON_DEDUP
+    group: prep
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "The `prep_dedup` gate that enforced this was written against the retired stage-name `prep` stage and removed with it. The Step 0-5 pages are now snapshotted (21 Sep 2026, #49); production.md's Props rules scope deduplication to within a lesson, not across lessons — a per-lesson-only prop list must not merge with another lesson's. Deterministic and buildable now."
+
+  - id: PREP_CONFLICTS_ZERO
+    group: prep
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "Conflicting quantities or names for one prop across sources must halt the stage."
+
+  # -------------------------------------------------------------------- combine
+  - id: COMBINE_SCHEMA_VERSION
+    group: combine
+    disposition: missing
+    priority: low
+    via: {kind: none}
+    why: "The combine stage has no typed intermediate document carrying a schema version."
+
+  - id: COMBINE_SOURCE_DESTINATION_BIJECTION
+    group: combine
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "Every input block lands exactly once on the page; combine selects quiz items and one project step, so this needs a selection manifest."
+
+  - id: COMBINE_NO_DROPPED_DUPLICATED_BLOCKS
+    group: combine
+    disposition: implemented_under_broader_gate
+    via: {kind: gate, gate: lms_record_page, codes: [lms_section_missing, lms_section_duplicate, lms_section_extra, lms_module_duplicate]}
+    partial: true
+    gap: "lms_record_page covers the final Agent 5 LMS-write surface (Record/Other sections and their modules): missing, duplicate, and extra sections or modules are caught there. It does not cover every intermediate hand-off between Agents 1-4 where a block could be silently dropped or duplicated before reaching Step 5."
+    why: "The `copy_exact_skeleton` gate that enforced this was written against the retired stage-name `combine` stage. The Agent 0-5 pipeline has no dedicated 'combine' step; LmsRecordPageGate's `_sections`/`_items_are_modules` checks (lms_section_duplicate/lms_section_extra/lms_module_duplicate) cover the final assembly point where dropped or duplicated blocks would surface."
+
+  - id: COMBINE_MODEL_FIELDS_EXACTLY_THREE
+    group: combine
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "The combine instructions do not name which three fields the model authors; confirm before implementing."
+
+  - id: COMBINE_PROJECT_SIX_TOGGLES
+    group: combine
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "Combine P2 declares exactly six project toggles; countable once the skeleton config models toggle sub-structure."
+
+  - id: COMBINE_QUIZ_SELECTION_ORDER
+    group: combine
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "Type order within each band on the LMS page (True/False, Multiple Choice, then the rest) is deterministic; needs the Aug-17 band format parsed."
+
+  - id: COMBINE_NO_UNMAPPED_CONTENT
+    group: combine
+    disposition: implemented_under_broader_gate
+    via: {kind: gate, gate: block_type_catalog, codes: [unknown_block_type, ambiguous_block_label]}
+    partial: true
+    gap: "Unknown block-type labels fail; untyped free text inside toggles is not yet detected."
+    why: "Content that does not resolve to a catalog block type fails."
+
+  # -------------------------------------------------------------------- package
+  - id: PACKAGE_MEDIA_ALL_REUPLOADED
+    group: package
+    disposition: post_write
+    implemented: false
+    via: {kind: none}
+    why: "Confirming media was re-hosted requires reading the destination after the write."
+
+  - id: PACKAGE_NO_EXPIRING_LINKS
+    group: package
+    disposition: implemented_directly
+    via: {kind: gate, gate: expiring_links, codes: [expiring_link]}
+    partial: true
+    gap: "Pattern-based: pre-signed (X-Amz-*), expiry-token, SAS and workspace file-proxy URLs are caught; a time-limited URL with no recognisable marker passes."
+    why: "Every URL in the package output is matched against links.yaml before the write. The Notion emitter also hard-stops a live import more than 60 minutes after the engine read the source."
+
+  - id: PACKAGE_DESTINATION_PERMISSIONS
+    group: package
+    disposition: missing
+    priority: medium
+    via: {kind: none}
+    why: "Emitter pre-check that the destination is writable; belongs with DESTINATION_EXACT."
+
+  - id: PACKAGE_IMPORTER_FIELD_NAMES
+    group: package
+    disposition: implemented_under_broader_gate
+    via: {kind: gate, gate: block_type_catalog, codes: [unknown_block_type, retired_block_type, ambiguous_block_label]}
+    partial: true
+    gap: "Block-type names are checked against the snapshotted catalog; importer header field names are no longer checked since the skeleton gate was retired with the pre-Step 0-5 stage set."
+    why: "Unknown or retired importer names fail before publish."
+
+  - id: PACKAGE_RENDER_VERIFIED
+    group: package
+    disposition: post_write
+    implemented: false
+    deterministic_support: {gate: markdown_render}
+    via: {kind: none}
+    why: "markdown_render is the pre-write proxy; the rendered page itself cannot be read back yet."
+
+  - id: PACKAGE_DESTINATION_REREAD_MATCH
+    group: package
+    disposition: post_write
+    implemented: false
+    via: {kind: none}
+    why: "Same requirement as POST_WRITE_REREAD_MATCH at the package stage."
+
+  - id: PACKAGE_IMPORTER_PASS
+    group: package
+    disposition: blocked_lms
+    via: {kind: none}
+    needs: "Importer result API, durable block IDs and the read path listed as blockers 1-3 in CLAUDE.md."
+    why: "The pipeline cannot observe importer success programmatically."
+
+  # ------------------------------------------------------------------ alignment
+  - id: ALIGN_FAN_IN_EXACT
+    group: alignment
+    disposition: implemented_directly
+    via: {kind: harness, ref: lesson_engine.fanin.check_roster}
+    why: "Shared roster check for every unit fan-in."
+
+  - id: ALIGN_REQUIRED_SECTIONS_15
+    group: alignment
+    disposition: missing
+    priority: medium
+    blocked_on: unit_scope_registry_rows
+    via: {kind: none}
+    why: "The 15 required alignment-table sections need the unit-scope registry rows, same as its ALIGN_DETERMINISTIC_CELLS_VERBATIM/ALIGN_MODEL_BOUNDARY/ALIGN_EVIDENCE_MAP_COMPLETE siblings; the Agent 0-5 pipeline has no dedicated 'alignment' step, so this is unit-level Agent 4 scope per `registry/steps/base.json`'s `_not_built_yet` entry for 'unit-scope tests for Agent 4.'"
+
+  - id: ALIGN_TABLE_ROWS_ORDERED
+    group: alignment
+    disposition: missing
+    priority: medium
+    blocked_on: unit_scope_registry_rows
+    via: {kind: none}
+    why: "Row ordering in the alignment table needs the same unit-scope registry rows as its siblings; the Agent 0-5 pipeline has no dedicated 'alignment' step, so this is unit-level Agent 4 scope per `registry/steps/base.json`'s `_not_built_yet` entry for 'unit-scope tests for Agent 4.'"
+
+  - id: ALIGN_DETERMINISTIC_CELLS_VERBATIM
+    group: alignment
+    disposition: missing
+    priority: medium
+    blocked_on: unit_scope_registry_rows
+    via: {kind: none}
+    why: "Cells copied from lesson memory cards must match verbatim; needs the unit-scope inputs in the gate context."
+
+  - id: ALIGN_MODEL_BOUNDARY
+    group: alignment
+    disposition: missing
+    priority: medium
+    blocked_on: unit_scope_registry_rows
+    via: {kind: none}
+    why: "The model authors only Performance Gap, Goals, Task Analysis, KSAs and the capstone; enforcing that needs the verbatim-cell baseline."
+
+  - id: ALIGN_KSA_COMPLETE
+    group: alignment
+    disposition: missing
+    priority: medium
+    blocked_on: unit_scope_registry_rows
+    via: {kind: none}
+    why: "KSA-completeness needs the same unit-scope registry rows as its siblings; the Agent 0-5 pipeline has no dedicated 'alignment' step, so this is unit-level Agent 4 scope per `registry/steps/base.json`'s `_not_built_yet` entry for 'unit-scope tests for Agent 4.'"
+
+  - id: ALIGN_GOAL_SPANS_VALID
+    group: alignment
+    disposition: missing
+    priority: medium
+    blocked_on: unit_scope_registry_rows
+    via: {kind: none}
+    why: "Goal-span validity needs the same unit-scope registry rows as its siblings; the Agent 0-5 pipeline has no dedicated 'alignment' step, so this is unit-level Agent 4 scope per `registry/steps/base.json`'s `_not_built_yet` entry for 'unit-scope tests for Agent 4.'"
+
+  - id: ALIGN_EVIDENCE_MAP_COMPLETE
+    group: alignment
+    disposition: missing
+    priority: medium
+    blocked_on: unit_scope_registry_rows
+    via: {kind: none}
+    why: "Every assessment row needs an evidence pointer back to a lesson artifact; needs unit-scope inputs."

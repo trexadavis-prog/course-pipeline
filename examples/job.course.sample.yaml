@@ -1,0 +1,90 @@
+# Course job: one run of Agent 0 (Skill 0, the course map) for a whole course.
+#
+# `pipeline: course` selects the course lane in registry/pipeline.json:
+#   agent-0-skill-0  ->  [COURSE MAP REVIEW]  (no delivery step)
+# The reviewer approves, edits in place, or rejects with a reason. An edit is
+# stored beside the AI original (stages/agent-0-skill-0/human_edits/) and the
+# edited map is what every lesson run reads afterwards. The agent is never
+# re-run to absorb an edit.
+schema_version: 1
+pipeline: course
+
+# `lesson` is still required on a course run: it is the run's scope identity.
+#   unit        -> the scope the ledger snapshot is written under: use the course id
+#   lesson_id   -> a label for the run directory; `course-map` by convention
+#   phase / lesson_type -> registry lookup, exactly as on a lesson run
+lesson:
+  unit: geo-101
+  lesson_id: course-map
+  phase: core
+  lesson_type: concept
+  title: World Geography course map
+
+# Agent 0's input: the Instructional Designer's rough framework. Skill 0's law
+# (specs/skills/agent-0/skill-0/SKILL.md) expects four units of eight lessons,
+# in the ID's order and with the ID's titles. The job checks only that the
+# section is present and well formed; the count is the skill's rule and, once
+# Eval Gate 0 lands (PR 1c), the gate's judgment.
+course:
+  course_id: geo-101
+  subject: Social Studies
+  title: World Geography
+  description: >
+    A first course in physical and human geography: how landforms, climate,
+    resources and people shape one another across the continents.
+  units:
+    - title: Reading the Earth
+      lessons:
+        - Maps, globes and projections
+        - Latitude, longitude and scale
+        - Landforms and how they form
+        - Climate zones and biomes
+        - Water on the move
+        - Natural resources
+        - Natural hazards
+        - Unit 1 review and synthesis
+    - title: Africa
+      lessons:
+        - The physical continent
+        - Rivers and settlement
+        - Language diversity across the continent
+        - Trade routes past and present
+        - Colonial borders and modern nations
+        - Cities and growth
+        - Resources and economies
+        - Unit 2 review and synthesis
+    - title: Asia
+      lessons:
+        - Mountains, plateaus and plains
+        - Monsoons and rice
+        - The Silk Road
+        - Rivers and the first cities
+        - Population and megacities
+        - Island nations
+        - Deserts and steppes
+        - Unit 3 review and synthesis
+    - title: The Americas
+      lessons:
+        - Two continents, one hemisphere
+        - The Andes and the Rockies
+        - Rainforest and prairie
+        - Indigenous geographies
+        - Migration and movement
+        - Cities of the Americas
+        - Trade across the hemisphere
+        - Course review and synthesis
+
+source_bundle:
+  kind: path
+  location: examples/source_bundle
+  reference_docs:
+    - examples/source_bundle/raw_notes.md
+  notes: >
+    Any framework documents the ID wants Agent 0 to read (standards
+    extracts, a prior course outline) go here.
+
+options:
+  spec_source: local:./specs
+  model: mock
+  dry_run_emit: true
+  emitter: notion

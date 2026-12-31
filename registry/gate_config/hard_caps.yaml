@@ -1,0 +1,234 @@
+# Hard caps enforced in code.
+#
+# CLAUDE.md, "Non-negotiables carried into the code":
+#   "Hard caps enforced in code: word budgets, signature-phrase counts,
+#    singular address in recorded scripts, no 'welcome back' in a unit's
+#    first lesson."
+#
+# Every cap here carries `source` -- the spec file and the wording it comes
+# from. A cap with no source is an invented rule, and the loader rejects it
+# (see lesson_engine.gates.caps.load_cap_config).
+#
+# Changing a number in this file is a reviewed PR. That is the point: the
+# caps are config, but config is code.
+#
+# NOTE ON ROOT TYPE: this file is a mapping, not a list. `StepRegistry.load`
+# globs every .yaml under registry/ and treats a LIST-rooted file as step
+# definitions. A mapping without `steps` or `sequence` is ignored, which is
+# what keeps gate configs and step configs in the same tree without collision.
+# tests/test_gate_config.py pins that behaviour.
+
+version: 1
+
+# --- word budgets --------------------------------------------------------
+# The Learn It ("KNOW") script budget per phase. Two numbers per phase: the
+# target band, and the hard ceiling the source states separately where it
+# states one. Phase 1's `hard_max` is null because the cleanup matrix -- the
+# source cited below -- states no separate ceiling for it, so the band's max
+# IS the cap. Phase 1 does have a ceiling elsewhere: `Phase 1 - Step 1 -
+# Project Instructions` says "never more than 950", which lands on the band
+# max anyway, so recording it changes no behaviour (D-32).
+word_budgets:
+  source:
+    file: specs/skills/critic/spec/language_cleanup.md
+    section: "Phase Standards Matrix"
+    quote: >-
+      Phase 1 ~750-950, Phase 2 ~900-1000, Phase 3 ~1000-1100
+  scope: per_lesson_learn_it_total
+  phases:
+    "1":
+      min_words: 750
+      max_words: 950
+      hard_max: null
+      quote: "~750–950 words"
+    "2":
+      min_words: 900
+      max_words: 1000
+      hard_max: 1100
+      quote: "~900–1000 words (never over 1100)"
+    # Phase 3's ceiling is an ID decision, not the matrix's number. The
+    # matrix says "never over 1200"; the ID-approved History P3 L1 draft runs
+    # ~1,240 and the ID ruled on 21 Sep 2026 that 1,200 is a flexible cap --
+    # 40 words over is acceptable, 100 words over fails
+    # (docs/followup-good-script-fails-hard-caps.md). Hence 1300, and hence a
+    # `quote` that records the ruling rather than misquoting the matrix: the
+    # string below is surfaced verbatim in the word_budget_exceeded hint.
+    "3":
+      min_words: 1000
+      max_words: 1100
+      hard_max: 1300
+      quote: >-
+        ~1000–1100 words; the matrix says never over 1200 and the ID ruled on
+        21 Sep 2026 that 1200 is flexible to +100, so the gate fails above 1300
+
+# --- field word caps -----------------------------------------------------
+# From the ID feedback corpus (Peer Review Checklist), which states the cap
+# and states WHY it is a word cap rather than a sentence count.
+field_word_caps:
+  source:
+    file: registry/gate_config/id_feedback.yaml
+    page: "Peer Review Checklist"
+    quote: >-
+      Academic Concept is present as a single sentence (hard cap: ~25 words
+      max) ... Sentence count alone is gameable by stapling clauses together
+      with punctuation, so enforce the word cap, not just the sentence count.
+  fields:
+    - field: "Academic Concept"
+      max_words: 25
+    - field: "Faith Connection"
+      max_words: 25
+
+# --- banned phrases ------------------------------------------------------
+# Section 8 of the Peer Review Checklist: "Banned phrase scan ... Any hit =
+# Needs edit." A hit is an error, never a warning -- the corpus says so.
+banned_phrases:
+  source:
+    file: registry/gate_config/id_feedback.yaml
+    page: "Peer Review Checklist"
+    section: "8) Natural voice & template drift (Phase 1)"
+    quote: >-
+      Banned phrase scan — search the scripts for "dear one," "happy giggle,"
+      pet names for the viewer, and written-out emotional stage directions.
+      Any hit = Needs edit.
+  applies_to_blocks: [learn_it_scripts, become_reason_and_relate]
+  phrases:
+    - "dear one"
+    - "happy giggle"
+
+# --- singular address ----------------------------------------------------
+# "Direct Singular Address (NON-NEGOTIABLE)" in every phase's Step 1 doc,
+# restated universally in the cleanup spec. Recorded scripts only -- teacher
+# modules address a teacher, not a viewer, so plural forms are legitimate
+# there. Confining this to recorded scripts is what the source says, not a
+# softening of it.
+singular_address:
+  source:
+    file: specs/skills/critic/spec/language_cleanup.md
+    section: "D. Direct singular address — enforce"
+    quote: >-
+      Direct singular address ("you," never "everyone/class/you all/friends"
+      (plural)/"you guys") and the AI-ism ban apply identically to all three
+      phases.
+  applies_to_blocks: [learn_it_scripts]
+  forbidden_terms:
+    - "everyone"
+    - "you all"
+    - "all of you"
+    - "you guys"
+    - "students"
+    - "class"
+    - "boys and girls"
+    - "your classmates"
+    - "the person next to you"
+    - "turn to your partner"
+    - "raise your hand"
+  # Phase 3 additionally retires "friend" as a term of address. P1 and P2 do
+  # not -- P1's own corpus calls short refrains and "friend" intentional.
+  # Applying P3's retirement to P1 would be an improvement to the source,
+  # which this build does not make; it is a gap to flag at the source.
+  # `vocative_terms` are scanned as a term of ADDRESS only -- set off by
+  # punctuation or the line edge ("Right, friend?"), never as the plain noun
+  # ("stuck up for a friend"). The quote bans addressing the viewer, and a
+  # bare word scan rejected three lines of an approved Phase 3 script that
+  # the rule does not reach. `my friend` stays a plain term: in a script
+  # spoken to one viewer it is address wherever it appears.
+  # See docs/followup-good-script-fails-hard-caps.md.
+  phase_additional:
+    "3":
+      terms: ["my friend"]
+      vocative_terms: ["friend"]
+      quote: >-
+        Also never address the viewer as "my friend" or "friend" ... This term
+        of endearment is retired in Phase 3
+
+# --- first-lesson opener -------------------------------------------------
+# CLAUDE.md names this cap directly; the corpus wording behind it is the
+# adapt spec's "No 'Welcome back' openers".
+#
+# IMPORTANT: this fires ONLY when the job declares the lesson is first in its
+# unit. The engine cannot infer lesson ordering, so a job that does not say
+# is not silently assumed to be first -- see caps.py, which reports the
+# undetermined case as a metadata note rather than passing or failing.
+first_lesson_opener:
+  source:
+    file: registry/gate_config/id_feedback.yaml
+    quote: >-
+      No "Welcome back" openers, and no laundry-list run-through of sources
+  applies_to_blocks: [learn_it_scripts]
+  forbidden_openers:
+    - "welcome back"
+
+# --- signature phrases ---------------------------------------------------
+# The ritual lines the cleanup spec names as recurring "in near-identical
+# form" across lessons. The spec's repair is to VARY them, so the cap is on
+# repetition within one lesson, not on presence.
+signature_phrases:
+  source:
+    file: specs/skills/critic/spec/language_cleanup.md
+    section: "K. Repetitive Phase 1 opening/closing hooks — vary them"
+    quote: >-
+      Phase 1 KNOW scripts tend to open and close with the same scripted lines
+      nearly every lesson. Two offenders recur in near-identical form
+  applies_to_blocks: [learn_it_scripts]
+  max_occurrences_per_lesson: 1
+  phrases:
+    - "hello hello"
+    - "come close"
+    - "here is something to wonder about"
+    - "we'll look at that next time"
+
+# --- era convention ------------------------------------------------------
+era_convention:
+  source:
+    file: registry/gate_config/id_feedback.yaml
+    page: "Peer Review Checklist"
+    section: "BC / AD convention"
+    quote: >-
+      Replace every instance of BCE with BC and CE with AD across the unit's
+      lessons, scripts, and supporting materials.
+  forbidden_tokens: ["BCE", "CE"]
+  replacements:
+    BCE: "BC"
+    CE: "AD"
+
+# --- closing hand-off, Reason & Relate and Learn It ----------------------
+# ID-22 is written about the Reason & Relate close. On 21 Sep 2026 the ID
+# extended the same ban to the last recorded Learn It video, so the cap now
+# scans both roles
+# (docs/followup-learn-it-ending-handoff-scope.md answers the question there).
+# `forbidden_phrases` is unchanged and still literal: this catches the two
+# phrases the checklist names, and nothing wider. The ID's own approved close
+# ("Next time, we'll see... I'll see you then.") matches neither and is not
+# caught -- widening the shape needs a sourced sentence, not a longer list.
+reason_and_relate_ending:
+  source:
+    file: registry/gate_config/id_feedback.yaml
+    page: "Peer Review Checklist"
+    section: "4) Coherence of the learning arc inside the lesson"
+    quote: >-
+      Flag any closing line that mentions "next lesson," "see you there," or
+      otherwise hands the moment off to upcoming academic content.
+  applies_to_blocks: [become_reason_and_relate, learn_it_scripts]
+  forbidden_in_final_lines: 3
+  forbidden_phrases:
+    - "next lesson"
+    - "see you there"
+
+# --- production feasibility ---------------------------------------------
+# "Flag any overhead camera note in a script; the studio does not have the
+# rig." The Step 1 docs permit the note only "when no substitute exists",
+# which is a judgment the gate cannot make -- so the gate reports the note
+# and the ID decides. on_fail is `report`, deliberately.
+overhead_camera_note:
+  source:
+    file: registry/gate_config/id_feedback.yaml
+    page: "Peer Review Checklist"
+    section: "10) Production feasibility (all phases)"
+    quote: >-
+      Flag any overhead camera note in a script; the studio does not have the
+      rig.
+  applies_to_blocks: [learn_it_scripts]
+  on_fail: report
+  markers:
+    - "[Camera note: overhead shot needed.]"
+    - "overhead shot"

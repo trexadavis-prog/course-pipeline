@@ -1,0 +1,61 @@
+{
+  "contract_version": "v1",
+  "lms_course_id": "crs-earth-systems-01",
+  "lms_lesson_id": "les-u01-l01",
+  "step_id": "technical_script_edit",
+  "stage_id": 2,
+  "track": "video_track",
+  "state": "needs_review",
+  "editable_blocks": [
+    "scripts_page"
+  ],
+  "working_copy": {
+    "revision": 2,
+    "updated_by": {
+      "lms_user_id": "usr-editor-maya",
+      "workflow_role": "Editor"
+    },
+    "updated_at": "2026-12-18T02:35:00Z",
+    "blocks": [
+      {
+        "name": "scripts_page",
+        "markdown": "## Segment 1 — Geosphere Foundations\n\nLook closely at the granite sample on the table. Every mineral grain tells part of Earth's crust story."
+      },
+      {
+        "name": "props_page",
+        "markdown": "## Materials List\n\n- Granite hand sample\n- Hand lens"
+      }
+    ],
+    "sha256": "not-a-valid-64-hex-sha256"
+  },
+  "latest_engine_version": {
+    "version_id": "ver-20-0001",
+    "step_job_id": "sjob-01JFA2000",
+    "created_at": "2026-12-18T02:20:00Z",
+    "blocks": [
+      {
+        "name": "scripts_page",
+        "markdown": "## Segment 1 — Geosphere Foundations\n\nTake a close look at the granite sample on the desk. Every crystal tells part of Earth's crust story."
+      },
+      {
+        "name": "props_page",
+        "markdown": "## Materials List\n\n- Granite hand sample\n- Hand lens"
+      }
+    ],
+    "sha256": "41e2cb3a30eece2f8c0e6942507dd76bc76fdedb9bcceba0fcbc19385fe0054a"
+  },
+  "latest_approval": {
+    "checkpoint_id": "script_review",
+    "snapshot_id": "snap-sr-sme-0005",
+    "sha256": "41e2cb3a30eece2f8c0e6942507dd76bc76fdedb9bcceba0fcbc19385fe0054a",
+    "workflow_role": "SME",
+    "approved_by": {
+      "lms_user_id": "usr-sme-peter"
+    },
+    "approved_at": "2026-12-18T02:30:00Z",
+    "reopen_script": false,
+    "co_signoffs": null,
+    "reopen_note_id": null
+  },
+  "co_signoffs": null
+}

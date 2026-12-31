@@ -1,0 +1,30 @@
+{
+  "contract_version": "v1",
+  "step_job_id": "sjob-1",
+  "run_id": "run-1",
+  "step_id": "stage-1-skill-1",
+  "track": "plan",
+  "blocks": [
+    {
+      "name": "learn_it_script",
+      "markdown": "## Segment 1 — Earth's Solid Foundation\n\nImagine standing at the rim of a canyon where layered rock rises hundreds of feet above the river below."
+    },
+    {
+      "name": "gospel_bridge_options",
+      "markdown": "1. Wise stewardship begins with understanding how Earth's systems sustain life.\n2. Order in Earth's rock layers reflects purposeful design.\n3. Building upon solid rock anchors spiritual resilience."
+    },
+    {
+      "name": "break_proposals",
+      "markdown": "1. After Segment 1 crust comparison (Check It).\n2. After Segment 2 plate boundary model (Apply It)."
+    }
+  ],
+  "sha256": "22f3907bcbaa05815d48f94eeacbbbe6837ac8e35477a0523e5cacc230dcc399",
+  "source": {
+    "agent_id": 1,
+    "skill_id": "1",
+    "skill_version": "git:947a299c18c4",
+    "spec_sha": {
+      "skills/stage-1/skill-1/SKILL.md": "22f3907bcbaa05815d48f94eeacbbbe6837ac8e35477a0523e5cacc230dcc399"
+    }
+  }
+}

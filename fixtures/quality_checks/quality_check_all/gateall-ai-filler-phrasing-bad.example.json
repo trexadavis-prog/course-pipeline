@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gateall-ai-filler-phrasing-bad",
+  "gate": "quality_check_all",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "learn_it_script",
+  "artifactScope": "learn_it_videos_1_to_4",
+  "inputExcerpt": "That sounds like a pretty safe arrangement, right?\n\n\u2026\n\nSee that?\n\nI only touched one.\n\n\u2026\n\nRemember those dominoes?\n\n\u2026\n\nRemember the \"A\" in \"MAIN\" \u2014 alliances.\n\n\u2026\n\nAnd remember how most people expected the war to be over by Christmas?\n\n\u2026\n\nRemember, everyone thought the war would be over by now \u2014 but it's not.\n\n\u2026\n\nSee how they wrap around each other?\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "AI_RHETORICAL_FILLER",
+    "REPEATED_SENTENCE_PATTERN"
+  ],
+  "expectedFailingCriteria": [
+    "EGJ-C05"
+  ],
+  "exercisedCriteria": [],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": null,
+  "rationale": [
+    "\"That sounds like a pretty safe arrangement, right?\" is the AI Phrases list entry \"Pretty amazing/cool/interesting/etc, right?\" in a different noun. EGJ-C05 says one instance is a FAIL, so this line alone rejects the lesson.",
+    "\"See that?\" and \"See how they wrap around each other?\" are the same rhetorical-filler shape.",
+    "Four paragraphs across three videos open on Remember \u2014 P3 \u00a73.2's second IF/THEN, \"IF the same sentence pattern appears repeatedly, THEN rewrite for variety and clarity.\"",
+    "EGJ-C05 judges wording only. The expected finding quotes each instance; it must not propose replacements.",
+    "None of these phrases is in hard_caps banned_phrases or signature_phrases, so nothing catches them before the judge. That is by design \u2014 the phrase lists there are the Phase 1 corpus's literal strings, not a general filler scan."
+  ],
+  "notGoldBecause": [],
+  "source": "History P3 L1 Before Edits, ID's pre-edit draft, supplied 21 Sep 2026",
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_all.yaml",
+    "sha256": "b1bce776b179858d612eae7712faf71f07795997ace115ba3e45e800d3ac08d9"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-21"
+}

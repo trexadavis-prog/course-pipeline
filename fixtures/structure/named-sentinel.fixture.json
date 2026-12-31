@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "cp-fixture-v1",
+  "fixtureId": "structure-named-sentinel-v1",
+  "fixtureClass": "structure",
+  "artifactPath": "structure/named-sentinel.md",
+  "artifactSha256": "290256502459ea14e5eb420d7f3b4415c45c2f9473dd852278fbd84ba1be6f84",
+  "externalArtifact": null,
+  "scopeBoundaries": ["Sentinel parsing only; instructional quality is out of scope."],
+  "sourcePointers": ["src/lesson_engine/sentinels.py"],
+  "expectedGateResults": {"structural_sentinels": true},
+  "oracle": null
+}
+

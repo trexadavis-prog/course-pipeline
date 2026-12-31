@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://course-pipeline.example.org/contracts/lms-engine/v1/start_step_job.request.schema.json",
+  "title": "StartStepJobRequest",
+  "description": "LMS -> Engine request to start or re-run one pipeline stage or quality check (POST /step-jobs). Carries IDs and references only — never artifact text or reviewer prose (ADR 0015 §1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "idempotency_key",
+    "lms_course_id",
+    "lms_lesson_id",
+    "run_id",
+    "step_id",
+    "stage_id",
+    "track",
+    "mode",
+    "charge",
+    "approval_ref",
+    "send_back_id",
+    "requested_by"
+  ],
+  "properties": {
+    "contract_version": { "type": "string", "const": "v1" },
+    "idempotency_key": { "type": "string", "minLength": 1 },
+    "lms_course_id": { "type": "string", "minLength": 1 },
+    "lms_lesson_id": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "null" }
+      ]
+    },
+    "run_id": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "null" }
+      ]
+    },
+    "step_id": { "$ref": "#/$defs/runnable_step_id" },
+    "stage_id": {
+      "oneOf": [
+        { "$ref": "#/$defs/stage_number" },
+        { "type": "null" }
+      ]
+    },
+    "track": { "$ref": "#/$defs/track" },
+    "mode": {
+      "type": "string",
+      "enum": ["normal", "keep_my_edits", "fresh"]
+    },
+    "charge": {
+      "type": "string",
+      "enum": ["pipeline", "rerun"]
+    },
+    "approval_ref": {
+      "oneOf": [
+        { "$ref": "#/$defs/approval_ref" },
+        { "type": "null" }
+      ]
+    },
+    "send_back_id": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "null" }
+      ]
+    },
+    "requested_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lms_user_id", "workflow_role"],
+      "properties": {
+        "lms_user_id": { "type": "string", "minLength": 1 },
+        "workflow_role": { "$ref": "#/$defs/workflow_role" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "track": { "not": { "const": "course" } }
+        }
+      },
+      "then": {
+        "properties": {
+          "lms_lesson_id": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "send_back_id": { "type": "string" }
+        }
+      },
+      "then": {
+        "properties": {
+          "charge": { "const": "rerun" }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "utc_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "sha256_hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "stage_number": {
+      "type": "integer",
+      "enum": [0, 1, 2, 3, 4, 5]
+    },
+    "workflow_role": {
+      "type": "string",
+      "enum": ["ID", "SME", "Editor", "Video Editor", "LMS"]
+    },
+    "track": {
+      "type": "string",
+      "enum": ["course", "plan", "build3", "lesson_track", "video_track", "publish"]
+    },
+    "runnable_step_id": {
+      "type": "string",
+      "enum": [
+        "stage-0-skill-0",
+        "stage-1-skill-1",
+        "stage-1-skill-1.2",
+        "stage-2-skill-2",
+        "stage-3-skill-3.1",
+        "stage-3-skill-3.2",
+        "stage-4-skill-4",
+        "stage-5-skill-5",
+        "quality_check_0",
+        "quality_check_1",
+        "quality_check_2",
+        "quality_check_all"
+      ]
+    },
+    "checkpoint_id": {
+      "type": "string",
+      "enum": [
+        "course_outline_approval",
+        "course_map_review",
+        "gospel_principle_selection",
+        "lesson_plan_review",
+        "apply_it_selection",
+        "apply_it_cleanup_review",
+        "assessment_selection",
+        "final_lesson_approval",
+        "script_review",
+        "technical_script_edit",
+        "video_handoff",
+        "final_course_review"
+      ]
+    },
+    "cosign_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workflow_role", "lms_user_id", "snapshot_id", "sha256", "signed_at"],
+      "properties": {
+        "workflow_role": { "$ref": "#/$defs/workflow_role" },
+        "lms_user_id": { "type": "string", "minLength": 1 },
+        "snapshot_id": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/$defs/sha256_hex" },
+        "signed_at": { "$ref": "#/$defs/utc_timestamp" }
+      }
+    },
+    "co_signoffs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_order", "awaiting_roles", "signed"],
+      "properties": {
+        "required_order": { "const": ["ID", "SME"] },
+        "awaiting_roles": {
+          "type": "array",
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/workflow_role" }
+        },
+        "signed": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 2,
+          "prefixItems": [
+            {
+              "allOf": [
+                { "$ref": "#/$defs/cosign_record" },
+                { "properties": { "workflow_role": { "const": "ID" } } }
+              ]
+            },
+            {
+              "allOf": [
+                { "$ref": "#/$defs/cosign_record" },
+                { "properties": { "workflow_role": { "const": "SME" } } }
+              ]
+            }
+          ],
+          "items": false
+        }
+      }
+    },
+    "approval_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checkpoint_id",
+        "snapshot_id",
+        "sha256",
+        "workflow_role",
+        "approved_by",
+        "approved_at",
+        "reopen_script",
+        "reopen_note_id",
+        "co_signoffs"
+      ],
+      "properties": {
+        "checkpoint_id": { "$ref": "#/$defs/checkpoint_id" },
+        "snapshot_id": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/$defs/sha256_hex" },
+        "workflow_role": { "$ref": "#/$defs/workflow_role" },
+        "approved_by": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lms_user_id"],
+          "properties": {
+            "lms_user_id": { "type": "string", "minLength": 1 }
+          }
+        },
+        "approved_at": { "$ref": "#/$defs/utc_timestamp" },
+        "reopen_script": { "type": "boolean" },
+        "reopen_note_id": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "null" }
+          ]
+        },
+        "co_signoffs": {
+          "oneOf": [
+            { "$ref": "#/$defs/co_signoffs" },
+            { "type": "null" }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "reopen_script": { "const": true } }
+          },
+          "then": {
+            "properties": {
+              "checkpoint_id": { "const": "final_lesson_approval" },
+              "reopen_note_id": { "type": "string", "minLength": 1 }
+            }
+          },
+          "else": {
+            "properties": {
+              "reopen_note_id": { "type": "null" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "co_signoffs": { "type": "object" } }
+          },
+          "then": {
+            "properties": {
+              "co_signoffs": {
+                "type": "object",
+                "properties": {
+                  "awaiting_roles": { "const": [] },
+                  "signed": { "minItems": 2, "maxItems": 2 }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

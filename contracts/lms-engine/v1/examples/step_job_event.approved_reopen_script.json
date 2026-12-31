@@ -1,0 +1,30 @@
+{
+  "contract_version": "v1",
+  "step_job_id": "sjob-01JFA6000",
+  "run_id": "20261218T030000Z-7a8d1e2b",
+  "lms_course_id": "crs-earth-systems-01",
+  "lms_lesson_id": "les-p3-u01-l04",
+  "step_id": "final_lesson_approval",
+  "stage_id": null,
+  "track": "lesson_track",
+  "workflow_role": "SME",
+  "seq": 4,
+  "state": "approved",
+  "phase": null,
+  "checkpoint_id": "final_lesson_approval",
+  "awaiting_checkpoints": [
+    "technical_script_edit"
+  ],
+  "co_signoffs": null,
+  "reopen_script": true,
+  "stale_reason": null,
+  "version_id": "ver-32-0002",
+  "halt": null,
+  "counters": {
+    "pipeline_calls": 9,
+    "call_cap": 45,
+    "reruns_used": 1,
+    "rerun_budget": 20
+  },
+  "at": "2026-12-18T04:05:00Z"
+}

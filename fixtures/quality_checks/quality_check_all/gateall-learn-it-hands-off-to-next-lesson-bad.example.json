@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gateall-learn-it-hands-off-to-next-lesson-bad",
+  "gate": "quality_check_all",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "learn_it_script",
+  "artifactScope": "learn_it_video_4_closing_lines",
+  "inputExcerpt": "[Learn It Video #4 \u2014 final three spoken lines before Learn It Video End #4]\nNext time, we'll see how the world tried to end this war for good with the\nTreaty of Versailles.\n\nThanks for starting this journey with me.\n\nTake care, and I'll see you in the next lesson.\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "HANDS_OFF_TO_UPCOMING_ACADEMIC_CONTENT"
+  ],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [],
+  "deterministicGates": [
+    {
+      "gate": "hard_caps",
+      "codes": [
+        "reason_relate_hands_off"
+      ]
+    }
+  ],
+  "gap": null,
+  "pairedWith": null,
+  "rationale": [
+    "\"Take care, and I'll see you in the next lesson.\" is the last spoken line of the last recorded Learn It video, and \"Next time, we'll see how the world tried to end this war...\" is two lines above it \u2014 inside the 3-line tail the cap measures.",
+    "The phrase `next lesson` matches reason_and_relate_ending's forbidden_phrases verbatim, so the only thing that ever stood between this draft and a finding was the block scope.",
+    "This record was filed as a gap on 21 Sep 2026 and is the evidence that closed it: the ID ruled the same day that the Reason & Relate hand-off ban also covers the last recorded Learn It video, and applies_to_blocks now reads [become_reason_and_relate, learn_it_scripts]. See docs/followup-learn-it-ending-handoff-scope.md.",
+    "Caught by hard_caps, so it never reaches a judge \u2014 expectedFailingCriteria stays empty for that reason, not for want of an owner.",
+    "The post-edit draft's close (\"Next time, we'll see... / I'll see you then.\") is NOT caught: it keeps the forward-look but matches neither named phrase. The cap stays literal because a wider shape rule needs a sourced sentence, and the ID approved that close."
+  ],
+  "notGoldBecause": [],
+  "source": "History P3 L1 Before Edits, ID's pre-edit draft, supplied 21 Sep 2026",
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_all.yaml",
+    "sha256": "b1bce776b179858d612eae7712faf71f07795997ace115ba3e45e800d3ac08d9"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-21"
+}

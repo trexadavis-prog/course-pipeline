@@ -1,0 +1,38 @@
+# The frozen Notion snapshot must survive a clone byte for byte.
+#
+# migration/snapshot.py writes LF-only JSON on every platform, and the
+# migration's determinism guarantee is checked by re-running the snapshot and
+# comparing bytes. This repository is developed on Windows with
+# core.autocrlf=true, which rewrites LF to CRLF on checkout for anything Git
+# considers text. A fresh clone would therefore land CRLF snapshot files, and
+# the next re-run -- writing LF, correctly -- would report all 60 files as
+# modified. The guarantee would look broken while nothing was actually wrong.
+#
+# Pinning eol=lf keeps the working tree matching the committed blobs on every
+# platform. Nothing here changes what the tool writes; it changes what Git
+# hands back.
+sources/spec-snapshot/**/*.json text eol=lf
+sources/spec-snapshot/*.json    text eol=lf
+
+# The spec tree has the same problem for a sharper reason.
+#
+# LocalSpecSource.resolve_commit_sha() digests every spec file's content to
+# produce the stamp that pins a run to the exact spec text that produced it
+# (src/lesson_engine/specs.py). If Git hands out CRLF on one platform and LF on
+# another, the same spec tree stamps as two different "commits" and the
+# reproducibility record silently stops meaning anything. Every generated spec
+# is written LF; pin it so checkout does not undo that.
+specs/**/*.md    text eol=lf
+specs/**/*.yaml  text eol=lf
+specs/**/*.json  text eol=lf
+
+# migrated_phases.json is generated with LF and compared byte-for-byte on
+# re-runs, the same as the snapshot.
+registry/steps/*.json text eol=lf
+
+# Exported fixture text must hash identically on every platform. Binary lesson
+# assets must never pass through line-ending conversion or a text diff driver.
+fixtures/**/*.md   text eol=lf
+fixtures/**/*.json text eol=lf
+fixtures/**/*.pdf  binary
+fixtures/**/*.png  binary

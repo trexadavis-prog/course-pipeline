@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gateall-ai-filler-survives-edit-bad",
+  "gate": "quality_check_all",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "learn_it_script",
+  "artifactScope": "learn_it_videos_1_to_3",
+  "inputExcerpt": "[Learn It Hook Video #1]\nIt sounds like a pretty good deal, right?\n\n\u2026\n\nSee that?\n\n[Learn It Video #2]\nAnd then it happened.\n\n[Learn It Video #3]\nNow, something important to note here is that Britain was not required to\ndefend France by alliance.\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "AI_RHETORICAL_FILLER"
+  ],
+  "expectedFailingCriteria": [
+    "EGJ-C05"
+  ],
+  "exercisedCriteria": [],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": null,
+  "rationale": [
+    "This record is cut from the post-edit draft, not the pre-edit one. The edit fixed the repetition half of gateall-ai-filler-phrasing-bad \u2014 sentence-initial \"Remember\" fell from four paragraphs across three videos to one \u2014 but the AI Phrases list hit survived, reworded.",
+    "\"It sounds like a pretty good deal, right?\" is the list entry \"Pretty amazing/cool/interesting/etc, right?\" The P3 page's heading over that list is \"Phrases similar to these in any way\", and EGJ-C05 says one instance is a FAIL.",
+    "\"See that?\" survives unchanged from the pre-edit draft. \"And then it happened.\" and \"Now, something important to note here is that\u2026\" are the same rhetorical-filler shape: they announce that content is coming instead of being content.",
+    "It is pinned as a bad example on purpose. An approved draft that still trips a criterion is the most useful kind of regression case, because it is the one a reviewer is most likely to wave through.",
+    "EGJ-C05 judges wording only. The expected finding quotes each instance and proposes no replacement."
+  ],
+  "notGoldBecause": [],
+  "source": "History P3 L1 After Edits, the ID's post-edit draft, supplied 21 Sep 2026",
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_all.yaml",
+    "sha256": "b1bce776b179858d612eae7712faf71f07795997ace115ba3e45e800d3ac08d9"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-21"
+}

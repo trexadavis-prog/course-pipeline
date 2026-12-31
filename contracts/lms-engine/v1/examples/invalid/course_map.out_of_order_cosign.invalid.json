@@ -1,0 +1,47 @@
+{
+  "contract_version": "v1",
+  "lms_course_id": "crs-earth-systems-01",
+  "course_title": "Earth Systems & Stewardship",
+  "course_slug": "earth-systems-stewardship",
+  "version_id": "ver-cm-0002",
+  "approval": {
+    "checkpoint_id": "course_map_review",
+    "snapshot_id": "snap-cm-sme-0002",
+    "sha256": "0302223e864a415529fee6fb7c5a550790d81827fbdad51de771b5351e4d0498",
+    "workflow_role": "SME",
+    "approved_by": {
+      "lms_user_id": "usr-sme-peter"
+    },
+    "approved_at": "2026-12-17T21:15:00Z",
+    "co_signoffs": {
+      "required_order": [
+        "ID",
+        "SME"
+      ],
+      "awaiting_roles": [],
+      "signed": [
+        {
+          "workflow_role": "SME",
+          "lms_user_id": "usr-sme-peter",
+          "snapshot_id": "snap-cm-sme-0002",
+          "sha256": "0302223e864a415529fee6fb7c5a550790d81827fbdad51de771b5351e4d0498",
+          "signed_at": "2026-12-17T21:15:00Z"
+        },
+        {
+          "workflow_role": "ID",
+          "lms_user_id": "usr-id-kylee",
+          "snapshot_id": "snap-cm-id-0001",
+          "sha256": "0302223e864a415529fee6fb7c5a550790d81827fbdad51de771b5351e4d0498",
+          "signed_at": "2026-12-17T20:45:00Z"
+        }
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "name": "course_map",
+      "markdown": "# Earth Systems & Stewardship — Course Map (4 Units × 8 Lessons)\n\n**Course Slug:** `earth-systems-stewardship`  \n**Anchoring Question:** How do Earth's interacting spheres display order, provision, and wise stewardship?\n\n## Unit 1: Foundations of Earth's Spheres (Lessons 1–8)\n- **Lesson 1:** Geosphere & Plate Boundaries — Vocabulary: lithosphere, asthenosphere, tectonic plate\n- **Lesson 2:** Hydrosphere & Water Cycles — Vocabulary: watershed, aquifer, transpiration\n- **Lesson 3:** Atmosphere Layers & Energy — Vocabulary: troposphere, stratosphere, convection\n- **Lesson 4:** Biosphere Interdependence *(Assignment 1)* — Vocabulary: biome, niche, stewardship\n- **Lesson 5:** Rock Cycle Transformations — Vocabulary: igneous, sedimentary, metamorphic\n- **Lesson 6:** Weathering, Erosion & Soil — Vocabulary: mechanical weathering, deposition, topsoil\n- **Lesson 7:** Mapping Landforms & Relief — Vocabulary: contour line, elevation, relief\n- **Lesson 8:** Unit 1 Synthesis & Stewardship *(Assignment 2)*\n\n## Unit 2: Weather, Climate & Oceans (Lessons 9–16)\n- **Lessons 9–16:** Air masses, fronts, ocean currents, climate zones, and severe weather preparedness *(Assignments on Lessons 12 & 16)*.\n\n## Unit 3: Earth's Resources & Energy (Lessons 17–24)\n- **Lessons 17–24:** Minerals, freshwater conservation, renewable/nonrenewable energy, and responsible resource use *(Assignments on Lessons 20 & 24)*.\n\n## Unit 4: Earth in Space & Planetary Order (Lessons 25–32)\n- **Lessons 25–32:** Seasons, tides, solar system architecture, and cosmic order *(Assignments on Lessons 28 & 32)*."
+    }
+  ],
+  "sha256": "0302223e864a415529fee6fb7c5a550790d81827fbdad51de771b5351e4d0498"
+}

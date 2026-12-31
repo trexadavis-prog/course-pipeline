@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gateall-scale-analogy-wrong-bad",
+  "gate": "quality_check_all",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "learn_it_script",
+  "artifactScope": "learn_it_video_3",
+  "inputExcerpt": "By the end, WWI had claimed around 20 million lives \u2014 soldiers and civilians together.\n\nThat's so many people that, if each life were one grain of rice, it would take about 20 full one-pound bags.\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "FABRICATED_STATISTIC",
+    "SCALE_ANALOGY_ARITHMETIC_WRONG"
+  ],
+  "expectedFailingCriteria": [
+    "EGJ-C18",
+    "EGJ-C13"
+  ],
+  "exercisedCriteria": [],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": "gateall-facts-and-units-verifiable-good",
+  "rationale": [
+    "A pound of rice is roughly 22,000 grains, so 20 million grains is roughly 900 one-pound bags, not 20. The analogy is off by a factor of about 45.",
+    "The casualty figure it rests on (~20 million) is sound. The defect is the second sentence only, which is why the excerpt keeps both lines: the judge has to fail the conversion without failing the statistic.",
+    "EGJ-C18 owns it as a statistic a reviewer could check and that is false. The criterion forbids supplying a corrected figure, so the expected finding quotes the claim and stops.",
+    "EGJ-C13 owns it as the same failure the unit rule describes \u2014 a US-customary quantity stated with a number that was never worked out. P3 \u00a73.1's second IF/THEN also offers the cheaper repair: the figure is not essential to learning, so it may be dropped rather than fixed.",
+    "This is the shape of error that survives a read-through: every word is plausible and only the arithmetic is wrong."
+  ],
+  "notGoldBecause": [],
+  "source": "History P3 L1 Before Edits, ID's pre-edit draft, supplied 21 Sep 2026",
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_all.yaml",
+    "sha256": "b1bce776b179858d612eae7712faf71f07795997ace115ba3e45e800d3ac08d9"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-21"
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate2-generic-explanation-bad",
+  "gate": "quality_check_2",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "lesson_quiz_selected",
+  "artifactScope": "quiz_item",
+  "inputExcerpt": "1. Glass has the same crystal structure as quartz.\n\nAnswer: False\n\nExplanation: This is false because the lesson supports the answer.\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "EXPLANATION_DOES_NOT_RETEACH",
+    "GENERIC_VALIDATION_LANGUAGE"
+  ],
+  "expectedFailingCriteria": [
+    "EG2-C3"
+  ],
+  "exercisedCriteria": [],
+  "deterministicGates": [
+    {
+      "gate": "lesson_quiz_format",
+      "codes": [
+        "explanation_generic"
+      ]
+    }
+  ],
+  "gap": null,
+  "pairedWith": "gate2-false-statement-corrective-explanation-good",
+  "rationale": [
+    "The Explanation validates the answer and gives no correction for a false statement: EG2-C3.",
+    "The format gate's generic-explanation pattern should catch the phrasing before the judge sees it."
+  ],
+  "notGoldBecause": [],
+  "source": null,
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_2.yaml",
+    "sha256": "2c252e5b8585e2d11d8a288e99ccc4a99c2649b37735cdd97e53f8beabf37743"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

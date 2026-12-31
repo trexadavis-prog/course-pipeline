@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate0-lesson-direction-thin-bad",
+  "gate": "quality_check_0",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "course_map",
+  "artifactScope": "lesson_entry",
+  "inputExcerpt": "Lesson 2 — Friendship\n\nDescription: Students learn about friendship.\nObjective: Understand friendship.\nVocabulary: friendship\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "MAP_REQUIRED_FIELD_MISSING",
+    "OBJECTIVE_NOT_OBSERVABLE",
+    "LESSON_DIRECTION_INSUFFICIENT",
+    "KNOW_DO_BECOME_MISSING"
+  ],
+  "expectedFailingCriteria": [
+    "EG0-C2"
+  ],
+  "exercisedCriteria": [],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": "gate0-lesson-direction-complete-good",
+  "rationale": [
+    "No anchoring question, no Know/Do/Become, no core assessment target: EG0-C2 fails on the missing objective, core content and assessment target.",
+    "'Understand friendship' is not observable. EG0-C2's source quote requires an observable, assessable objective; its rule text asks only that an objective exist. Observability is carried by the quote, not the rule."
+  ],
+  "notGoldBecause": [],
+  "source": null,
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_0.yaml",
+    "sha256": "1ce96c7dc7834abc68d6c085e4b9083e95a87cabd098165d38ea84bdbe9315d2"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

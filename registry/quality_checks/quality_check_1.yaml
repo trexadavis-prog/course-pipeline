@@ -1,0 +1,164 @@
+# Quality Check 1 -- checks Stage 2's production handoff before a camera is booked.
+#
+# Where it sits (Visual Spec, Stage 0-5 diagram, build-order row 4):
+#   stage-2-skill-2 -> <Quality Check 1> -> filming (external) -> [PM FILM AND SIGN-OFF]
+# The Visual Spec calls this "the priority eval": Stage 2's output is the
+# first artifact that costs real money, because a film crew shoots from it.
+# Nothing reaches filming ungated, and the check evaluates the package the stage
+# produced -- before the PM films from it, not after.
+#
+# Decided 18 Sep 2026 (#50 item c): there is no ID peer review after Stage 2.
+# The check runs straight into filming and the PM's joint film/sign-off node.
+#
+# How it runs: one stateless rubric call per attempt (purpose `quality_check`), one PASS or
+# FAIL line per criterion with quoted evidence. On a FAIL the checked stage
+# re-runs with the findings quoted back, up to `retry_cap` times; then the
+# check stops for a person (`on_exhausted: human_correction`). A package a
+# human has already edited never goes back to the model.
+#
+# A script defect the check finds is NOT Stage 2's to repair: the skill page
+# forbids Stage 2 from touching approved prose and sends the defect to Skill 1
+# or Skill 1.2 (`defect_owners.script` -> stage-1-skill-1). The criteria
+# therefore ask whether Stage 2 rewrote the prose, never whether the prose is
+# good.
+#
+# Every criterion carries `source`: the spec file and the wording it is lifted
+# from. A criterion with no source is refused by the loader
+# (lesson_engine.quality_checks). Changing this file is a reviewed PR; its sha256
+# is stamped on every verdict.
+#
+# NOTE ON ROOT TYPE: a mapping without `steps` or `sequence`, so
+# `StepRegistry.load`'s glob ignores it as a step file; the quality-check loader
+# reads this folder by name.
+
+version: 1
+id: quality_check_1
+label: QUALITY CHECK 1
+judges:
+  step_id: stage-2-skill-2
+  blocks: [props_page, scripts_page, production_handoff_manifest]
+retry_cap: 2
+on_exhausted: human_correction
+
+criteria:
+  - id: EG1-C1
+    title: Teleprompter spacing is intact
+    rule: >-
+      In `scripts_page`, every spoken line, stage direction and media cue is
+      its own paragraph, separated from the next by a blank line. Spoken lines
+      collapsed into one paragraph -- whether joined by line breaks or merged
+      into prose -- are a FAIL; quote the collapsed passage.
+    source:
+      file: specs/skills/stage-2/skill-2/SKILL.md
+      section: "Output contract (Scripts page); Hard rules that fail the run"
+      quote: >-
+        Teleprompter spacing is a hard requirement. Every spoken line, stage
+        direction, and media cue is its own paragraph block separated by a
+        blank line. Never collapse spoken lines into one paragraph with line
+        breaks, and never merge them into prose. ... Collapsed teleprompter
+        spacing
+
+  - id: EG1-C2
+    title: The approved prose is extracted, not rewritten
+    rule: >-
+      The spoken content in `scripts_page` is the approved script's own words.
+      Any line improved, shortened, polished, fact-checked or re-worded is a
+      FAIL; quote the approved wording beside what the package says. A defect
+      in the approved prose itself is not this criterion: that goes back to
+      Skill 1 or Skill 1.2, never to Agent 2.
+    source:
+      file: specs/skills/stage-2/skill-2/SKILL.md
+      section: "Procedure (step 4); Hard rules that fail the run"
+      quote: >-
+        Extract teleprompter content verbatim. ... Improving, shortening,
+        polishing, fact-checking, or rewriting approved spoken prose. Route
+        script defects back to Skill 1 or Skill 1.2.
+
+  - id: EG1-C3
+    title: Every prop, material and printable traces to a recorded segment
+    rule: >-
+      Each entry on the Props page -- prop, on-screen asset, Materials List
+      item, Printable -- names the recorded segment it comes from. An item
+      traced to something other than a recorded segment, or traced to nothing
+      at all, is a FAIL; quote the item.
+    source:
+      file: specs/skills/stage-2/skill-2/SKILL.md
+      section: "Procedure (steps 5-6); Hard rules that fail the run"
+      quote: >-
+        Extract production props and required visual assets from recorded
+        segments only. ... Trace every output item to its source segment.
+        ... A prop, Materials List item, or Printable that traces to something
+        other than a recorded segment
+
+  - id: EG1-C4
+    title: The segment count matches the approved breaks
+    rule: >-
+      Two approved breaks means three Research segments; three means four.
+      The recorded sequence runs Research Segment 1, 2, 3, then Segment 4 only
+      for a three-break lesson, then the Reason & Relate recorded Teacher
+      script. A segment count that does not follow from `breaks_selected`, or
+      a fourth segment in a two-break lesson, is a FAIL.
+    source:
+      file: specs/skills/stage-2/skill-2/SKILL.md
+      section: "Procedure (step 3); Output contract (Scripts page)"
+      quote: >-
+        Derive segment count from the breaks: 2 breaks → 3 Research segments;
+        3 breaks → 4 Research segments. ... Recorded sequence: Research
+        Segment 1, 2, 3, then Segment 4 only for a three-break lesson, then
+        the Reason & Relate recorded Teacher script.
+
+  - id: EG1-C5
+    title: The lesson prep is on the Props page and stays pre-filming
+    rule: >-
+      The Materials List and Printables live on `props_page` and cover only
+      what the approved Research and Reason & Relate content needs in front
+      of the camera. A separate Prep page, or an Apply It, assignment or quiz
+      supply inferred into the prep, the Materials List or the Printables, is
+      a FAIL; quote it.
+    # The ticket's first wording for this criterion was "no Prep page created
+    # or referenced". Decision 5 of 18 Sep 2026 moved ALL lesson prep to Agent
+    # 2 and put it on the Props page, so the rule is where the prep lives and
+    # how far it reaches -- not whether it exists.
+    source:
+      file: specs/skills/stage-2/skill-2/SKILL.md
+      section: "Does not own; Output contract (Props page); Hard rules that fail the run"
+      quote: >-
+        Agent 2 owns only pre-filming preparation: the Materials List and
+        on-camera Printables descriptions on the Props page, derived from
+        approved Research and Reason & Relate. ... Props, Materials, and
+        Printables exclude Check It, Apply It, and Review It supplies,
+        teacher/student handouts, assessment or assignment materials, items
+        merely mentioned but never shown, and optional supplies for re-staging
+        a recorded demo live. ... Inferring Check It/Apply It/Review
+        It/Assignment/quiz supplies into Agent 2's production Materials List
+        or Printables, or creating a separate Lesson Prep page
+
+  - id: EG1-C6
+    title: Nothing was invented for the camera
+    rule: >-
+      The package adds no timestamp, transition, greeting or closing that the
+      approved script does not carry. Any such line is a FAIL; quote it.
+    source:
+      file: specs/skills/stage-2/skill-2/SKILL.md
+      section: "Hard rules that fail the run"
+      quote: >-
+        An invented timestamp, transition, greeting, or closing
+
+  - id: EG1-C7
+    title: The manifest answers the handoff question
+    rule: >-
+      `production_handoff_manifest` reports lesson identity, the approved
+      breaks, the recorded segments, whether Reason & Relate is included, the
+      prop and media counts, the Materials List item count, whether Printables
+      are required, media link verification, upstream conflicts, both page
+      links, and a plain `Ready for Agent 3 · Skill 3.1: Yes/No`. A missing
+      field, or a readiness line that is neither Yes nor No, is a FAIL.
+    source:
+      file: specs/skills/stage-2/skill-2/SKILL.md
+      section: "Handoff"
+      quote: >-
+        The manifest reports lesson identity, approved breaks (2/3), recorded
+        segments (3/4), whether Reason & Relate is included, prop and media
+        counts, Materials List item count, whether Printables are required,
+        media link verification, upstream conflicts, both page links, and
+        Ready for Agent 3 · Skill 3.1: Yes/No.

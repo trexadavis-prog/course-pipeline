@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate0-work-selection-developmental-good",
+  "gate": "quality_check_0",
+  "kind": "good",
+  "label": "PASS",
+  "block": "course_map",
+  "artifactScope": "lesson_entry",
+  "inputExcerpt": "Music lesson: Play Aretha Franklin’s “Amazing Grace.”\nFocus: Hear the choir answer the singer through call-and-response.\nDo: Clap and echo a short musical line.\nVocabulary: call and response\n",
+  "externalArtifact": null,
+  "expectedDecision": "accept",
+  "defectCodes": [],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [
+    "EG0-C4"
+  ],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": "gate0-work-selection-developmental-bad",
+  "rationale": [
+    "A K-2 listening focus with a doable action and one vocabulary term."
+  ],
+  "notGoldBecause": [],
+  "source": null,
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_0.yaml",
+    "sha256": "1ce96c7dc7834abc68d6c085e4b9083e95a87cabd098165d38ea84bdbe9315d2"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

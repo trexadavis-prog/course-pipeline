@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate2-phase-count-wrong-bad",
+  "gate": "quality_check_2",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "lesson_quiz_selected",
+  "artifactScope": "quiz_package_count",
+  "inputExcerpt": "Phase 1 selected bank: 14 items\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "PHASE_DISTRIBUTION_MISMATCH"
+  ],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [],
+  "deterministicGates": [
+    {
+      "gate": "lesson_quiz_distribution",
+      "codes": [
+        "quiz_total"
+      ]
+    }
+  ],
+  "gap": null,
+  "pairedWith": null,
+  "rationale": [
+    "Required totals: Phase 1 = 20, Phase 2 = 30, Phase 3 = 45. Counting is not a judgement, so no EG2 criterion owns it; the distribution gate does."
+  ],
+  "notGoldBecause": [],
+  "source": null,
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_2.yaml",
+    "sha256": "2c252e5b8585e2d11d8a288e99ccc4a99c2649b37735cdd97e53f8beabf37743"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

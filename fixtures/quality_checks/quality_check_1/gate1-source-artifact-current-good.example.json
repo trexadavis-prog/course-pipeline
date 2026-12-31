@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate1-source-artifact-current-good",
+  "gate": "quality_check_1",
+  "kind": "good",
+  "label": "PASS",
+  "block": "production_handoff_manifest",
+  "artifactScope": "manifest_source_fields",
+  "inputExcerpt": "sourceArtifact: current approved lesson\nsourceStatus: ID approved\n",
+  "externalArtifact": null,
+  "expectedDecision": "accept",
+  "defectCodes": [],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [
+    "EG1-C7"
+  ],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": "gate1-source-artifact-duplicate-bad",
+  "rationale": [
+    "The package names the current approved lesson as its source."
+  ],
+  "notGoldBecause": [],
+  "source": null,
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_1.yaml",
+    "sha256": "c27d3392dfb44c0b186489cf554c084570f2486b2bf7c40e56ac052f04abd184"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

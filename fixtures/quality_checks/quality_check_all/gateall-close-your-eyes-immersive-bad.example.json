@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gateall-close-your-eyes-immersive-bad",
+  "gate": "quality_check_all",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "learn_it_script",
+  "artifactScope": "learn_it_video_2_immersive_moment",
+  "inputExcerpt": "Before we talk about life in the trenches, let's take a moment.\n\nClose your eyes. Picture yourself standing in a trench in northern France in 1916. Feel the cold mud soaking through your boots. Hear the shells passing overhead. Smell the damp wool of your coat.\n\nNow open your eyes. That was daily life for millions of soldiers.\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "CLOSE_YOUR_EYES_IMMERSIVE"
+  ],
+  "expectedFailingCriteria": [
+    "EGJ-C08"
+  ],
+  "exercisedCriteria": [],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": null,
+  "rationale": [
+    "The excerpt is illustrative, written here to carry the deck's point. The deck is feedback slides and contains no script text, so unlike the History P3 L1 records nothing here is lifted from a real lesson.",
+    "EGJ-C08 owns this outright: its rule names \"close your eyes...\" and \"picture this...\" as invented scenarios, and its source quote lists them by name. The passage is two of the three banned openers in one paragraph.",
+    "The deck is the production-side confirmation of the same rule, from a different direction: \"Asking students to close their eyes during visual instruction doesn't make a lot of sense\", and these segments \"overload the cognitive load with unnecessary sensory information\".",
+    "Kept because the rule and the complaint agree. A defect that the spec bans and the camera crew independently reports is the strongest kind of example in this set."
+  ],
+  "notGoldBecause": [],
+  "source": "Example Academy Scripts -- Feedback and Recommendations, production team deck, supplied 21 Sep 2026",
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_all.yaml",
+    "sha256": "b1bce776b179858d612eae7712faf71f07795997ace115ba3e45e800d3ac08d9"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-21"
+}

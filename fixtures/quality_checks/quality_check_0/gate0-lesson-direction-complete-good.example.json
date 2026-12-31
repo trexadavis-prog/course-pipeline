@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate0-lesson-direction-complete-good",
+  "gate": "quality_check_0",
+  "kind": "good",
+  "label": "PASS",
+  "block": "course_map",
+  "artifactScope": "lesson_entry",
+  "inputExcerpt": "Lesson 2 — Lucy Meets Mr. Tumnus\n\nStrand: Literature\nAnchoring question: What makes a good friend?\nDescription: Lucy enters Narnia and meets Mr. Tumnus.\nWork + idea target: Characters make choices; a good friend chooses right.\nKnow: Lucy is kind; Mr. Tumnus corrects his mistake.\nDo: Discuss friendship and draw the two characters having tea.\nBecome: I can be a good friend and choose to do the right thing.\nVocabulary: character, friend\nCore assessment objective: Name a character and state one way to be a good friend.\n",
+  "externalArtifact": null,
+  "expectedDecision": "accept",
+  "defectCodes": [],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [
+    "EG0-C2",
+    "EG0-C3"
+  ],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": "gate0-lesson-direction-thin-bad",
+  "rationale": [
+    "Required fields are present.",
+    "The objective is observable and teachable.",
+    "Know, Do and Become are distinct.",
+    "Scope is appropriate for Phase 1."
+  ],
+  "notGoldBecause": [],
+  "source": null,
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_0.yaml",
+    "sha256": "1ce96c7dc7834abc68d6c085e4b9083e95a87cabd098165d38ea84bdbe9315d2"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "cp-fixture-v1",
+  "fixtureId": "content-source-evidence-v1",
+  "fixtureClass": "content",
+  "artifactPath": "content/source-evidence.json",
+  "artifactSha256": "68a3fb0255838781ca0d36dca70812eae1cfc072b24f6a44f960ac49a02c9c8e",
+  "externalArtifact": null,
+  "scopeBoundaries": ["Source-evidence traceability only; this is not a lesson oracle."],
+  "sourcePointers": ["notion:5cc3ed6c-870b-4bb5-9106-e74fd006e8d6"],
+  "expectedGateResults": {"source_evidence_traceable": true},
+  "oracle": null
+}
+

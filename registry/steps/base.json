@@ -1,0 +1,482 @@
+{
+  "_comment": "One row per skill of the 2027-28 Stage 0-5 workflow. Identity is `stage_id` + `skill_id`; the engine spells them `stage-N-skill-X`. `emit` is engine-native. `review_node` names the human review checkpoint after the step; `quality_check` says whether a Quality Check evaluates the stage's output (Stages 0, 2, and 4).",
+  "steps": [
+    {
+      "stage_id": 0,
+      "skill_id": "0",
+      "label": "Course map",
+      "quality_check": true,
+      "review_node": "course_map_review",
+      "phase": "*",
+      "lesson_type": "*",
+      "skill": "skills/stage-0/skill-0",
+      "input_contract": [
+        {
+          "name": "course_scaffolding",
+          "type": "text"
+        }
+      ],
+      "output_contract": [
+        {
+          "name": "course_map",
+          "type": "text",
+          "description": "unit-by-unit, lesson-by-lesson map of the course with one focus statement per lesson",
+          "durable": true
+        }
+      ],
+      "retry_cap": 2,
+      "deliverables": [
+        {
+          "name": "course_map",
+          "scope": "course"
+        }
+      ],
+      "gate_set": [
+        "structural_sentinels",
+        "markdown_render",
+        "stage_isolation",
+        "rejected_content_leak"
+      ]
+    },
+    {
+      "stage_id": 1,
+      "skill_id": "1",
+      "label": "Research and Learn It script",
+      "quality_check": false,
+      "review_node": "gospel_principle_selection",
+      "phase": "*",
+      "lesson_type": "*",
+      "skill": "skills/stage-1/skill-1",
+      "input_contract": [],
+      "output_contract": [
+        {
+          "name": "learn_it_script",
+          "type": "script",
+          "description": "the full recorded-teacher Learn It script, written in singular address",
+          "durable": true
+        },
+        {
+          "name": "vocabulary_terms",
+          "type": "list",
+          "commitment_type": "vocabulary",
+          "description": "The new vocabulary the script introduces, one term per line. Recorded in the unit's commitment ledger so a later lesson sees what this one already claimed."
+        },
+        {
+          "name": "break_proposals",
+          "type": "json",
+          "description": "options: 2-3 proposed break points, each with a manifest of what the break asks the learner to do"
+        },
+        {
+          "name": "gospel_bridge_options",
+          "type": "json",
+          "description": "options: distinct gospel-bridge candidates, one paragraph each, for the reviewer to choose one"
+        },
+        {
+          "name": "research_validation_report",
+          "type": "text",
+          "description": "sources consulted and every fact in the script traced to one"
+        }
+      ],
+      "retry_cap": 2,
+      "deliverables": [
+        {
+          "name": "learn_it_script",
+          "scope": "lesson"
+        }
+      ],
+      "gate_set": [
+        "structural_sentinels",
+        "markdown_render",
+        "stage_isolation",
+        "rejected_content_leak"
+      ]
+    },
+    {
+      "stage_id": 1,
+      "skill_id": "1.2",
+      "label": "Reason & Relate",
+      "quality_check": false,
+      "review_node": "lesson_plan_review",
+      "phase": "*",
+      "lesson_type": "*",
+      "skill": "skills/stage-1/skill-1.2",
+      "input_contract": [
+        {
+          "name": "learn_it_script",
+          "type": "script"
+        },
+        {
+          "name": "gospel_bridge_selected",
+          "type": "json"
+        }
+      ],
+      "output_contract": [
+        {
+          "name": "reason_and_relate",
+          "type": "lesson",
+          "description": "the `# Reason & Relate` section built on the selected gospel bridge",
+          "durable": true
+        },
+        {
+          "name": "faith_hooks",
+          "type": "lesson",
+          "description": "the two Research FAITH HOOK blocks for Check It and Apply It",
+          "durable": true
+        },
+        {
+          "name": "reason_relate_sources",
+          "type": "json",
+          "description": "scripture and source citations the module relies on"
+        },
+        {
+          "name": "source_claims",
+          "type": "list",
+          "commitment_type": "source",
+          "description": "One line per verified source in reason_relate_sources: its canonical reference or official link. Recorded in the unit's commitment ledger so a scripture, quotation or video used here is visible to every later lesson in the unit."
+        },
+        {
+          "name": "reason_relate_teacher_script",
+          "type": "script",
+          "description": "what the teacher says to open and close the module"
+        }
+      ],
+      "retry_cap": 2,
+      "deliverables": [
+        {
+          "name": "reason_and_relate",
+          "scope": "lesson"
+        }
+      ],
+      "gate_set": [
+        "structural_sentinels",
+        "markdown_render",
+        "stage_isolation",
+        "rejected_content_leak",
+        "break_marker_fidelity",
+        "reason_relate"
+      ]
+    },
+    {
+      "stage_id": 2,
+      "skill_id": "2",
+      "label": "Production handoff",
+      "quality_check": true,
+      "review_node": "script_review",
+      "phase": "*",
+      "lesson_type": "*",
+      "skill": "skills/stage-2/skill-2",
+      "input_contract": [
+        {
+          "name": "learn_it_script",
+          "type": "script"
+        },
+        {
+          "name": "breaks_selected",
+          "type": "json"
+        },
+        {
+          "name": "reason_relate_teacher_script",
+          "type": "script"
+        }
+      ],
+      "output_contract": [
+        {
+          "name": "props_page",
+          "type": "text",
+          "description": "the Props page: pre-filming Materials List, recorded props, and on-camera Printables"
+        },
+        {
+          "name": "scripts_page",
+          "type": "script",
+          "description": "the recording-ready teleprompter scripts, 3 or 4 Research segments plus Reason & Relate",
+          "durable": true
+        },
+        {
+          "name": "production_handoff_manifest",
+          "type": "json",
+          "description": "what production received and where each piece came from"
+        }
+      ],
+      "retry_cap": 2,
+      "deliverables": [
+        {
+          "name": "production_handoff",
+          "scope": "lesson"
+        }
+      ],
+      "gate_set": [
+        "structural_sentinels",
+        "markdown_render",
+        "stage_isolation",
+        "rejected_content_leak"
+      ]
+    },
+    {
+      "stage_id": 3,
+      "skill_id": "3.1",
+      "label": "Apply It option bank",
+      "quality_check": false,
+      "review_node": "apply_it_selection",
+      "phase": "*",
+      "lesson_type": "*",
+      "skill": "skills/stage-3/skill-3.1",
+      "input_contract": [
+        {
+          "name": "learn_it_script",
+          "type": "script"
+        },
+        {
+          "name": "breaks_selected",
+          "type": "json"
+        },
+        {
+          "name": "scripts_page",
+          "type": "script"
+        },
+        {
+          "name": "faith_hooks",
+          "type": "lesson"
+        }
+      ],
+      "output_contract": [
+        {
+          "name": "apply_it_option_bank",
+          "type": "json",
+          "description": "options: ranked A/B Check It, Apply It, and Review It option bank plus merged 3-segment Learn Its, FAITH HOOKs, Review It LEARNING OBJECTIVES + VOCABULARY, and 6-field Project shell"
+        }
+      ],
+      "retry_cap": 2,
+      "deliverables": [
+        {
+          "name": "apply_it_option_bank",
+          "scope": "lesson"
+        }
+      ],
+      "gate_set": [
+        "structural_sentinels",
+        "markdown_render",
+        "stage_isolation",
+        "rejected_content_leak",
+        "apply_it_option_bank"
+      ]
+    },
+    {
+      "stage_id": 3,
+      "skill_id": "3.2",
+      "label": "Apply It cleanup and Activity pairs",
+      "quality_check": false,
+      "review_node": "apply_it_cleanup_review",
+      "phase": "*",
+      "lesson_type": "*",
+      "skill": "skills/stage-3/skill-3.2",
+      "input_contract": [
+        {
+          "name": "apply_it_options_selected",
+          "type": "json"
+        },
+        {
+          "name": "learn_it_script",
+          "type": "script"
+        },
+        {
+          "name": "faith_hooks",
+          "type": "lesson"
+        }
+      ],
+      "output_contract": [
+        {
+          "name": "research_modules_final",
+          "type": "lesson",
+          "description": "cleaned Check It, Apply It with Teacher + Student Activity pairs, and Review It",
+          "durable": true
+        },
+        {
+          "name": "materials_module",
+          "type": "lesson",
+          "description": "single Materials toggle inside `# Introduction` (`Instructions:`, `Apply It Supplies:`, max 1 `Printables:`)",
+          "durable": true
+        }
+      ],
+      "retry_cap": 2,
+      "deliverables": [
+        {
+          "name": "apply_it_modules",
+          "scope": "lesson"
+        }
+      ],
+      "gate_set": [
+        "structural_sentinels",
+        "markdown_render",
+        "stage_isolation",
+        "rejected_content_leak",
+        "apply_it_cleanup"
+      ]
+    },
+    {
+      "stage_id": 4,
+      "skill_id": "4",
+      "label": "Lesson quiz bank",
+      "quality_check": true,
+      "review_node": "assessment_selection",
+      "phase": "*",
+      "lesson_type": "*",
+      "skill": "skills/stage-4/skill-4",
+      "input_contract": [
+        {
+          "name": "learn_it_script",
+          "type": "script"
+        }
+      ],
+      "output_contract": [
+        {
+          "name": "lesson_quiz_bank",
+          "type": "json",
+          "description": "options: candidate quiz items with nested Answer: and standalone Explanation: lines, plus top-level band_heading (\"### Research\") and section_headings ([\"### True / False\", \"### Multiple Choice\", \"### Matching\", \"### Sequencing\"])"
+        }
+      ],
+      "retry_cap": 2,
+      "deliverables": [
+        {
+          "name": "lesson_quiz_bank",
+          "scope": "lesson"
+        }
+      ],
+      "gate_set": [
+        "structural_sentinels",
+        "markdown_render",
+        "stage_isolation",
+        "rejected_content_leak",
+        "lesson_quiz_distribution",
+        "lesson_quiz_format"
+      ]
+    },
+    {
+      "stage_id": 5,
+      "skill_id": "5",
+      "label": "LMS record",
+      "quality_check": false,
+      "review_node": "final_course_review",
+      "phase": "*",
+      "lesson_type": "*",
+      "skill": "skills/stage-5/skill-5",
+      "input_contract": [
+        {
+          "name": "learn_it_script",
+          "type": "script"
+        },
+        {
+          "name": "reason_and_relate",
+          "type": "lesson"
+        },
+        {
+          "name": "faith_hooks",
+          "type": "lesson"
+        },
+        {
+          "name": "props_page",
+          "type": "text"
+        },
+        {
+          "name": "scripts_page",
+          "type": "script"
+        },
+        {
+          "name": "research_modules_final",
+          "type": "lesson"
+        },
+        {
+          "name": "materials_module",
+          "type": "lesson"
+        },
+        {
+          "name": "lesson_quiz_selected",
+          "type": "json",
+          "optional_in_phases": [
+            "1"
+          ]
+        },
+        {
+          "name": "video_links",
+          "type": "json"
+        }
+      ],
+      "output_contract": [
+        {
+          "name": "lms_lesson_page",
+          "type": "lesson",
+          "description": "the assembled LMS-ready lesson page: Header Zone, `# Introduction`, `# Research`, `# Reason & Relate`, `# Record`",
+          "durable": true
+        },
+        {
+          "name": "lms_record_manifest",
+          "type": "json",
+          "description": "block-by-block record of what the page carries and which approved block each part came from"
+        }
+      ],
+      "retry_cap": 2,
+      "deliverables": [
+        {
+          "name": "lms_ready_lesson",
+          "scope": "lesson"
+        }
+      ],
+      "gate_set": [
+        "structural_sentinels",
+        "markdown_render",
+        "stage_isolation",
+        "rejected_content_leak",
+        "lms_record_page",
+        "lms_record_modules"
+      ]
+    },
+    {
+      "step_id": "emit",
+      "label": "Delivery",
+      "phase": "*",
+      "lesson_type": "*",
+      "skill": "skills/emit",
+      "input_contract": [
+        {
+          "name": "lms_lesson_page",
+          "type": "lesson"
+        },
+        {
+          "name": "lms_record_manifest",
+          "type": "json"
+        }
+      ],
+      "output_contract": [
+        {
+          "name": "delivery_manifest",
+          "type": "json",
+          "description": "what is being delivered where"
+        },
+        {
+          "name": "delivery_summary",
+          "type": "text",
+          "description": "one paragraph for the reviewer"
+        }
+      ],
+      "retry_cap": 2,
+      "deliverables": [
+        {
+          "name": "delivery",
+          "scope": "lesson"
+        }
+      ],
+      "gate_set": [
+        "structural_sentinels",
+        "markdown_render",
+        "stage_isolation",
+        "rejected_content_leak"
+      ]
+    }
+  ],
+  "_not_built_yet": [
+    "8-way fan-out of Agent 1 across a unit (stub only; no row, no pipeline entry)",
+    "project insertion after quiz selection (no row)",
+    "unit-scope tests for Agent 4 (deliverables stay lesson-scope)",
+    "moving Agent 5 assembly into the LMS (row stays as-is)",
+    "celebrations: no spec exists, so no row exists"
+  ]
+}

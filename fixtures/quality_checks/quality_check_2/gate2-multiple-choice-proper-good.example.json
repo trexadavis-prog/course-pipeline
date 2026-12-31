@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate2-multiple-choice-proper-good",
+  "gate": "quality_check_2",
+  "kind": "good",
+  "label": "PASS",
+  "block": "lesson_quiz_selected",
+  "artifactScope": "quiz_item",
+  "inputExcerpt": "1. How is a rock different from a mineral?\n\n   a) A rock forms only in factories\n   b) A rock is always softer\n   c) A rock is a mixture of minerals\n   d) A rock has no natural ingredients\n\n   Answer: c) A rock is a mixture of minerals\n\n   Explanation: A mineral is one ingredient; a rock contains\n   multiple mineral ingredients.\n",
+  "externalArtifact": null,
+  "expectedDecision": "accept",
+  "defectCodes": [],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [
+    "EG2-C3",
+    "EG2-C4"
+  ],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": "gate2-multiple-choice-import-and-answer-pattern-bad",
+  "rationale": [
+    "Lowercase a)-d), the answer repeats letter and option text, options are of even length, the Explanation reteaches."
+  ],
+  "notGoldBecause": [],
+  "source": null,
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_2.yaml",
+    "sha256": "2c252e5b8585e2d11d8a288e99ccc4a99c2649b37735cdd97e53f8beabf37743"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

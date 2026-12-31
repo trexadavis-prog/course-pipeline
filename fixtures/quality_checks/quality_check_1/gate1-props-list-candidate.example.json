@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate1-props-list-candidate",
+  "gate": "quality_check_1",
+  "kind": "candidate",
+  "label": "CANDIDATE",
+  "block": "props_page",
+  "artifactScope": "props_page",
+  "inputExcerpt": null,
+  "externalArtifact": "notion:e2e2e1db-87f7-4de2-8553-c8649a78ee62",
+  "expectedDecision": null,
+  "defectCodes": [],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": null,
+  "rationale": [
+    "Props List page. Its traceable prop entries preserve quantities, physical specifications, uses and source segments, so individual entries serve as good component examples."
+  ],
+  "notGoldBecause": [
+    "The whole page has not been revalidated against the current Props + Materials + Printables contract (Agent 2 owns lesson prep on the Props page since 18 Sep 2026)."
+  ],
+  "source": "Notion page, read 19 Sep 2026",
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_1.yaml",
+    "sha256": "c27d3392dfb44c0b186489cf554c084570f2486b2bf7c40e56ac052f04abd184"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

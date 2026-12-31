@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://course-pipeline.example.org/contracts/lms-engine/v1/send_back.schema.json",
+  "title": "SendBack",
+  "description": "LMS -> Engine send-back or Step 6 reopen_script instructions fetched by ID (GET /builder/engine/send-backs/{sendBackId}).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "send_back_id",
+    "kind",
+    "lms_course_id",
+    "lms_lesson_id",
+    "from_checkpoint_id",
+    "target_step_id",
+    "mode",
+    "notes",
+    "requested_by",
+    "requested_at"
+  ],
+  "properties": {
+    "contract_version": { "type": "string", "const": "v1" },
+    "send_back_id": { "type": "string", "minLength": 1 },
+    "kind": {
+      "type": "string",
+      "enum": ["send_back", "reopen_script"]
+    },
+    "lms_course_id": { "type": "string", "minLength": 1 },
+    "lms_lesson_id": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "null" }
+      ]
+    },
+    "from_checkpoint_id": {
+      "type": "string",
+      "enum": [
+        "course_outline_approval",
+        "course_map_review",
+        "gospel_principle_selection",
+        "lesson_plan_review",
+        "apply_it_selection",
+        "apply_it_cleanup_review",
+        "assessment_selection",
+        "final_lesson_approval",
+        "script_review",
+        "technical_script_edit",
+        "video_handoff",
+        "final_course_review"
+      ]
+    },
+    "target_step_id": {
+      "oneOf": [
+        { "$ref": "#/$defs/generator_step_id" },
+        { "$ref": "#/$defs/reopen_target_step_id" }
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["keep_my_edits", "fresh"]
+    },
+    "notes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["block_name", "defect_category", "text"],
+        "properties": {
+          "block_name": {
+            "oneOf": [
+              { "type": "string", "minLength": 1 },
+              { "type": "null" }
+            ]
+          },
+          "defect_category": {
+            "oneOf": [
+              { "$ref": "#/$defs/defect_category" },
+              { "type": "null" }
+            ]
+          },
+          "text": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "requested_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lms_user_id", "workflow_role"],
+      "properties": {
+        "lms_user_id": { "type": "string", "minLength": 1 },
+        "workflow_role": { "$ref": "#/$defs/workflow_role" }
+      }
+    },
+    "requested_at": { "$ref": "#/$defs/utc_timestamp" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "kind": { "const": "reopen_script" } }
+      },
+      "then": {
+        "properties": {
+          "from_checkpoint_id": { "const": "final_lesson_approval" },
+          "target_step_id": { "$ref": "#/$defs/reopen_target_step_id" }
+        }
+      },
+      "else": {
+        "properties": {
+          "target_step_id": { "$ref": "#/$defs/generator_step_id" }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "utc_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "workflow_role": {
+      "type": "string",
+      "enum": ["ID", "SME", "Editor", "Video Editor", "LMS"]
+    },
+    "generator_step_id": {
+      "type": "string",
+      "enum": [
+        "stage-0-skill-0",
+        "stage-1-skill-1",
+        "stage-1-skill-1.2",
+        "stage-2-skill-2",
+        "stage-3-skill-3.1",
+        "stage-3-skill-3.2",
+        "stage-4-skill-4",
+        "stage-5-skill-5"
+      ]
+    },
+    "reopen_target_step_id": {
+      "type": "string",
+      "const": "technical_script_edit"
+    },
+    "defect_category": {
+      "type": "string",
+      "enum": [
+        "script",
+        "break",
+        "gospel_bridge",
+        "reason_relate",
+        "production",
+        "teacher_activity",
+        "apply_it_options",
+        "student_adaptation",
+        "apply_it_cleanup",
+        "assessment",
+        "prep_lms"
+      ]
+    }
+  }
+}

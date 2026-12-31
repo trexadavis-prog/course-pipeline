@@ -1,0 +1,58 @@
+# Secret scanning config. Kept in-repo so the rules and the allowlist are
+# reviewable in a diff rather than living in someone's CI settings.
+#
+# GitHub's push protection covers well-known token formats, but this repo's
+# credentials are not all well-known formats: a Teams webhook URL pasted into a
+# config file is a working credential that no vendor pattern matches, and
+# `sources/spec-snapshot/` is 90 files and ~733k lines of captured Notion
+# content that nobody reads line by line.
+#
+# Verified at v8.30.1: the full history -- 69 commits, including the whole
+# snapshot tree -- scans clean with zero allowlist entries. That is the state
+# worth defending. There is deliberately no `[allowlist]` section below,
+# because the first entry is the one that teaches everyone the file is where
+# findings go to be silenced. When one becomes necessary, it should name the
+# specific finding and say why it is benign.
+
+title = "lesson-engine secret scanning"
+
+[extend]
+# Every vendor rule gitleaks ships, plus the repo-specific ones below.
+useDefault = true
+
+# The engine's own live credential, NOTION_API_TOKEN, is already covered by the
+# default `notion-api-token` rule. The two rules below are the ones the
+# defaults either do not have or do not cover completely.
+
+[[rules]]
+id = "teams-incoming-webhook"
+description = "Microsoft Teams incoming webhook URL (a bearer credential in a URL)"
+# The escalation path in CLAUDE.md's failure ladder posts to Teams. An incoming
+# webhook URL needs no other authentication -- anyone holding it can post into
+# the channel -- so it is a credential that happens to look like a link, which
+# is exactly why it gets pasted into config files and issue comments.
+#
+# This overlaps the default `microsoft-teams-webhook` rule but is not redundant.
+# That rule's host pattern is `[a-z0-9]+` and its GUIDs are `[a-z0-9]`, so it
+# misses a hyphenated tenant (`contoso-corp.webhook.office.com`) and an
+# upper-case GUID -- both verified against v8.30.1's defaults, which report a
+# clean scan on both. It also only knows the `webhookb2` host; the legacy
+# `outlook.office.com/webhook/` form still works and still leaks.
+regex = '''https://[a-zA-Z0-9.-]*(?:webhook\.office\.com|outlook\.office(?:365)?\.com)/webhook(?:b2)?/[0-9a-fA-F-]{36}@[0-9a-fA-F-]{36}/IncomingWebhook/[0-9a-fA-F]{32}/[0-9a-fA-F-]{36}'''
+keywords = ["webhook.office.com", "outlook.office.com", "outlook.office365.com"]
+
+[[rules]]
+id = "azure-logic-app-callback"
+description = "Azure Logic Apps callback URL with an embedded signature (the current Teams Workflows webhook shape)"
+# Teams "Workflows" replaced Office 365 connectors, and the replacement URL is
+# a Logic Apps callback whose `sig=` query parameter is the entire auth. The
+# rule above would not see it, because the host changed.
+regex = '''https://[a-z0-9.-]+\.logic\.azure\.com(?::443)?/workflows/[0-9a-fA-F]{32}/triggers/[^\s"'<>]{0,200}[?&]sig=[A-Za-z0-9_%-]{32,}'''
+keywords = ["logic.azure.com"]
+
+# Not written yet, on purpose: a rule for the LMS importer credential. Its
+# format is unknown until the importer's read path exists (blocker 3 in
+# CLAUDE.md). Inventing a pattern for a credential nobody has seen would give
+# the appearance of coverage without any, and the generic-api-key default rule
+# already catches the `key = "..."` shape it will most likely arrive in. Add a
+# specific rule here the day the real format is known.

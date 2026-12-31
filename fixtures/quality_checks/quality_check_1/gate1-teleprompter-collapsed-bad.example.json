@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate1-teleprompter-collapsed-bad",
+  "gate": "quality_check_1",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "scripts_page",
+  "artifactScope": "teleprompter_passage",
+  "inputExcerpt": "(Teacher slowly turns the crystal toward the camera.) Look at the\nflat sides. Those sides come from the crystal’s repeating structure.\n(Pause.)\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "TELEPROMPTER_SPACING_COLLAPSED"
+  ],
+  "expectedFailingCriteria": [
+    "EG1-C1"
+  ],
+  "exercisedCriteria": [],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": "gate1-teleprompter-blocks-good",
+  "rationale": [
+    "Direction, two spoken lines and a cue merged into one paragraph: the collapsed passage is the evidence."
+  ],
+  "notGoldBecause": [],
+  "source": null,
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_1.yaml",
+    "sha256": "c27d3392dfb44c0b186489cf554c084570f2486b2bf7c40e56ac052f04abd184"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

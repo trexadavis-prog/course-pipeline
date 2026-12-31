@@ -1,0 +1,52 @@
+{
+  "contract_version": "v1",
+  "idempotency_key": "8f15c82e-5f24-4665-8d2f-0194127a1003",
+  "lms_course_id": "crs-earth-systems-01",
+  "lms_lesson_id": "les-u01-l01",
+  "run_id": "20261218T010000Z-4f9b2c1a",
+  "step_id": "stage-2-skill-2",
+  "stage_id": 2,
+  "track": "build3",
+  "mode": "normal",
+  "charge": "pipeline",
+  "approval_ref": {
+    "checkpoint_id": "lesson_plan_review",
+    "snapshot_id": "snap-lp-sme-0004",
+    "sha256": "451e3c12636e6148b9cd45966b67de19c700c108c36efd9d5e9b2d9265406577",
+    "workflow_role": "SME",
+    "approved_by": {
+      "lms_user_id": "usr-sme-peter"
+    },
+    "approved_at": "2026-12-18T02:10:00Z",
+    "reopen_script": false,
+    "co_signoffs": {
+      "required_order": [
+        "ID",
+        "SME"
+      ],
+      "awaiting_roles": [],
+      "signed": [
+        {
+          "workflow_role": "ID",
+          "lms_user_id": "usr-id-kylee",
+          "snapshot_id": "snap-lp-id-0003",
+          "sha256": "451e3c12636e6148b9cd45966b67de19c700c108c36efd9d5e9b2d9265406577",
+          "signed_at": "2026-12-18T01:50:00Z"
+        },
+        {
+          "workflow_role": "SME",
+          "lms_user_id": "usr-sme-peter",
+          "snapshot_id": "snap-lp-sme-0004",
+          "sha256": "451e3c12636e6148b9cd45966b67de19c700c108c36efd9d5e9b2d9265406577",
+          "signed_at": "2026-12-18T02:10:00Z"
+        }
+      ]
+    },
+    "reopen_note_id": null
+  },
+  "send_back_id": null,
+  "requested_by": {
+    "lms_user_id": "usr-sme-peter",
+    "workflow_role": "SME"
+  }
+}

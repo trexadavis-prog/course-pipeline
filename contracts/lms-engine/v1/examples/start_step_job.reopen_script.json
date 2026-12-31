@@ -1,0 +1,30 @@
+{
+  "contract_version": "v1",
+  "idempotency_key": "8f15c82e-5f24-4665-8d2f-0194127a1004",
+  "lms_course_id": "crs-earth-systems-01",
+  "lms_lesson_id": "les-u01-l04",
+  "run_id": "20261218T030000Z-7a8d1e2b",
+  "step_id": "stage-5-skill-5",
+  "stage_id": 5,
+  "track": "publish",
+  "mode": "normal",
+  "charge": "pipeline",
+  "approval_ref": {
+    "checkpoint_id": "final_lesson_approval",
+    "snapshot_id": "snap-fla-sme-0009",
+    "sha256": "25bd8c51e706bc61e1b20de18d7393878492f642850d239a2a6daf0e7b65a22c",
+    "workflow_role": "SME",
+    "approved_by": {
+      "lms_user_id": "usr-sme-peter"
+    },
+    "approved_at": "2026-12-18T04:05:00Z",
+    "reopen_script": true,
+    "reopen_note_id": "sb-reopen-u01-l04-0001",
+    "co_signoffs": null
+  },
+  "send_back_id": null,
+  "requested_by": {
+    "lms_user_id": "usr-ved-alex",
+    "workflow_role": "Video Editor"
+  }
+}

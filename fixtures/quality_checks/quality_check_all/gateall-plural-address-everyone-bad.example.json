@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gateall-plural-address-everyone-bad",
+  "gate": "quality_check_all",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "learn_it_script",
+  "artifactScope": "learn_it_videos_3_and_4",
+  "inputExcerpt": "[Learn It Video #3]\nYou arrive at the front lines, expecting a quick glorious victory for your\ncountry by Christmas \u2014 after all, that\u2019s what everyone assumes will happen.\n\n[Learn It Video #4]\nRemember, everyone thought the war would be over by now \u2014 but it's not.\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "PLURAL_AUDIENCE_ADDRESS"
+  ],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [],
+  "deterministicGates": [
+    {
+      "gate": "hard_caps",
+      "codes": [
+        "plural_address"
+      ]
+    }
+  ],
+  "gap": null,
+  "pairedWith": null,
+  "rationale": [
+    "`everyone` is a forbidden term in singular_address (registry/gate_config/hard_caps.yaml), scoped to learn_it_scripts \u2014 exactly where both hits sit. hard_caps emits plural_address before any judge call, which is why expectedFailingCriteria is empty.",
+    "Two hits, in two different recorded videos, so this is the recorded script's habit rather than one slip.",
+    "Superseded note: when this record was pinned, the Phase 3 extra term `friend` also fired, on \"But what if your friend, Sabrina, is feeling really frustrated one day\" in video #1 \u2014 a referent in a hypothetical, not a term of address. That over-match was fixed on 21 Sep 2026: `friend` is now scanned as a vocative (docs/followup-good-script-fails-hard-caps.md \u00a72), and this line no longer trips. The codes above cover the `everyone` pair only, as they always did."
+  ],
+  "notGoldBecause": [],
+  "source": "History P3 L1 Before Edits, ID's pre-edit draft, supplied 21 Sep 2026",
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_all.yaml",
+    "sha256": "b1bce776b179858d612eae7712faf71f07795997ace115ba3e45e800d3ac08d9"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-21"
+}

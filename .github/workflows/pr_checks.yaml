@@ -1,0 +1,128 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+name: PR Checks
+
+on:
+  pull_request:
+    branches:
+      - main
+    # Everything that changes what the deployed engine does. The template
+    # filtered on app/ and tests/ only, so a change to the engine package, the
+    # spec registry, or the dependency table could reach main without a check.
+    paths:
+      - 'app/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'registry/**'
+      - 'specs/**'
+      - 'migration/**'
+      - 'scripts/**'
+      - 'deployment/**'
+      - '.github/workflows/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+
+jobs:
+  # Offline verification. No cloud credentials, no network beyond package
+  # install, so it runs for every PR including forks.
+  #
+  # Pinned to 3.12 because that is what the Dockerfile ships: the job that
+  # gates a merge should run on the interpreter the deployed container runs
+  # on. It is deliberately NOT the same number as ruff's `target-version` and
+  # mypy's `python_version`, which are 3.11 -- those track the *floor*
+  # `requires-python` promises, so the checkers refuse syntax that would break
+  # the oldest interpreter this package claims to support. Two numbers, two
+  # different questions. `tests/test_python_versions.py` holds both.
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'read'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v8.0.0
+        with:
+          enable-cache: true
+
+      - name: Install locked dependencies (Python 3.12)
+        run: uv sync --locked --extra dev --python 3.12
+
+      - name: Show Python version
+        run: uv run python --version
+
+      - name: Lint with Ruff
+        run: uv run ruff check app src tests
+
+      # `app/` is the Agent Runtime boundary (adapter, route, agent). It is
+      # type-checked as strictly as the engine it wraps.
+      - name: Type-check the engine and the runtime boundary
+        run: uv run mypy --strict src/lesson_engine app
+
+      - name: Run tests with coverage
+        run: uv run pytest -p no:warnings --cov=lesson_engine --cov-report=term-missing:skip-covered
+
+      # Per-file floors name the module that dropped; the total cannot hide it.
+      - name: Per-file coverage floors
+        run: uv run python scripts/check_coverage_floors.py
+
+      - name: Specs match their build
+        run: |
+          uv run python -m migration.build_specs
+          if ! git diff --exit-code -- specs registry; then
+            echo "::error::Generated specs differ from their build output. Run python -m migration.build_specs and commit."
+            exit 1
+          fi
+
+  # Cloud-backed integration tests run only where the Workload Identity
+  # Federation variables exist (the repository's own PRs, after the cicd
+  # Terraform has been applied). They are advisory for correctness of the
+  # ADK wrapper against a real project; a green `verify` job is what gates
+  # the merge.
+  integration:
+    runs-on: ubuntu-latest
+    if: ${{ vars.GCP_PROJECT_NUMBER != '' && vars.CICD_PROJECT_ID != '' }}
+    needs: verify
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - id: 'auth'
+        name: 'Authenticate to Google Cloud'
+        uses: 'google-github-actions/auth@v2'
+        with:
+          workload_identity_provider: 'projects/${{ vars.GCP_PROJECT_NUMBER }}/locations/global/workloadIdentityPools/${{ secrets.WIF_POOL_ID }}/providers/${{ secrets.WIF_PROVIDER_ID }}'
+          service_account: '${{ secrets.GCP_SERVICE_ACCOUNT }}'
+          create_credentials_file: true
+          project_id: ${{ vars.CICD_PROJECT_ID }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v8.0.0
+
+      - name: Install locked dependencies (Python 3.12)
+        run: uv sync --locked --extra dev --python 3.12
+
+      - name: Run integration tests
+        # Integration tests run the agent in-process; pytest doesn't load .env.
+        env:
+          GOOGLE_GENAI_USE_VERTEXAI: 'true'
+          GOOGLE_CLOUD_PROJECT: ${{ vars.CICD_PROJECT_ID }}
+          GOOGLE_CLOUD_LOCATION: global
+          LESSON_ENGINE_GEMINI_MODEL: ${{ vars.LESSON_ENGINE_GEMINI_MODEL }}
+        run: uv run pytest -p no:warnings tests/integration

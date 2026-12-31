@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate2-package-shape-wrong-bad",
+  "gate": "quality_check_2",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "lesson_quiz_selected",
+  "artifactScope": "quiz_package_outline",
+  "inputExcerpt": "# Lesson Quiz\n\nSECTION 1: KNOW/DO QUESTIONS\nSECTION 2: R&R QUESTIONS\nSECTION 4: SPIRAL UNIT QUESTIONS\n\nANSWER KEY\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "LESSON_QUIZ_HEADING_INVALID",
+    "BLUEPRINT_MISSING",
+    "RESEARCH_HEADING_MISSING",
+    "FORBIDDEN_SECTION_PRESENT",
+    "SEPARATE_ANSWER_KEY_FORBIDDEN"
+  ],
+  "expectedFailingCriteria": [
+    "EG2-C2"
+  ],
+  "exercisedCriteria": [],
+  "deterministicGates": [
+    {
+      "gate": "lesson_quiz_distribution",
+      "codes": [
+        "quiz_band"
+      ]
+    },
+    {
+      "gate": "lesson_quiz_format",
+      "codes": [
+        "answer_line_missing"
+      ]
+    }
+  ],
+  "gap": "An H1 `# Lesson Quiz` heading is not caught deterministically. The format gate's page-heading check runs only when the text contains `## Lesson Quiz`, so a page with the wrong heading level skips both that check and the Blueprint-line check (quiz_blueprint_line never fires). Verified 19 Sep 2026 against src/lesson_engine/gates/lesson_quiz.py; a deterministic heading-level check is needed.",
+  "pairedWith": null,
+  "rationale": [
+    "The required package is one 'Lesson Quiz' H2, then 'Blueprint: Phase #', then a single 'Research' band.",
+    "R&R and Spiral Unit sections are forbidden sources by definition: EG2-C2.",
+    "The missing Blueprint line is masked by the wrong heading level: the check that would report it is keyed on finding the H2 first."
+  ],
+  "notGoldBecause": [],
+  "source": null,
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_2.yaml",
+    "sha256": "2c252e5b8585e2d11d8a288e99ccc4a99c2649b37735cdd97e53f8beabf37743"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

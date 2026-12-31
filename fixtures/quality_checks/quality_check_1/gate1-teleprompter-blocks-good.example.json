@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate1-teleprompter-blocks-good",
+  "gate": "quality_check_1",
+  "kind": "good",
+  "label": "PASS",
+  "block": "scripts_page",
+  "artifactScope": "teleprompter_passage",
+  "inputExcerpt": "(Teacher slowly turns the crystal toward the camera.)\n\nLook at the flat sides.\n\nThose sides come from the crystal’s repeating structure.\n\n(Pause.)\n",
+  "externalArtifact": null,
+  "expectedDecision": "accept",
+  "defectCodes": [],
+  "expectedFailingCriteria": [],
+  "exercisedCriteria": [
+    "EG1-C1"
+  ],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": "gate1-teleprompter-collapsed-bad",
+  "rationale": [
+    "Every spoken line, direction and cue is its own paragraph with a blank line between."
+  ],
+  "notGoldBecause": [],
+  "source": null,
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_1.yaml",
+    "sha256": "c27d3392dfb44c0b186489cf554c084570f2486b2bf7c40e56ac052f04abd184"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}

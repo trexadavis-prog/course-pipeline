@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://course-pipeline.example.org/contracts/lms-engine/v1/lesson_identity.schema.json",
+  "title": "LessonIdentity",
+  "description": "LMS -> Engine lesson metadata (GET /builder/engine/lessons/{lessonId}), including Phase-1 skipped quiz step metadata and host-lms HeaderState slugs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "lms_lesson_id",
+    "lms_course_id",
+    "course_title",
+    "course_slug",
+    "unit_id",
+    "unit_number",
+    "unit_title",
+    "lesson_number",
+    "lesson_slug",
+    "title",
+    "phase",
+    "lesson_type",
+    "has_assignment",
+    "has_lesson_quiz",
+    "skipped_step_ids",
+    "run_id"
+  ],
+  "properties": {
+    "contract_version": { "type": "string", "const": "v1" },
+    "lms_lesson_id": { "type": "string", "minLength": 1 },
+    "lms_course_id": { "type": "string", "minLength": 1 },
+    "course_title": { "type": "string", "minLength": 1 },
+    "course_slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "unit_id": { "type": "string", "minLength": 1 },
+    "unit_number": { "type": "integer", "minimum": 1, "maximum": 12 },
+    "unit_title": { "type": "string", "minLength": 1 },
+    "lesson_number": { "type": "integer", "minimum": 1, "maximum": 32 },
+    "lesson_slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "title": { "type": "string", "minLength": 1 },
+    "phase": { "type": "string", "enum": ["1", "2", "3"] },
+    "lesson_type": { "type": "string", "enum": ["standard", "unit_capstone_review"] },
+    "has_assignment": { "type": "boolean" },
+    "has_lesson_quiz": { "type": "boolean" },
+    "skipped_step_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["stage-4-skill-4", "assessment_selection", "quality_check_2"]
+      }
+    },
+    "run_id": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "null" }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "phase": { "const": "1" } }
+      },
+      "then": {
+        "properties": {
+          "has_lesson_quiz": { "const": false },
+          "skipped_step_ids": {
+            "const": ["stage-4-skill-4", "assessment_selection", "quality_check_2"]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "has_lesson_quiz": { "const": true },
+          "skipped_step_ids": { "const": [] }
+        }
+      }
+    }
+  ]
+}

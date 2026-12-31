@@ -1,0 +1,57 @@
+{
+  "contract_version": "v1",
+  "lms_course_id": "crs-earth-systems-01",
+  "lms_lesson_id": "les-u01-l01",
+  "step_id": "lesson_plan_review",
+  "stage_id": 1,
+  "track": "plan",
+  "state": "needs_review",
+  "editable_blocks": null,
+  "working_copy": {
+    "revision": 1,
+    "updated_by": {
+      "lms_user_id": "usr-id-kylee",
+      "workflow_role": "ID"
+    },
+    "updated_at": "2026-12-18T01:40:00Z",
+    "blocks": [
+      {
+        "name": "reason_and_relate",
+        "markdown": "# Reason & Relate\n\n## Bridge\nWise stewardship begins with understanding how Earth's systems sustain life."
+      },
+      {
+        "name": "faith_hooks",
+        "markdown": "**FAITH HOOK**\nPrompt: How does studying Earth's crust deepen gratitude?\nRecommended Block: Reflection Journal"
+      }
+    ],
+    "sha256": "a239cbf8efcc608ebc0d21791e3b34549b9f63488de1adb1db19d720c8d67881"
+  },
+  "latest_engine_version": {
+    "version_id": "ver-12-0001",
+    "step_job_id": "sjob-01JFA1200",
+    "created_at": "2026-12-18T01:40:00Z",
+    "blocks": [
+      {
+        "name": "reason_and_relate",
+        "markdown": "# Reason & Relate\n\n## Bridge\nWise stewardship begins with understanding how Earth's systems sustain life."
+      },
+      {
+        "name": "faith_hooks",
+        "markdown": "**FAITH HOOK**\nPrompt: How does studying Earth's crust deepen gratitude?\nRecommended Block: Reflection Journal"
+      }
+    ],
+    "sha256": "a239cbf8efcc608ebc0d21791e3b34549b9f63488de1adb1db19d720c8d67881"
+  },
+  "latest_approval": null,
+  "co_signoffs": {
+    "required_order": [
+      "ID",
+      "SME"
+    ],
+    "awaiting_roles": [
+      "ID",
+      "SME"
+    ],
+    "signed": []
+  }
+}

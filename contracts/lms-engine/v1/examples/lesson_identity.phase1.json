@@ -1,0 +1,23 @@
+{
+  "contract_version": "v1",
+  "lms_lesson_id": "les-p1-u01-l01",
+  "lms_course_id": "crs-earth-systems-p1",
+  "course_title": "Exploring God's Earth",
+  "course_slug": "exploring-gods-earth",
+  "unit_id": "unit-p1-01",
+  "unit_number": 1,
+  "unit_title": "Rocks, Soil & Landforms",
+  "lesson_number": 1,
+  "lesson_slug": "geosphere-and-landforms",
+  "title": "Geosphere and Landforms",
+  "phase": "1",
+  "lesson_type": "standard",
+  "has_assignment": false,
+  "has_lesson_quiz": false,
+  "skipped_step_ids": [
+    "stage-4-skill-4",
+    "assessment_selection",
+    "quality_check_2"
+  ],
+  "run_id": "20261218T011500Z-11a22b33"
+}

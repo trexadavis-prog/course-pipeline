@@ -1,0 +1,87 @@
+# Stage 1.2 (Reason & Relate) deterministic rules: `# Reason & Relate` toggle
+# order and retired-toggle bans, curated source counts/caps/domain/scripture
+# rules, and the two Research `FAITH HOOK` blocks (`Check It` and `Apply It`).
+#
+# Source of every rule below: specs/skills/stage-1/skill-1.2/SKILL.md, the
+# verbatim Notion skill page "Reason & Relate Skill" (refreshed 17 Dec 2026).
+# Every section carries `source` with the page's own wording, verified by
+# `tests/test_reason_relate_gate.py`.
+#
+# NOTE ON ROOT TYPE: a mapping without `steps` or `sequence`, so
+# `StepRegistry.load`'s glob ignores it as a step file.
+
+version: 1
+
+toggle_structure:
+  source:
+    file: specs/skills/stage-1/skill-1.2/SKILL.md
+    section: "Procedure"
+    quote: >-
+      `# Reason & Relate` with toggles Bridge → Learn It → Apply It → Learn It
+      (optional). ... There are no Sources, Media or Prompts toggles.
+  section_heading: "Reason & Relate"
+  allowed_orders:
+    - ["Bridge", "Learn It", "Apply It"]
+    - ["Bridge", "Learn It", "Apply It", "Learn It"]
+  retired_toggles:
+    - Sources
+    - Media
+    - Prompts
+
+sources:
+  source:
+    file: specs/skills/stage-1/skill-1.2/SKILL.md
+    section: "Procedure"
+    quote: >-
+      Curate one finalized source set: three sources by default, never more
+      than six, and at most two of any one type. No full scripture chapters;
+      quote only a trimmed excerpt. ... Never use [history.com](http://history.com).
+  min_count: 3
+  max_count: 6
+  max_per_type: 2
+  allowed_types:
+    - SCRIPTURE
+    - QUOTE
+    - VIDEO
+    - IMAGE
+    - OTHER
+  forbidden_domains:
+    - pattern: '(?i)(?<![a-z0-9-])history\.com\b'
+      says: "history.com"
+  whole_chapter_pattern: >-
+    \b(?:Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|[12]\s+Samuel|[12]\s+Kings|[12]\s+Chronicles|Ezra|Nehemiah|Esther|Job|Psalms?|Proverbs|Ecclesiastes|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|[12]\s+Corinthians|Galatians|Ephesians|Philippians|Colossians|[12]\s+Thessalonians|[12]\s+Timothy|Titus|Philemon|Hebrews|James|[12]\s+Peter|[123]\s+John|Jude|Revelation|[1234]\s+Nephi|Jacob|Enos|Jarom|Omni|Words\s+of\s+Mormon|Mosiah|Alma|Helaman|Mormon|Ether|Moroni|Doctrine\s+and\s+Covenants|D&C|Moses|Abraham|Joseph\s+Smith[—\-]Matthew|Joseph\s+Smith[—\-]History|Articles\s+of\s+Faith)\s+(?:[Cc]hapter\s+)?(?:[1-9]\d?|1[0-4]\d|150)(?:\s*[–\-]\s*(?:[1-9]\d?|1[0-4]\d|150))?(?![:\d])
+  prose_whole_chapter_pattern: >-
+    (?:\b(?:Genesis|Exodus|Leviticus|Deuteronomy|Joshua|Ruth|[12]\s+Samuel|[12]\s+Kings|[12]\s+Chronicles|Ezra|Nehemiah|Esther|Psalms?|Proverbs|Ecclesiastes|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Luke|John|Romans|[12]\s+Corinthians|Galatians|Ephesians|Philippians|Colossians|[12]\s+Thessalonians|[12]\s+Timothy|Titus|Philemon|Hebrews|James|[12]\s+Peter|[123]\s+John|Jude|Revelation|[1234]\s+Nephi|Jacob|Enos|Jarom|Omni|Words\s+of\s+Mormon|Mosiah|Alma|Helaman|Mormon|Ether|Moroni|Doctrine\s+and\s+Covenants|D&C|Moses|Abraham|Joseph\s+Smith[—\-]Matthew|Joseph\s+Smith[—\-]History|Articles\s+of\s+Faith)\s+(?:[Cc]hapter\s+)?|\b(?:[Rr]ead(?:\s+all\s+of)?|[Ii]n|[Ff]rom|[Ss]ee|[Ss]tudy|[Bb]ook\s+of)\s+(?:Mark|Numbers|Acts|Job|Judges)\s+(?:[Cc]hapter\s+)?|\b(?:Mark|Numbers|Acts|Job|Judges)\s+[Cc]hapter\s+)(?:[1-9]\d?|1[0-4]\d|150)(?:\s*[–\-]\s*(?:[1-9]\d?|1[0-4]\d|150))?(?![:\d])
+
+apply_it_blocks:
+  source:
+    file: specs/skills/stage-1/skill-1.2/SKILL.md
+    section: "Hard rules that fail the run"
+    quote: >-
+      A Sources, Media or Prompts toggle; an R&R Apply It block without a Block
+      Title or a source reference; a Recommended Block that does not name a
+      real R&R Apply It block
+  block_types:
+    - DISCUSSION
+    - ACTIVITY
+    - NOTEBOOK
+    - LOOK FOR
+    - VIDEO
+    - EXPLORE LINK
+    - EXPLORE
+
+faith_hooks:
+  source:
+    file: specs/skills/stage-1/skill-1.2/SKILL.md
+    section: "Owns"
+    quote: >-
+      The two Research FAITH HOOK blocks: the one at the top of Check It
+      (Prompt: — a broad Socratic question linking Learn It 1 to the gospel
+      principle) and the one at the top of Apply It (Prompt: — a discussion
+      question applying the principle to Learn It 2, related to the Check It
+      hook — plus Recommended Block: naming one R&R Apply It block as BLOCK
+      TYPE: Block Title)
+  required_toggles:
+    - Check It
+    - Apply It
+  recommended_on: Apply It

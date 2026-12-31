@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "cp-eval-example-v1",
+  "exampleId": "gate1-segment-count-mismatch-bad",
+  "gate": "quality_check_1",
+  "kind": "bad",
+  "label": "FAIL",
+  "block": "scripts_page",
+  "artifactScope": "segment_count",
+  "inputExcerpt": "Approved breaks: 2\nResearch segments: 2\n",
+  "externalArtifact": null,
+  "expectedDecision": "reject",
+  "defectCodes": [
+    "BREAK_SEGMENT_COUNT_MISMATCH"
+  ],
+  "expectedFailingCriteria": [
+    "EG1-C4"
+  ],
+  "exercisedCriteria": [],
+  "deterministicGates": [],
+  "gap": null,
+  "pairedWith": "gate1-segment-count-matches-breaks-good",
+  "rationale": [
+    "Two approved breaks must produce three Research segments; three breaks produce four. A count that does not follow from breaks_selected is EG1-C4's FAIL.",
+    "The Gate Registry row EXTRACT_SEGMENT_CARDINALITY is `missing` as a deterministic gate, so the judge is the only check today."
+  ],
+  "notGoldBecause": [],
+  "source": null,
+  "specVersion": {
+    "id": "registry/quality_checks/quality_check_1.yaml",
+    "sha256": "c27d3392dfb44c0b186489cf554c084570f2486b2bf7c40e56ac052f04abd184"
+  },
+  "humanApproved": true,
+  "approvedBy": "reviewer@example.org",
+  "approvedOn": "2026-09-19"
+}
